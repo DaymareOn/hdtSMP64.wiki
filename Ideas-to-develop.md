@@ -8,4 +8,5 @@
 * Look at AVX commands
 * See if stopping calculating physics when the resulting movement is under a configurable threshold is possible and interesting
 * See if a LE version is releasable
+* Try using Address Library for SKSE plugins mod to avoid having to change addresses when AE updates
 
