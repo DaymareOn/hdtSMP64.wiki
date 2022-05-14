@@ -7,7 +7,7 @@
 * Provide build per GPU generation (CUDA conf during build)
 * See if stopping calculating physics when the resulting movement is under a configurable threshold is possible and interesting
 
-
+===
 * See if a LE version is releasable => too much work for me
 * Try using Address Library for SKSE plugins mod to avoid having to change addresses when AE updates => Too much work for me
 
