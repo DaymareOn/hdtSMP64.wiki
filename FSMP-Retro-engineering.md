@@ -155,7 +155,7 @@ plvar2 a NiAVObject *?
 `  if (a_TriShape == (BSTriShape *)0x0) {`  
 `    return 0;`  
 `  }`  
-`  extraData = (BSFaceGenModelExtraData *) GetExtraData_140c60ad0(a_TriShape,(longlong *)&DAT_142f07cb0);`  
+`  extraData = (BSFaceGenModelExtraData *) NiObjectNET::GetExtraData_140c60ad0(a_TriShape,(longlong *)&DAT_142f07cb0);`  
 `  if ((extraData != (BSFaceGenModelExtraData *)0x0) && (skin = (a_TriShape->skinInstance)._ptr, skin != (NiSkinInstance *)0x0)) {`  
 `    skinData = (skin->skinData)._ptr;`  
 `    boneIndex = 0;`  
@@ -168,7 +168,7 @@ plvar2 a NiAVObject *?
 `    if (boneLimit != 0) {`  
 `      bones = skin->bones;`  
 `      do {`  
-`        FUN_1403d4b70(extraData,(ulonglong)boneIndex,(BSFixedString)&(*bones)->name);`  
+`        BSFaceGenModelExtraData::FUN_1403d4b70(extraData,(ulonglong)boneIndex,(BSFixedString)&(*bones)->name);`  
 `        boneIndex = boneIndex + 1;`  
 `        bones = bones + 1;`  
 `      } while (boneIndex < boneLimit);`  
