@@ -27,7 +27,18 @@ This method calls SkinSingleGeometry for all TriShape children of the BSFaceGenN
 
 # SkinSingleGeometry_1403d8840 on 1.5.97
 
-`void SkinSingleGeometry(BSFaceGenNiNode *this,BSGeometry *a_geometry, BSTriShape *thischild_as_trishape)`  
+Should be named "Find in the given BSGeometry the existing bones mentioned in the given BSTriShape, set them into the BSTrishape, and declare the BSFaceGenNiNode as their parent.".  
+
+This function is called by SkinAllGeometry for each TriShape child of the BSFaceGenNiNode. It is called by another function too, documented below.  
+
+In this function:  
+
+if we have a skinData for the skinInstance of the TriShape child, we get the NiAVObject bones of the skinInstance, the number of bones declared in the skinData, and the BSFaceGenModelExtraData of the TriShape.  
+Then, for each bone,
+* we get the bone name in the BSFaceGenModelExtraData, and we look into the given BSGeometry for the NiAVObject bone that has that name.  
+* We set this bone in the skin instance bones, and the related World transform too.  
+
+`void SkinSingleGeometry(BSFaceGenNiNode *this, BSGeometry *a_geometry, BSTriShape *thischild_as_trishape)`  
 `{`  
 `  BSFaceGenModelExtraData *childExtraData;`  
 `  BSFixedString *boneName;`  
