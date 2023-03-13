@@ -2,7 +2,7 @@ This below is restricted to what is necessary to make FSMP work, the focus is at
 
 # SkinAllGeometry_1403d87b0 on 1.5.97
 
-`void SkinAllGeometry(BSFaceGenNiNode *this,BSGeometry *a_BSGeometry,char unk)`  
+`void BSFaceGenNiNode::SkinAllGeometry(BSFaceGenNiNode *this,BSGeometry *a_BSGeometry,char unk)`  
 `{`  
 `    BSTriShape *child_as_trishape;`  
 `    uint childIndexPlus1;`  
