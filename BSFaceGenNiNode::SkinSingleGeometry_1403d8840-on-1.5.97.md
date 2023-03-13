@@ -11,7 +11,6 @@ Then, for each bone,
 
 `void BSFaceGenNiNode::SkinSingleGeometry`  
 `               (BSFaceGenNiNode *this,BSGeometry *a_geometry,BSTriShape *thischild_as_trishape)`  
-``  
 `{`  
 `  BSFaceGenModelExtraData *childExtraData;`  
 `  BSFixedString *boneName;`  
