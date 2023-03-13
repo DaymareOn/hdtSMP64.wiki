@@ -41,15 +41,25 @@ This offset is the one above, 14036b4c8, where we inject the code.
 `		Xbyak::Label j_Out;`  
 ` `  
 `		mov(esi, ptr[rax + 0x58]);`  
+
 We do the same.  
+
 `		cmp(esi, 9);`  
+
 Do we need less than 9?  
+
 `		jl(j_Out);`  
-If yes, we exit.
+
+If yes, we exit.  
+
 `		mov(esi, 8);`  
-If not, we put back 8 in the limit (to avoid a crash?)
+
+If not, we put back 8 in the limit (to avoid a crash?)  
+
 `		L(j_Out);`  
-We exit.
+
+We exit.  
+
 `		jmp(ptr[rip]);`  
 `		dq(BoneLimit.GetUIntPtr() + 0x7);`  
 `	}`  
