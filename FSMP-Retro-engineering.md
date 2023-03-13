@@ -27,7 +27,7 @@ This method calls SkinSingleGeometry for all TriShape children of the BSFaceGenN
 
 # SkinSingleGeometry_1403d8840 on 1.5.97
 
-Should be named "Find in the given BSGeometry the existing bones mentioned in the given BSTriShape, set them into the BSTrishape, and declare the BSFaceGenNiNode as their parent.".  
+Summary: find in the given BSGeometry the existing bones mentioned in the given BSTriShape, set them into the BSTrishape, and declare the BSFaceGenNiNode as their parent.  
 
 This function is called by SkinAllGeometry for each TriShape child of the BSFaceGenNiNode. It is called by another function too, documented below.  
 
