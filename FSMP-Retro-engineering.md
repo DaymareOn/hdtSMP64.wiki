@@ -119,12 +119,12 @@ Actor::GetNPC_1405F82D0
 `        FUN_1403607e0(objectBaseForm,a_trishape);`  
 `        if ((DAT_141dea0c0 != '\0') || (DAT_141dea0d8 != '\0')) {`  
 `          local_res8[0] = 1;`  
-NiAVObject::UpdateDownwardPassTempParent?
+NiAVObject::UpdateDownwardPassTempParent?  
 `          FUN_1403dc660(a_BSFaceGenNiNode,local_res8);`  
 `        }`  
 `        FUN_1403d2a60(DAT_141ebeb40,a_BSFaceGenNiNode,param_2,objectBaseForm);`  
 `        BSFaceGenNiNode::SkinSingleGeometry(a_BSFaceGenNiNode,a_geometry,a_trishape);`  
-plvar2 a NiAVObject *?
+plvar2 a NiAVObject *?  
 `        NiNode::FUN_141291cc0(plVar2,a_geometry);`  
 `        local_res1c = 0;`  
 `        local_res18 = 0;`  
