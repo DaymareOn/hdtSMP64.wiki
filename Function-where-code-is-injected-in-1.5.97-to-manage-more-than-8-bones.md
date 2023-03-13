@@ -31,7 +31,9 @@ To solve the 8 bones limit, some code is injected by FSMP for 1.5.97, exactly at
 This is this code:  
 
 `RelocAddr<uintptr_t> BoneLimit(offset::BSFaceGenModelExtraData_BoneLimit);`  
-` `  
+
+This offset is the one above, 14036b4c8, where we inject the code.
+
 `struct BSFaceGenExtraModelData_BoneCount_Code : Xbyak::CodeGenerator`  
 `{`  
 `	BSFaceGenExtraModelData_BoneCount_Code(void* buf) : CodeGenerator(4096, buf)`  
@@ -39,10 +41,15 @@ This is this code:
 `		Xbyak::Label j_Out;`  
 ` `  
 `		mov(esi, ptr[rax + 0x58]);`  
+We do the same.  
 `		cmp(esi, 9);`  
+Do we need less than 9?  
 `		jl(j_Out);`  
+If yes, we exit.
 `		mov(esi, 8);`  
+If not, we put back 8 in the limit (to avoid a crash?)
 `		L(j_Out);`  
+We exit.
 `		jmp(ptr[rip]);`  
 `		dq(BoneLimit.GetUIntPtr() + 0x7);`  
 `	}`  
