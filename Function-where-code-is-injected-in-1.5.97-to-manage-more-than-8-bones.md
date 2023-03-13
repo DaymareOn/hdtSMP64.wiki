@@ -22,7 +22,40 @@
 `      boneLimit = 0;`  
 `    }`  
 `    else {`  
-`      boneLimit = skinData->bones;`  
+`      boneLimit = skinData->bones;` 
+
+Let's study this part a little bit.
+`14036b4c8 8b 70 58        MOV        ESI,dword ptr [extraData + 0x58]`  
+In assembly, ESI is boneLimit, extraData+0x58 is skinData->bones.
+To solve the 8 bones limit, some code is injected by FSMP for 1.5.97, exactly at the MOV address:
+This is this code:
+
+`RelocAddr<uintptr_t> BoneLimit(offset::BSFaceGenModelExtraData_BoneLimit);`  
+` `  
+`struct BSFaceGenExtraModelData_BoneCount_Code : Xbyak::CodeGenerator`  
+`{`  
+`	BSFaceGenExtraModelData_BoneCount_Code(void* buf) : CodeGenerator(4096, buf)`  
+`	{`  
+`		Xbyak::Label j_Out;`  
+` `  
+`		mov(esi, ptr[rax + 0x58]);`  
+`		cmp(esi, 9);`  
+`		jl(j_Out);`  
+`		mov(esi, 8);`  
+`		L(j_Out);`  
+`		jmp(ptr[rip]);`  
+`		dq(BoneLimit.GetUIntPtr() + 0x7);`  
+`	}`  
+`};`  
+` `  
+`void* codeBuf = g_localTrampoline.StartAlloc();`  
+`BSFaceGenExtraModelData_BoneCount_Code code(codeBuf);`  
+`g_localTrampoline.EndAlloc(code.getCurr());`  
+` `  
+`g_branchTrampoline.Write5Branch(BoneLimit.GetUIntPtr(), uintptr_t(code.getCode()));`  
+
+Back to our studied function.
+ 
 `    }`  
 `    if (boneLimit != 0) {`  
 `      bones = skin->bones;`  
