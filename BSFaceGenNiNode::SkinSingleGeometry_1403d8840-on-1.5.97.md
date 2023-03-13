@@ -1,6 +1,6 @@
 Summary: find in the given BSGeometry the existing bones mentioned in the given BSTriShape, set them into the BSTrishape, and declare the BSFaceGenNiNode as their parent.  
 
-This function is called by SkinAllGeometry for each TriShape child of the BSFaceGenNiNode. It is called by another function too, documented below.  
+This function is called by SkinAllGeometry for each TriShape child of the BSFaceGenNiNode. It is called by another function too, documented [here](https://github.com/DaymareOn/hdtSMP64/wiki/Other-SkinSingleGeometry-caller-on-1.5.97).  
 
 In this function:  
 
