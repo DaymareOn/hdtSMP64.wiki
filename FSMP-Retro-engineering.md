@@ -31,7 +31,7 @@ This method calls SkinSingleGeometry for all TriShape children of the BSFaceGenN
 `{`  
 `  BSFaceGenModelExtraData *childExtraData;`  
 `  BSFixedString *boneName;`  
-`  char *pcVar1;`  
+`  char *boneHasValue;`  
 `  NiAVObject *boneFoundInGeometry;`  
 `  uint boneIndex;`  
 `  longlong boneOffset;`  
@@ -48,15 +48,18 @@ This method calls SkinSingleGeometry for all TriShape children of the BSFaceGenN
 `      if (bonesNb != 0) {`  
 `        boneOffset = 0;`  
 `        do {`  
+The DAT contains the looked name.  
+Why is this operation in the loop rather than outside?!  
 `          childExtraData = (BSFaceGenModelExtraData *) GetExtraData_140c60ad0(thischild_as_trishape,(longlong *)&DAT_142f07cb0);`  
 `          if ((childExtraData == (BSFaceGenModelExtraData *)0x0) || (MaxNumber < boneIndex)) {`  
+When no extra data or too many bone names  
 `            boneName = (BSFixedString *)FUN_140132d60();`  
 `          }`  
 `          else {`  
 `            boneName = childExtraData->bones + boneIndex;`  
 `          }`  
-`          pcVar1 = FUN_140c28fe0(boneName);`  
-`          if ((int)pcVar1 == 0) {`  
+`          boneHasValue = BSFixedString::HasValue_140C28FE0(boneName)`  
+`          if ((int)boneHasValue== 0) {`  
 `            boneFoundInGeometry = (NiAVObject *) (*(code *)a_geometry->vtable->getObjectByName) (a_geometry,*(longlong *)(boneOffset + (longlong)childSkinBones) + 0x10);`  
 `          }`  
 `          else {`  
