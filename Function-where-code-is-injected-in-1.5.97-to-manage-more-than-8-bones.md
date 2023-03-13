@@ -29,7 +29,7 @@ Let's study this part a little bit.
 In assembly, ESI is boneLimit, extraData+0x58 is skinData->bones.  
 To solve the 8 bones limit, some code is injected by FSMP for 1.5.97, exactly at the MOV address:  
 This is this code:  
-é
+
 `RelocAddr<uintptr_t> BoneLimit(offset::BSFaceGenModelExtraData_BoneLimit);`  
 ` `  
 `struct BSFaceGenExtraModelData_BoneCount_Code : Xbyak::CodeGenerator`  
