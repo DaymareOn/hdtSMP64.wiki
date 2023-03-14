@@ -7,7 +7,7 @@ This below is restricted to what is necessary to make FSMP work, the focus is at
 |-
 | BSFaceGenNiNode::SkinAllGeometry
 | [[BSFaceGenNiNode::SkinAllGeometry_1403d87b0|https://github.com/DaymareOn/hdtSMP64/wiki/BSFaceGenNiNode::SkinAllGeometry_1403d87b0-on-1.5.97]]
-| TBD
+| [[BSFaceGenNiNode::SkinAllGeometry_1403f2990|https://github.com/DaymareOn/hdtSMP64/wiki/BSFaceGenNiNode::SkinAllGeometry_1403f2990-on-1.6.640]]
 |-
 | BSFaceGenNiNode::SkinSingleGeometry
 | [[BSFaceGenNiNode::SkinSingleGeometry_1403d8840|https://github.com/DaymareOn/hdtSMP64/wiki/BSFaceGenNiNode::SkinSingleGeometry_1403d8840-on-1.5.97]]
