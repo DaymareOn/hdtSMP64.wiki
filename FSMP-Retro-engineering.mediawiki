@@ -11,7 +11,7 @@ This below is restricted to what is necessary to make FSMP work, the focus is at
 |-
 | BSFaceGenNiNode::SkinSingleGeometry
 | [[BSFaceGenNiNode::SkinSingleGeometry_1403d8840|https://github.com/DaymareOn/hdtSMP64/wiki/BSFaceGenNiNode::SkinSingleGeometry_1403d8840-on-1.5.97]]
-| TBD
+| [[BSFaceGenNiNode::SkinSingleGeometry_1403f2b20|https://github.com/DaymareOn/hdtSMP64/wiki/BSFaceGenNiNode::SkinSingleGeometry_1403f2b20-on-1.6.640]]
 |-
 | Other SkinSingleGeometry caller
 | [[Other SkinSingleGeometry caller|https://github.com/DaymareOn/hdtSMP64/wiki/Other-SkinSingleGeometry-caller-on-1.5.97]]
