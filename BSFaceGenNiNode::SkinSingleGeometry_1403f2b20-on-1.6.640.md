@@ -1,3 +1,5 @@
+Exact same algorithm as the 1.5.97 version.
+
 `void SkinSingleGeometry(BSFaceGenNiNode *this,BSGeometry *a_geometry,BSTriShape *a_trishape)`  
 `{`  
 `  int boneHasValue;`  
