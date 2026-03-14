@@ -198,19 +198,16 @@ A: You can. See the part on compilation.
 ## How to quickly modify configs.xml
 
 Use the [FSMP MCM](https://www.nexusmods.com/skyrimspecialedition/mods/104462) 😊
-Your modified xml will need a Skyrim restart to be taken into account if [PrivateProfileRedirector SE \- Faster game start (INI file cacher)](https://www.nexusmods.com/skyrimspecialedition/mods/18860)  is installed, so disable it while you’re configuring FSMP.
+Your modified xml will need a Skyrim restart to be taken into account if [PrivateProfileRedirector SE \- Faster game start (INI file cacher)](https://www.nexusmods.com/skyrimspecialedition/mods/18860) is installed, so disable it while you’re configuring FSMP.
 
 If you’d rather not use the MCM:
-
 It is MANDATORY to adapt FSMP to your setup by configuring the configs.xml file.
-
 This file is in Data\\SKSE\\Plugins\\hdtSkinnedMeshConfigs.  
 You can create a quick access to this directory in Explorer to access it quicker next time.
 
 You can modify the configs.xml file while running the game :)  
 First you modify it (no need to do it in the virtual filesystem of MO2),  
 then you run the command 'smp reset' in the game console.
-
 That way, you can quickly test your changes without restarting the game each time.
 
 ## Configuring FSMP.
@@ -218,231 +215,29 @@ That way, you can quickly test your changes without restarting the game each tim
 FSMP is configured through the FSMP MCM or the configs.xml file found in the mod.
 
 All of this is explained in the FSMP MCM, but some parts are better explained here, because I haven’t the place to explain it in the MCM.
+Here is the [commented file of the last version](https://raw.githubusercontent.com/DaymareOn/hdtSMP64/refs/heads/master/configs/configs.xml).
+A bit more info here on min-fps:
 
-### **logLevel** {#loglevel}
-
-logLevel: (int 0-5) level of logs
-
-* 0 \= kLevel\_FatalError. Optimal performance.
-
-* 1 \= kLevel\_Error
-
-* 2 \= kLevel\_Warning
-
-* 3 \= kLevel\_Message. Ideal to follow what happens when installing a new SMP mod.
-
-* 4 \= kLevel\_VerboseMessage. Ideal to study performance.
-
-* 5 \= kLevel\_DebugMessage. Necessary when reporting or diagnosing a bug.
-
-### **enableNPCFaceParts** {#enablenpcfaceparts}
-
-enableNPCFaceParts: (boolean (true or false)) enables physics for NPC face parts.
-
-If no value is set, default is true.
-
-### **disableSMPHairWhenWigEquipped** {#disablesmphairwhenwigequipped}
-
-disableSMPHairWhenWigEquipped: (boolean (true or false)) if enabled, when you have at the same time smp hair and smp wig, now, only the wig is physically calculated.
-
-More precisely, if you have an armor on the hair or longhair slot, no headpart is physically calculated.
-
-You very probably want this, except if you use a hidden helmet mod.
-
-If no value is set, default is false.
-
-### **clampRotations** {#clamprotations}
-
-clampRotations: (boolean (true or false)) limits the PC rotation speed when turning a large angle, so that your  character rotates slowly instead of instantly.
-
-If no value is set, default is true.
-
-### **rotationSpeedLimit** {#rotationspeedlimit}
-
-rotationSpeedLimit: (float) rotation speed limit of the PC in radians per second. Must be positive.
-
-If no value is set, default is 10.0.
-
-### **unclampedResets** {#unclampedresets}
-
-unclampedResets: (boolean) when unclamped, if you do a large turn (full 180° for example), we will attempt to apply physics for that enormous turn. Setting this to true will instead trigger a physics reset on the actor if the turn is large enough. You can try setting this false and decide if you're OK with the results.
-
-If no value is set, default is true.
-
-### **autoAdjustMaxSkeletons** {#autoadjustmaxskeletons}
-
-      autoAdjustMaxSkeletons: (boolean) sets dynamically the maximum number of simultaneous skeletons/actors for which physics is calculated, between 1 and maximumActiveSkeletons (below) to consume only the allocated percentageOfFrameTime.
-
-      This can result in only one active skeleton when the load is heavy.
-
-      The algorithm will prioritize closer skeletons within the center of your field of view.
-
-      If disabled, fps may drop when you have too many active skeletons.
-
-      If no value is set, default is true.
-
-### **maximumActiveSkeletons** {#maximumactiveskeletons}
-
-      maximumActiveSkeletons: (int) the configured maximum number of simultaneous skeletons/actors for which physics is calculated, when autoAdjustMaxSkeletons is enabled. If autoAdjustMaxSkeletons is disabled, the maximum simultaneously active skeletons number is 10 (hardcoded).
-
-      There is no limit on the value.
-
-      If no value is set, default is 20\.
-
-### **percentageOfFrameTime** {#percentageofframetime}
-
-percentageOfFrameTime: (int 1-100) \[requires autoAdjustMaxSkeleton \= true\] percentage of the configured min-fps period allocated to additional physics calculus.
-
-Each frame, FSMP uses a certain time to calculate physics (T).
-
-Each frame, the work done by the Skyrim executable can be split into 2 parts:
-
-* one that can be parallelized with the FSMP calculus (T1),
-
-* one that can't because it depend on it (T2).
-
-If the FSMP calculus T is shorter than T1, then physics doesn't cost any fps.
-
-If it is longer, the Skyrim executable must wait (T \- T1) for the physics calculus to finish.
-
-This setting allows you to choose how much fps you're willing to lose to increase the number of skeletons with physics at the same time :)
-
-FSMP being heavily parallelized, adding a 10th skeleton on top of 9 doesn't cost a lot, so you should do your tests with a reasonable number of skeletons (10?), and set this setting depending on what performance you want to have in a heavy context. Whiterun seems a good place.
-
-Absolutely check what happens with the log at level 4 (verbose); it depends A LOT on your personal setup.
-
-If your min-fps is 60 and your percentage is 30, then the allocated time for additional physics calculus during a frame is 1/60s \* 30% \= 5ms.
-
-If no value is set, default is 30, which is NOT optimized.
-
-### **sampleSize** {#samplesize}
-
-      sampleSize: (int) how many samples (sample taken every min\_fps frames/every second) to determine the average ms per activeSkeleton.
-
-      This is used to log performance statistics and also used to calculate the processing time average used to limit the number of active skeletons.
-
-      Increasing the sample size will flatten outliers but can slow adjustment responsiveness.
-
-      The value must be equal or greater to 1\.
-
-      If no value is set, default is 5\.
-
-### **disable1stPersonViewPhysics** {#disable1stpersonviewphysics}
-
-      disable1stPersonViewPhysics: (boolean) if set to true, the physics of the PC won't be calculated when in 1st person view, to save performance.
-
-      If no value is set, default is false.
-
-### **enableCuda** {#enablecuda}
-
-      enableCuda: (boolean) experimental GPU collision algorithm. Try this if you have a slow CPU and fast GPU. This setting will be ignored if you haven't installed the CUDA-enabled version.
-
-      If no value is set, default is false.
-
-### **numIterations** {#numiterations}
-
-      numIterations: (int 4-128) could be simplified as 'simulation accuracy', lower values will gain performance at the cost of less quality.
-
-      If no value is set, default is 10\.
-
-### **groupIterations** {#groupiterations}
-
-      groupIterations: (int 0-4096)
-
-      If no value is set, default is 2\.
-
-### **groupEnableMLCP** {#groupenablemlcp}
-
-      groupEnableMLCP: (boolean) Turns on the higher quality constraint solver, better constraint simulation at the cost of performance.
-
-      If no value is set, default is true.
-
-### **erp** {#erp}
-
-     erp: (float \]0-1\[) The error correction force applied per simulation step, constraints will drift apart naturally, this value will exert a force to move them back to where they are supposed to be.
-
-      Do not use the 0 and 1 values.
-
-      If no value is set, default is 0.2.
-
-### **min-fps** {#min-fps}
-
-      min-fps: (int 60-300), is the main frequency at which physics simulation will advance; in fact, it defines the main period of time at which the physics simulation will advance; (p=1/f).
+min-fps: (int 60-300), is the main frequency at which physics simulation will advance; in fact, it defines the main period of time at which the physics simulation will advance; (p=1/f).
 
 min-fps should never be configured under 60, or the bullet physics engine would badly bug; thus it will be set it at 60 if you set it lower. The higher it is, the better your physics simulation will be and the more costly for your CPU/GPU. 120 costs twice as much cpu as 60\.
-
-      If no value is set, default is 60\.
+If no value is set, default is 60\.
 
 In the current code is offered the possibility each frame to advance the simulation.
-
 The accumulated time is defined as the time passed since last simulation.
-
 The simulation advances if the accumulated time is greater than half of the tick, defined as the lower of the average frame period and the min-fps period.
-
 The simulation advances then by accumulated time, limited to 'maxSubSteps' steps (by default 4), by steps of one tick, including one last step which can be lower than one tick.
-
 The positives (compared to the ideal code) are (the information is given considering a min-fps set at 60):
-
 * that code generates one simulation of one step each frame when you're at 60+ fps,
-
 * that code allows a correct relation between the simulation time and the game time, ie no speedup or slowdown, as long as you're 15+ fps.
-
 The negatives are:
-
 * when under 15 fps, the simulation doesn't advance as fast as the game time, you'll experience slowdown of the physics-enabled elements;
-
 * that code generates 2 simulations each frame when you're between 30-60fps, 3 simulations each frame when you're between 20-30 fps, and 4 simulations each time when you're between 15-20 fps. That means it is more costly when you're at low fps. An alternative would be not to advance the simulation, and experience slowdown between 20-30 fps, or between 20-60 fps;
-
 * the last step of each simulation is never a fixed duration of time, it depends on the time spent since the last simulation. This NOT advised by bullet developers, and could introduce jiggling. However, it is better than jumping this step, which introduces very visible jittering.
-
-### **maxSubSteps** {#maxsubsteps}
-
-      maxSubSteps: (int, 1-60) this setting allows you to choose between fps and physics simulation quality, at low fps.
-
-      maxSubSteps is the maximum number of physics calculus steps, each frame.
-
-      Slowdowns are experienced when fps are below min-fps/maxSubSteps.
-
-      With the default value, slowdowns are experienced below 60/4 \= 15 fps.
-
-      The higher it is, the more costly your physics simulation will be at low fps. 2 substeps cost twice as 1 substep.
-
-      When fps are above min-fps, one substep is enough; when fps are between min-fps/n and min-fps/(n+1), n+1 substeps are necessary.
-
-      The max value is 60, which allows for slowdowns below 5 fps when min-fps is at 300 (max value).
-
-      If no value is set, default is 4\.
-
-### **enabled** {#enabled}
-
-      enabled: (bool) Whether to enable wind effects, default is true.
-
-      Wind in Skyrim is not developed well and appears to be a static direction.
-
-      Wind can be detected generally from the sky object or by a weather object.
-
-      Wind can be tested when snow or rain is falling (e.g., SkyrimStormSnow)
-
-### **windStrength** {#windstrength}
-
-      windStrength: (float) Base strength of wind. Compare to gravity which uses 9.8 m/s^2, default is 2.0.
-
-### **distanceForNoWind** {#distancefornowind}
-
-      distanceForNoWind: (float) How close to an obstruction for wind to be fully blocked.
-
-      This scales linearly with distanceForMaxWind. default is 50.0.
-
-### **distanceForMaxWind** {#distanceformaxwind}
-
-      distanceForMaxWind: (float) How far from an obstruction for wind to be not blocked.
-
-      This scales linearly with distanceForNoWind. default is 3000.0.
 
 ## Configuring BHUNP
 
 If you use BHUNP, configure it with its MCM, and especially the “CBPC Physics Toggles” which stops CBPC for certain parts of the body if you use SMP for them.
-
 If you don’t, you’ll have jitters, trembling, of these body parts\!
 
 # **Solving problems**
