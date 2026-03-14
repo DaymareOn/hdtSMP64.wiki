@@ -1,3 +1,5 @@
+FSMP is short for Faster HDT - Skinned Mesh Physics.
+
 # What does FSMP do?
 
 FSMP allows to apply advanced physics on actors via xml settings files.<br>
