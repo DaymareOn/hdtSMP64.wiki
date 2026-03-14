@@ -1,11 +1,13 @@
 # Where to find help?
 
 ## If you have a problem to solve
+Short answer: the #help channel on [Discord](https://discord.gg/tvWRzcKPV3)
 
+Longer answer:
 * Read this guide\!
-* On the [FSMP Nexus forums](https://www.nexusmods.com/skyrimspecialedition/mods/57339?tab=forum) Do I personally answer there? It happens, but no guarantee; lots of other people do, though.
-* On the [FSMP Discord server](https://discord.gg/tvWRzcKPV3) Do I personally answer there? It happens more often.
-* On Github bug report: (see How to do a bug report, below) Do I personally answer there? If you do a good bug report for a real FSMP bug or a good feature request, chances are quite high.
+* On the [FSMP Nexus forums](https://www.nexusmods.com/skyrimspecialedition/mods/57339?tab=forum) Do we answer there? It happens, but no guarantee; lots of other people do, though.
+* On the [FSMP Discord server](https://discord.gg/tvWRzcKPV3) The #help channel is there.
+* On Github bug report: (see How to do a bug report, below) Please do a good bug report for a real FSMP bug or a good feature request.
 
 **DO NOT:**
 * Request help directly from me by PM, either on Nexus or on Discord. Other people will benefit from seeing your problem, and how we solved it.
