@@ -55,6 +55,31 @@ CUDA is a NVidia API enabling general purpose processing on the GPU. Useful when
 
 AMD GPU don't support CUDA, see [here](https://en.wikipedia.org/wiki/CUDA#GPUs_supported) which NVidia GPU support CUDA.
 
+## Should I use the CUDA versions?
+Usually not.
+
+CUDA support is enabled by default, but will only work on the CUDA versions. CUDA versions with CUDA disabled in the configs.xml is absolutely not supported.
+
+CUDA version do not check the capabilities of your GPU, so it may crash if your card is too old. Do not ask how old, just test, it will be way quicker.
+
+The absolute minimum required compute capability is CUDA 3.5, to support dynamic parallelism. 
+
+The following parts of the collision algortihm are currently GPU accelerated:
+
+* Vertex position calculations for skinned mesh bodies
+* Collider bounding box calculations for per-vertex and per-triangle shapes
+* Aggregate bounding box calculation for internal nodes of collider trees
+* Building collider lists for the final collision check
+* Sphere-sphere and sphere-triangle collision checks
+* Merging collision results (note that this may reduce performance for objects with lots of bones, as the merge buffer can get quite big \- still working on this\!)
+
+The following parts are still CPU-based:
+
+* Converting collision results to manifolds for the Bullet library to work with
+* And, of course, the solver itself, which is part of the Bullet library, not the HDT-SMP plugin
+
+This is still experimental, and may not give good performance. The old CPU collision algorithm was heavily optimized, so matching its framerate is not easy. You will need a high end GPU and a low end CPU to see any real performance benefits.
+
 ## Is there another CPU instruction set that I should be aware of?
 
 Yes, your CPU must support the [SSE 4.1 cpu instruction set](https://en.wikipedia.org/wiki/SSE4#SSE4.1).
