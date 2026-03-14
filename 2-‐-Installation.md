@@ -8,35 +8,70 @@
 # Recommended mods
 
 ## [Clean up the physics outfit \- Collision reset](https://www.nexusmods.com/skyrimspecialedition/mods/86845)
-
-Physics outfits are essential elements that add life to Skyrim. However, one inconvenience is that physics can break after dynamic movement. So this mod was born to solve it immersively.
+Physics outfits are essential elements that add life to Skyrim. However, one inconvenience is that physics can break after dynamic movement. So this mod was born to solve it immersively.<br>
 Thanks to skypia :)
 
 ## [Dynamic HDT \- Papyrus Script Extension for Faster HDT-SMP](https://www.nexusmods.com/skyrimspecialedition/mods/63017)
-
-To be able to change the physics configuration at runtime, through papyrus
+To be able to change the physics configuration at runtime, through papyrus<br>
 Thanks to SesamePaste :)
 
 ## [CC Bone Colossus Skeleton Fix](https://www.nexusmods.com/skyrimspecialedition/mods/63167)
-
-To solve the infamous colossus bone bug
+To solve the infamous colossus bone bug<br>
 Thanks to Yanjding :)
 
 ## [HDT-SMP Force Fields](https://www.nexusmods.com/skyrimspecialedition/mods/79899)
-
-Allows spells and effects to interact with HDT-SMP. Fireballs will not only send cheese wedges flying, but also mess up your hair. Immersion\!
+Allows spells and effects to interact with HDT-SMP. Fireballs will not only send cheese wedges flying, but also mess up your hair. Immersion\!<br>
 Thanks to jg1 :)
 
 ## [SMP Wind](https://www.nexusmods.com/skyrimspecialedition/mods/76776)
-
-Another implementation of wind.
+Another implementation of wind.<br>
 Thanks to jg1 :)
 
 ## [Free FPS](https://www.nexusmods.com/skyrimspecialedition/mods/51229)
-
 Before complaining about SMP performance, improve your setup with this guide by yours truly :)
 
 # FAQ \- Frequently Asked Questions
+
+## ChatGPT says  that ...<snip>
+It does not know more about modding than Reddit does, which is what LLMs use to give bad answers.
+
+## The version is greyed out in the installer, i can't choose anything.
+Look closer, especially if you have dark mode on - the version is chosen automatically, there's a dot to the left of your game version
+
+## The installer says "game version unsupported".
+Disable Fomod+ (MO2 menu: Tools - Settings - at the bottom of the Plugins tab), restart MO2, install FSMP
+
+## My crash log says FSMP crashed my game.
+Unlikely, see sticky post in the forum [here](https://www.nexusmods.com/skyrimspecialedition/mods/57339/?tab=forum&topic_id=10699018)﻿
+
+## I get lots of popups when I start the game.
+You're missing a required mod, check that you have:
+* [ConsoleutilSSE NG](https://www.nexusmods.com/skyrimspecialedition/mods/76649)﻿
+* [PapyrusUtil](https://www.nexusmods.com/skyrimspecialedition/mods/13048)
+* [JContainers SE](https://www.nexusmods.com/skyrimspecialedition/mods/16495)
+installed, then reinstall FSMP.<br>
+﻿Note: if you have:
+* [Campfire - Complete Camping System](https://www.nexusmods.com/skyrimspecialedition/mods/667)
+* and/or [Simply Knock SE](https://www.nexusmods.com/skyrimspecialedition/mods/14098)
+* and/or [Wearable Lanterns](https://www.nexusmods.com/skyrim/mods/17416)
+﻿all of those need to be loaded before (Vortex) or above (MO2) PapyrusUtil SE.
+
+## My follower's SMP gets disabled randomly.
+Short answer: in the FSMP MCM, Simplification tab, uncheck "Auto adjust max number of SMP NPCs".<br>
+
+Long answer: read the [full section on Max Skeletons Number](https://raw.githubusercontent.com/DaymareOn/hdtSMP64/refs/heads/master/configs/configs.xml)
+
+## What about the original [HDT-SMP](https://www.nexusmods.com/skyrimspecialedition/mods/30872)﻿ mod?﻿
+FSMP is a complete replacement and enhancement of that mod. HDT-SMP only works on game version 1.5.97 and is a lot slower than FSMP. Do not install it together with FSMP.
+
+## Physics don't work!
+Please [join our discord](https://discord.gg/tvWRzcKPV3)﻿, we'll try to get you there.
+
+## I need more information about FSMP!
+You're reading this in the wiki.
+
+## Where do i file a bug report?
+You can submit them [on github](https://github.com/DaymareOn/hdtSMP64/issues).
 
 ## What is [AVX](https://en.wikipedia.org/wiki/Advanced_Vector_Extensions)?
 
