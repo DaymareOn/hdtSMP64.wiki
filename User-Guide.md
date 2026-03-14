@@ -1,6 +1,6 @@
 # **FSMPU – The FSMP User Guide**
 
-*“*hi i have new issue with FSMP \- Faster HDT-SMP with capes and cloaks duzint work at all and they and other HTP-SMP can u fix that probelm it not wind issue and capes stay like this \[redacted\] and shud work like this \[redacted\]  and any ideas how FSMP \- Faster HDT-SMP”
+“hi i have new issue with FSMP \- Faster HDT-SMP with capes and cloaks duzint work at all and they and other HTP-SMP can u fix that probelm it not wind issue and capes stay like this \[redacted\] and shud work like this \[redacted\]  and any ideas how FSMP \- Faster HDT-SMP”
 
 \--  A real user this week requesting help by nexus private message –
 
@@ -8,55 +8,36 @@
 
 ## Foreword {#foreword}
 
-*At the time I write these lines, FSMP has had 625.526 (update:* *914,933 ) unique downloads since the 21st October 2021, which should mean 625.526 (update:* *1,016,190) unique users in 1.5 (update: 2\!) years.*
-
+*At the time I update these lines, FSMP has 2,066,051 unique downloads since the 21st October 2021, which should mean as many unique users in 4 years.*
 *Thank you* 😊*\!*
-
 *However, this has brought some very specific challenges, for example how to maintain a useful and up-to-date knowledge base in a thriving and diverse community.*
-
 *This User guide aims to try and solve some of these challenges.*
-
 *I hope to update it each time I see a way to save my time and your time.*
 
 ## The Hall of Fame {#the-hall-of-fame}
 
 Oh my\! How many people to credit and thank\!
 
-**The SKSE team**
-
-**hydrogensaysHDT**
-
-**aers**
-
-**ousnius**
-
-**karonar1**
-
-**alandtse**
-
-**geniusty**
-
-**hsanmartin**
-
-**skullgirls**
-
-**daydreamingday**
-
-**idaan300**
-
-**romanicles**
-
-**igloomod**
-
-**sesamepaste**
-
-**jg1**
-
-**antpillager**
-
-**acro**
-
-**webspam**
+* **The SKSE team**
+* **hydrogensaysHDT**
+* **aers**
+* **ousnius**
+* **karonar1**
+* **alandtse**
+* **geniusty**
+* **hsanmartin**
+* **skullgirls**
+* **daydreamingday**
+* **idaan300**
+* **romanicles**
+* **igloomod**
+* **sesamepaste**
+* **jg1**
+* **antpillager**
+* **acro**
+* **webspam**
+* **Kernel Panic**
+* **asdt123123**
 
 Those are people who have contributed to code and build, please regard them as nice people to thank and not bother ^^
 
@@ -65,159 +46,48 @@ Those are people who have contributed to code and build, please regard them as n
 * *Alandtse, for his invaluable support and advices*  
 * *Snotty and smartco, for their charming friendship*  
 * *Sermit, Wodo and WhoNoze, for their selfless help*  
-* *Jg1, Webspam and Acro, for their amazing contributions*  
+* *Jg1, Webspam, Acro, Kernel Panic and asdt123123 for their amazing contributions*  
 * *Aisling, for his confidence in me and his unconditional support since the beginning*
 
 I may have forgotten people. If you find so, please kindly inform me, I’ll fix it.
 
-## Changelog {#changelog}
-
-I don’t think I’ll do a very detailed changelog. If you really need one, please explain me why 😊
-
-1.0.0: Initial version
-
-1.1.0: Added
-
-1. the console commands,  
-2. the section on what FSMP does and doesn’t do,  
-3. the “About CUDA” section,  
-4. the Congratulations section.
-
-1.2.0: Added
-
-1. the mistakenly forgotten ousnius in the credits, kudos to him\!  
-2. The “how to update config quickly” section  
-3. The definition of the actor states in the “smp list” and “smp detail” console commands.  
-4. Auto determination of the Skyrim version  
-5. FSMPM – The FSMP MCM  
-6. PrivateProfileRedirector SE \- Faster game start (INI file cacher)
-
-1.3.0: Added
-
-1. Fixing the jittering on BHUNP
-
-1.4.0: Updated
-
-1. Updated the compilation howto for 1.6.1130
-
-1.5.0: Updated
-
-1. Updated the compilation howto for 1.6.1170
-
-1.6.0: Updated
-
-1. Updated the compilation howto for Skyrim GOG 1.6.1179
-
 ## What does FSMP do? {#what-does-fsmp-do?}
 
 FSMP allows to apply advanced physics on actors via xml settings files.
-
-In computer terms, it is a skse plugin using a physics library, Bullet, to calculate moves to apply on Skyrim meshes belonging to actors, depending on xml settings files.
-
+In computer terms, it is a dll using a physics library, Bullet, to calculate moves to apply on Skyrim meshes belonging to actors, depending on xml settings files.
 FSMP is highly configurable, specifically concerning its performance.
 
 ### **What it doesn’t do:** {#what-it-doesn’t-do:}
 
 It doesn’t provide any xml physics configuration file.
-
 It doesn’t know the difference between a cape and a breast.
-
 It’s only an engine, the specific physics settings are set in each mod, depending on the provided meshes, and provided in xml files.
-
 Basically, if you have a problem that happens only on one armor, or one hair, etc, it’s very probably related to that mod and not to FSMP.
 
 ## Let’s build confidence {#let’s-build-confidence}
 
 You can install, reinstall, uninstall FSMP whenever you wish, however you wish, there is no risk for your save file or your load order.
-
 The worse that can happen is your (N)PC have grotesque deformations until you install the correct version.
-
 Exception: never ever install the 1.37 version, it’s cursed and will destroy your save. I have hidden it and we are currently at the 2.+ version, so you shouldn’t even have the opportunity to do so.
-
-## There have been different ways to manage HDT-SMP {#there-have-been-different-ways-to-manage-hdt-smp}
-
-Now, there is only one, you can pass this section if it doesn’t interest you 😊
-
-### **FSMP – Faster HDT-SMP** {#fsmp-–-faster-hdt-smp}
-
-It has been forked of Karonar1’s source code, and has reintegrated Alandtse source code for VR.
-
-* Original upload: 22 October 2021
-
-* For 1.5.97, VR, 1.6.353, 1.6.640, 1.6.659 (GOG)
-
-* Nexus link: [https://www.nexusmods.com/skyrimspecialedition/mods/57339](https://www.nexusmods.com/skyrimspecialedition/mods/57339) 
-
-* Github repository: [https://github.com/DaymareOn/hdtSMP64](https://github.com/DaymareOn/hdtSMP64) 
-
-### **Alandtse source code for VR** {#alandtse-source-code-for-vr}
-
-Alandtse’s code, forked of Karonar1’s code.
-
-* Github repository: [https://github.com/alandtse/hdtSMP64](https://github.com/alandtse/hdtSMP64) 
-
-### **Karonar1 source code** {#karonar1-source-code}
-
-Karonar1’s code, forked of aers’s.
-
-* Last improvement: 1st June 2021
-
-* Github repository: [https://github.com/Karonar1/hdtSMP64](https://github.com/Karonar1/hdtSMP64) 
-
-### **HDT-SMP (Skinned Mesh Physics)** {#hdt-smp-(skinned-mesh-physics)}
-
-Aers’s excellent mod, forked of hydrogensaysHDT source code.
-
-* Original upload: 08 December 2019
-
-* For 1.5.97, VR
-
-* Nexus link: [https://www.nexusmods.com/skyrimspecialedition/mods/30872](https://www.nexusmods.com/skyrimspecialedition/mods/30872) 
-
-* Github repository: [https://github.com/aers/hdtSMP64](https://github.com/aers/hdtSMP64) 
-
-### **hydrogensaysHDT source code** {#hydrogensayshdt-source-code}
-
-He is the original author.
-
-* Github repository: [https://github.com/HydrogensaysHDT/hdt-skyrimse-mods](https://github.com/HydrogensaysHDT/hdt-skyrimse-mods) 
-
-### **Easy wind** {#easy-wind}
-
-It is a repackaging by yours truly of HDT SMP Wind which has been built from unavailable source code forked from aers code by nexusid1234.
-
-* Nexus link: [https://www.nexusmods.com/skyrimspecialedition/mods/57270](https://www.nexusmods.com/skyrimspecialedition/mods/57270) 
-
-* HDT SMP Wind Nexus link: [https://www.nexusmods.com/skyrimspecialedition/mods/31936](https://www.nexusmods.com/skyrimspecialedition/mods/31936) 
 
 # **Installation** {#installation}
 
 ## Requirements {#requirements}
 
-You need first to know your real Skyrim version, for this, start Skyrim and look here at the bottom left: ![][image2]
-
 * SKSE. Install the latest SKSE for this Skyrim version.
-
 * [SMP-NPC crash fix](https://www.nexusmods.com/skyrimspecialedition/mods/91616). Mandatory for Skyrim 1.6+
-
 * [XP32 Maximum Skeleton Special Extended – XPMSSE](https://www.nexusmods.com/skyrimspecialedition/mods/1988). 
-
 * [Crash Logger SSE AE VR \- PDB support](https://www.nexusmods.com/skyrimspecialedition/mods/59818). Absolutely install the pdb related to your Skyrim version too.
 
-* [FSMPM – The FSMPM MCM](https://www.nexusmods.com/skyrimspecialedition/mods/104462).
-
-* [FSMPV \- HDT-SMP XML Schema](https://www.nexusmods.com/skyrimspecialedition/mods/68803). Optional – if you want to check your xml physics files, or the ones of a specific mod, for example for a just released mod.
-
-* [Free FPS](https://www.nexusmods.com/skyrimspecialedition/mods/51229). Before complaining about SMP performance, improve your setup with this guide by yours truly :)
-
 ## Recommended mods {#recommended-mods}
+
+### [Free FPS](https://www.nexusmods.com/skyrimspecialedition/mods/51229). Before complaining about SMP performance, improve your setup with this guide by yours truly :)
 
 ### **Clean up the physics outfit \- Collision reset** {#clean-up-the-physics-outfit---collision-reset}
 
 [https://www.nexusmods.com/skyrimspecialedition/mods/86845](https://www.nexusmods.com/skyrimspecialedition/mods/86845)
 
 Physics outfits are essential elements that add life to Skyrim. However, one inconvenience is that physics can break after dynamic movement. So this mod was born to solve it immersively.
-
 Thanks to skypia :)
 
 ### **Dynamic HDT \- Papyrus Script Extension for Faster HDT-SMP** {#dynamic-hdt---papyrus-script-extension-for-faster-hdt-smp}
@@ -225,7 +95,6 @@ Thanks to skypia :)
 [https://www.nexusmods.com/skyrimspecialedition/mods/63017](https://www.nexusmods.com/skyrimspecialedition/mods/63017)
 
 To be able to change the physics configuration at runtime, through papyrus
-
 Thanks to SesamePaste :)
 
 ### **CC Bone Colossus Skeleton Fix** {#cc-bone-colossus-skeleton-fix}
@@ -233,7 +102,6 @@ Thanks to SesamePaste :)
 [https://www.nexusmods.com/skyrimspecialedition/mods/63167](https://www.nexusmods.com/skyrimspecialedition/mods/63167)
 
 To solve the infamous colossus bone bug
-
 Thanks to Yanjding :)
 
 ### **HDT-SMP Force Fields** {#hdt-smp-force-fields}
@@ -241,7 +109,6 @@ Thanks to Yanjding :)
 [https://www.nexusmods.com/skyrimspecialedition/mods/79899](https://www.nexusmods.com/skyrimspecialedition/mods/79899)
 
 Allows spells and effects to interact with HDT-SMP. Fireballs will not only send cheese wedges flying, but also mess up your hair. Immersion\!
-
 Thanks to jg1 :)
 
 ### **SMP Wind** {#smp-wind}
@@ -249,27 +116,13 @@ Thanks to jg1 :)
 [https://www.nexusmods.com/skyrimspecialedition/mods/76776](https://www.nexusmods.com/skyrimspecialedition/mods/76776)
 
 Another implementation of wind.
-
 Thanks to jg1 :)
 
 ## FAQ \- Frequently Asked Questions {#faq---frequently-asked-questions}
 
-### **Q: What Skyrim versions are supported?** {#q:-what-skyrim-versions-are-supported?}
-
-* VR (Steam)
-
-* 1.5.97 (Steam)
-
-* 1.6.353 (Steam)
-
-* 1.6.640 (Steam)
-
-* 1.6.659 (GOG)
-
 ### **Q: What is [AVX](https://en.wikipedia.org/wiki/Advanced_Vector_Extensions)?** {#q:-what-is avx?}
 
 A: Advanced\_Vector\_Extensions are extensions to the instruction sets for microprocessors from AMD and Intel. All Intel CPUs starting with Sandy Bridge in 2011 and AMD processors on their "Bulldozer" architecture and beyond offer this set of instructions.
-
 Three versions exist: AVX, AVX2 and AVX512.
 
 ### **Q: How do I know if my CPU supports AVX, and if so, which AVX?** {#q:-how-do-i-know-if-my-cpu-supports-avx,-and-if-so,-which-avx?}
@@ -301,9 +154,7 @@ A: This is a replacer for HDT-SMP. This totally replaces the previous version of
 A: Those below are suggestions, be smart about them, and report your own tips :)
 
 a) configure this mod with the [FSMP MCM](https://www.nexusmods.com/skyrimspecialedition/mods/104462),
-
 b) [Free FPS](https://www.nexusmods.com/skyrimspecialedition/mods/51229) (shameless promotion, since I'm the author too).
-
 c) write your own hdt smp xml files: here is treota's [Guide to HDT-SMP Users/Modders](https://forums.nexusmods.com/index.php?/topic/3800385-a-guide-to-hdt-smp-usersmodders/#entry34554535), and here is [FSMP-Validator](https://www.nexusmods.com/skyrimspecialedition/mods/68803) in which there is the hdtSMP64.xsd file where you can find exactly all I know about the smp xml.
 
 ### **Q: What is the difference between the configs.xml file and the other HDT-SMP xml files?** {#q:-what-is-the-difference-between-the-configs.xml-file-and-the-other-hdt-smp-xml-files?}
@@ -333,7 +184,6 @@ A: You can. See the part on compilation.
 * Install the requirements.  
 * Take the latest version on the Nexus. The previous versions aren’t supported.  
 * Install it through a mod manager. The manual install isn’t supported.  
-* Your skyrim version is automagically detected, always. You can’t change it. If your version isn’t supported yet, it isn’t supported yet.  
 * For a first install, choose AVX, No-CUDA, Release, Extreme performance configuration.  
 * If you have a problem, reinstall with the No-AVX version. Solve your problem.   
 * Optional: once you have a stable setup with FSMP working great, improve your performance by testing:  
@@ -348,8 +198,7 @@ A: You can. See the part on compilation.
 ## How to quickly modify configs.xml {#how-to-quickly-modify-configs.xml}
 
 Use the [FSMP MCM](https://www.nexusmods.com/skyrimspecialedition/mods/104462) 😊
-
-You modified xml will need a Skyrim restart to be taken into account if [PrivateProfileRedirector SE \- Faster game start (INI file cacher)](https://www.nexusmods.com/skyrimspecialedition/mods/18860)  is installed, so disable it while you’re configuring FSMP.
+Your modified xml will need a Skyrim restart to be taken into account if [PrivateProfileRedirector SE \- Faster game start (INI file cacher)](https://www.nexusmods.com/skyrimspecialedition/mods/18860)  is installed, so disable it while you’re configuring FSMP.
 
 If you’d rather not use the MCM:
 
@@ -1086,3 +935,95 @@ I have a Ko-fi and a patreon, the link is available on the FSMP Nexus descriptio
 ## Congratulations {#congratulations}
 
 To have read until there 😊 \!
+
+## Archive: the Changelog before the wiki {#changelog}
+
+1.0.0: Initial version
+
+1.1.0: Added
+
+1. the console commands,  
+2. the section on what FSMP does and doesn’t do,  
+3. the “About CUDA” section,  
+4. the Congratulations section.
+
+1.2.0: Added
+
+1. the mistakenly forgotten ousnius in the credits, kudos to him\!  
+2. The “how to update config quickly” section  
+3. The definition of the actor states in the “smp list” and “smp detail” console commands.  
+4. Auto determination of the Skyrim version  
+5. FSMPM – The FSMP MCM  
+6. PrivateProfileRedirector SE \- Faster game start (INI file cacher)
+
+1.3.0: Added
+
+1. Fixing the jittering on BHUNP
+
+1.4.0: Updated
+
+1. Updated the compilation howto for 1.6.1130
+
+1.5.0: Updated
+
+1. Updated the compilation howto for 1.6.1170
+
+1.6.0: Updated
+
+1. Updated the compilation howto for Skyrim GOG 1.6.1179
+
+## Archive: The previous ways to manage HDT-SMP {#there-have-been-different-ways-to-manage-hdt-smp}
+
+Now, there is only one, you can pass this section if it doesn’t interest you 😊
+
+### **FSMP – Faster HDT-SMP** {#fsmp-–-faster-hdt-smp}
+
+It has been forked of Karonar1’s source code, and has reintegrated Alandtse source code for VR.
+
+* Original upload: 22 October 2021
+
+* For 1.5.97, VR, 1.6.353, 1.6.640, 1.6.659 (GOG)
+
+* Nexus link: [https://www.nexusmods.com/skyrimspecialedition/mods/57339](https://www.nexusmods.com/skyrimspecialedition/mods/57339) 
+
+* Github repository: [https://github.com/DaymareOn/hdtSMP64](https://github.com/DaymareOn/hdtSMP64) 
+
+### **Alandtse source code for VR** {#alandtse-source-code-for-vr}
+
+Alandtse’s code, forked of Karonar1’s code.
+
+* Github repository: [https://github.com/alandtse/hdtSMP64](https://github.com/alandtse/hdtSMP64) 
+
+### **Karonar1 source code** {#karonar1-source-code}
+
+Karonar1’s code, forked of aers’s.
+
+* Last improvement: 1st June 2021
+
+* Github repository: [https://github.com/Karonar1/hdtSMP64](https://github.com/Karonar1/hdtSMP64) 
+
+### **HDT-SMP (Skinned Mesh Physics)** {#hdt-smp-(skinned-mesh-physics)}
+
+Aers’s excellent mod, forked of hydrogensaysHDT source code.
+
+* Original upload: 08 December 2019
+
+* For 1.5.97, VR
+
+* Nexus link: [https://www.nexusmods.com/skyrimspecialedition/mods/30872](https://www.nexusmods.com/skyrimspecialedition/mods/30872) 
+
+* Github repository: [https://github.com/aers/hdtSMP64](https://github.com/aers/hdtSMP64) 
+
+### **hydrogensaysHDT source code** {#hydrogensayshdt-source-code}
+
+He is the original author.
+
+* Github repository: [https://github.com/HydrogensaysHDT/hdt-skyrimse-mods](https://github.com/HydrogensaysHDT/hdt-skyrimse-mods) 
+
+### **Easy wind** {#easy-wind}
+
+It is a repackaging by yours truly of HDT SMP Wind which has been built from unavailable source code forked from aers code by nexusid1234.
+
+* Nexus link: [https://www.nexusmods.com/skyrimspecialedition/mods/57270](https://www.nexusmods.com/skyrimspecialedition/mods/57270) 
+
+* HDT SMP Wind Nexus link: [https://www.nexusmods.com/skyrimspecialedition/mods/31936](https://www.nexusmods.com/skyrimspecialedition/mods/31936) 
