@@ -4,7 +4,7 @@ FSMP allows to apply advanced physics on actors via xml settings files.
 In computer terms, it is a dll using a physics library, Bullet, to calculate moves to apply on Skyrim meshes belonging to actors, depending on xml settings files.
 FSMP is highly configurable, especially concerning its performance.
 
-## **What it doesn’t do:**
+## What it doesn’t do
 
 It doesn’t provide any xml physics configuration file.
 It doesn’t know the difference between a cape and a breast.
