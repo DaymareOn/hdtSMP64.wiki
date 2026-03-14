@@ -4,9 +4,9 @@
 
 \--  A real user this week requesting help by nexus private message –
 
-# **Preliminaries** {#preliminaries}
+# **Preliminaries**
 
-## Foreword {#foreword}
+## Foreword
 
 *At the time I update these lines, FSMP has 2,066,051 unique downloads since the 21st October 2021, which should mean as many unique users in 4 years.*
 *Thank you* 😊*\!*
@@ -14,7 +14,7 @@
 *This User guide aims to try and solve some of these challenges.*
 *I hope to update it each time I see a way to save my time and your time.*
 
-## The Hall of Fame {#the-hall-of-fame}
+## The Hall of Fame
 
 Oh my\! How many people to credit and thank\!
 
@@ -51,105 +51,105 @@ Those are people who have contributed to code and build, please regard them as n
 
 I may have forgotten people. If you find so, please kindly inform me, I’ll fix it.
 
-## What does FSMP do? {#what-does-fsmp-do?}
+## What does FSMP do?
 
 FSMP allows to apply advanced physics on actors via xml settings files.
 In computer terms, it is a dll using a physics library, Bullet, to calculate moves to apply on Skyrim meshes belonging to actors, depending on xml settings files.
 FSMP is highly configurable, specifically concerning its performance.
 
-### **What it doesn’t do:** {#what-it-doesn’t-do:}
+### **What it doesn’t do:**
 
 It doesn’t provide any xml physics configuration file.
 It doesn’t know the difference between a cape and a breast.
 It’s only an engine, the specific physics settings are set in each mod, depending on the provided meshes, and provided in xml files.
 Basically, if you have a problem that happens only on one armor, or one hair, etc, it’s very probably related to that mod and not to FSMP.
 
-## Let’s build confidence {#let’s-build-confidence}
+## Let’s build confidence
 
 You can install, reinstall, uninstall FSMP whenever you wish, however you wish, there is no risk for your save file or your load order.
 The worse that can happen is your (N)PC have grotesque deformations until you install the correct version.
 Exception: never ever install the 1.37 version, it’s cursed and will destroy your save. I have hidden it and we are currently at the 2.+ version, so you shouldn’t even have the opportunity to do so.
 
-# **Installation** {#installation}
+# **Installation**
 
-## Requirements {#requirements}
+## Requirements
 
 * SKSE. Install the latest SKSE for this Skyrim version.
 * [SMP-NPC crash fix](https://www.nexusmods.com/skyrimspecialedition/mods/91616). Mandatory for Skyrim 1.6+
 * [XP32 Maximum Skeleton Special Extended – XPMSSE](https://www.nexusmods.com/skyrimspecialedition/mods/1988). 
 * [Crash Logger SSE AE VR \- PDB support](https://www.nexusmods.com/skyrimspecialedition/mods/59818). Absolutely install the pdb related to your Skyrim version too.
 
-## Recommended mods {#recommended-mods}
+## Recommended mods
 
 ### [Free FPS](https://www.nexusmods.com/skyrimspecialedition/mods/51229). Before complaining about SMP performance, improve your setup with this guide by yours truly :)
 
-### **Clean up the physics outfit \- Collision reset** {#clean-up-the-physics-outfit---collision-reset}
+### **Clean up the physics outfit \- Collision reset**
 
 [https://www.nexusmods.com/skyrimspecialedition/mods/86845](https://www.nexusmods.com/skyrimspecialedition/mods/86845)
 
 Physics outfits are essential elements that add life to Skyrim. However, one inconvenience is that physics can break after dynamic movement. So this mod was born to solve it immersively.
 Thanks to skypia :)
 
-### **Dynamic HDT \- Papyrus Script Extension for Faster HDT-SMP** {#dynamic-hdt---papyrus-script-extension-for-faster-hdt-smp}
+### **Dynamic HDT \- Papyrus Script Extension for Faster HDT-SMP**
 
 [https://www.nexusmods.com/skyrimspecialedition/mods/63017](https://www.nexusmods.com/skyrimspecialedition/mods/63017)
 
 To be able to change the physics configuration at runtime, through papyrus
 Thanks to SesamePaste :)
 
-### **CC Bone Colossus Skeleton Fix** {#cc-bone-colossus-skeleton-fix}
+### **CC Bone Colossus Skeleton Fix**
 
 [https://www.nexusmods.com/skyrimspecialedition/mods/63167](https://www.nexusmods.com/skyrimspecialedition/mods/63167)
 
 To solve the infamous colossus bone bug
 Thanks to Yanjding :)
 
-### **HDT-SMP Force Fields** {#hdt-smp-force-fields}
+### **HDT-SMP Force Fields**
 
 [https://www.nexusmods.com/skyrimspecialedition/mods/79899](https://www.nexusmods.com/skyrimspecialedition/mods/79899)
 
 Allows spells and effects to interact with HDT-SMP. Fireballs will not only send cheese wedges flying, but also mess up your hair. Immersion\!
 Thanks to jg1 :)
 
-### **SMP Wind** {#smp-wind}
+### **SMP Wind**
 
 [https://www.nexusmods.com/skyrimspecialedition/mods/76776](https://www.nexusmods.com/skyrimspecialedition/mods/76776)
 
 Another implementation of wind.
 Thanks to jg1 :)
 
-## FAQ \- Frequently Asked Questions {#faq---frequently-asked-questions}
+## FAQ \- Frequently Asked Questions
 
-### **Q: What is [AVX](https://en.wikipedia.org/wiki/Advanced_Vector_Extensions)?** {#q:-what-is avx?}
+### **Q: What is [AVX](https://en.wikipedia.org/wiki/Advanced_Vector_Extensions)?**
 
 A: Advanced\_Vector\_Extensions are extensions to the instruction sets for microprocessors from AMD and Intel. All Intel CPUs starting with Sandy Bridge in 2011 and AMD processors on their "Bulldozer" architecture and beyond offer this set of instructions.
 Three versions exist: AVX, AVX2 and AVX512.
 
-### **Q: How do I know if my CPU supports AVX, and if so, which AVX?** {#q:-how-do-i-know-if-my-cpu-supports-avx,-and-if-so,-which-avx?}
+### **Q: How do I know if my CPU supports AVX, and if so, which AVX?**
 
 A: [https://www.quora.com/How-can-I-determine-if-my-CPU-supports-AVX-instructions](https://www.quora.com/How-can-I-determine-if-my-CPU-supports-AVX-instructions)
 
-### **Q: What is [CUDA](https://en.wikipedia.org/wiki/CUDA)?** {#q:-what-is cuda?}
+### **Q: What is [CUDA](https://en.wikipedia.org/wiki/CUDA)?**
 
 A: CUDA is a NVidia API enabling general purpose processing on the GPU. Useful when the GPU is powerful, the calculus are adapted for GPU, and the transfers between the CPU and GPU minimal.
 
-### **Q: How do I know if my GPU supports CUDA?** {#q:-how-do-i-know-if-my-gpu-supports-cuda?}
+### **Q: How do I know if my GPU supports CUDA?**
 
 A: AMD GPU don't support CUDA, see [here](https://en.wikipedia.org/wiki/CUDA#GPUs_supported) which NVidia GPU support CUDA.
 
-### **Q: is there another CPU instruction set that I should be aware of?** {#q:-is-there-another-cpu-instruction-set-that-i-should-be-aware-of?}
+### **Q: is there another CPU instruction set that I should be aware of?**
 
 A: Yes, your CPU must support the [SSE 4.1 cpu instruction set](https://en.wikipedia.org/wiki/SSE4#SSE4.1).
 
-### **Q: What is [Bullet](https://github.com/bulletphysics/bullet3)? Do I need to install anything Bullet?** {#q:-what-is bullet?-do-i-need-to-install-anything-bullet?}
+### **Q: What is [Bullet](https://github.com/bulletphysics/bullet3)? Do I need to install anything Bullet?**
 
 A: Bullet is a physics library enabling to do physics collision calculus, among other physics calculus. You don't need to install the Bullet library.
 
-### **Q: Does this need the previous version of HDT-SMP?** {#q:-does-this-need-the-previous-version-of-hdt-smp?}
+### **Q: Does this need the previous version of HDT-SMP?**
 
 A: This is a replacer for HDT-SMP. This totally replaces the previous version of HDT-SMP. You don't need HDT-SMP.
 
-### **Q: How can I have better performance?** {#q:-how-can-i-have-better-performance?}
+### **Q: How can I have better performance?**
 
 A: Those below are suggestions, be smart about them, and report your own tips :)
 
@@ -157,29 +157,29 @@ a) configure this mod with the [FSMP MCM](https://www.nexusmods.com/skyrimspecia
 b) [Free FPS](https://www.nexusmods.com/skyrimspecialedition/mods/51229) (shameless promotion, since I'm the author too).
 c) write your own hdt smp xml files: here is treota's [Guide to HDT-SMP Users/Modders](https://forums.nexusmods.com/index.php?/topic/3800385-a-guide-to-hdt-smp-usersmodders/#entry34554535), and here is [FSMP-Validator](https://www.nexusmods.com/skyrimspecialedition/mods/68803) in which there is the hdtSMP64.xsd file where you can find exactly all I know about the smp xml.
 
-### **Q: What is the difference between the configs.xml file and the other HDT-SMP xml files?** {#q:-what-is-the-difference-between-the-configs.xml-file-and-the-other-hdt-smp-xml-files?}
+### **Q: What is the difference between the configs.xml file and the other HDT-SMP xml files?**
 
 A: The configs.xml file configure the functions provided by the physics engine (of the dll provided by this mod, exactly), the other xml files declare which bones, which collisions, the precise values of bouncing, collisions, etc.
 
-### **Q: HDT-SMP or CBPC?** {#q:-hdt-smp-or-cbpc?}
+### **Q: HDT-SMP or CBPC?**
 
 A: I used both, and endorsed gratefully CBPC. [CBPC description page](https://www.nexusmods.com/skyrimspecialedition/mods/21224) is enlightening.
 
-### **Q: Can we include wind?** {#q:-can-we-include-wind?}
+### **Q: Can we include wind?**
 
 A: It's included from 1.49.0 version, and jg1 provided another implementation in SMP Wind.
 
 [Easy Wind](https://www.nexusmods.com/skyrimspecialedition/mods/57270) and this mod won't be mergeable as long as nexusid1234's source code for wind isn't available, or he merges them himself, or somebody reimplements it from the articles he wrote. Easy wind and this mod are totally incompatible, the last one loaded wins.
 
-### **Q: This mod generates bugs or CTDs, what can I do?** {#q:-this-mod-generates-bugs-or-ctds,-what-can-i-do?}
+### **Q: This mod generates bugs or CTDs, what can I do?**
 
 A: Report the bugs. You may even solve them :)
 
-### **Q: I'd like to see the code, compile myself, add functionalities, etc.** {#q:-i'd-like-to-see-the-code,-compile-myself,-add-functionalities,-etc.}
+### **Q: I'd like to see the code, compile myself, add functionalities, etc.**
 
 A: You can. See the part on compilation.
 
-## Installing FSMP {#installing-fsmp}
+## Installing FSMP
 
 * Install the requirements.  
 * Take the latest version on the Nexus. The previous versions aren’t supported.  
@@ -193,9 +193,9 @@ A: You can. See the part on compilation.
     * improves visibly the simulation quality (it depends on your own very specific setup, so don’t ask, and test by yourself; it’s no use to improve the quality configuration if you can’t perceive it);  
     * doesn’t lower the performance under what you’re willing to accept. Test in a small room (no NPC, high fps) and in a crowded city (it depends on your own very specific setup, so don’t ask, and test by yourself; it’s no use to improve the quality configuration if you don’t like the fps loss).
 
-# **Configuration** {#configuration}
+# **Configuration**
 
-## How to quickly modify configs.xml {#how-to-quickly-modify-configs.xml}
+## How to quickly modify configs.xml
 
 Use the [FSMP MCM](https://www.nexusmods.com/skyrimspecialedition/mods/104462) 😊
 Your modified xml will need a Skyrim restart to be taken into account if [PrivateProfileRedirector SE \- Faster game start (INI file cacher)](https://www.nexusmods.com/skyrimspecialedition/mods/18860)  is installed, so disable it while you’re configuring FSMP.
@@ -213,7 +213,7 @@ then you run the command 'smp reset' in the game console.
 
 That way, you can quickly test your changes without restarting the game each time.
 
-## Configuring FSMP {#configuring-fsmp}
+## Configuring FSMP.
 
 FSMP is configured through the FSMP MCM or the configs.xml file found in the mod.
 
@@ -439,17 +439,17 @@ The negatives are:
 
       This scales linearly with distanceForNoWind. default is 3000.0.
 
-## Configuring BHUNP {#configuring-bhunp}
+## Configuring BHUNP
 
 If you use BHUNP, configure it with its MCM, and especially the “CBPC Physics Toggles” which stops CBPC for certain parts of the body if you use SMP for them.
 
 If you don’t, you’ll have jitters, trembling, of these body parts\!
 
-# **Solving problems** {#solving-problems}
+# **Solving problems**
 
-## Where to find help? {#where-to-find-help?}
+## Where to find help?
 
-### **If you have a problem to solve** {#if-you-have-a-problem-to-solve}
+### **If you have a problem to solve**
 
 * Read this guide\!
 
@@ -467,19 +467,19 @@ Do not:
 
 Honestly, lots of people are quite more knowledgeable than me on the subject of SMP. I’m more of an optimizer than a user myself.
 
-### **If you want to propose code** {#if-you-want-to-propose-code}
+### **If you want to propose code**
 
 Contact me (DaydreamingDay) on the FSMP Discord (invite above), or do a Push Request on my github repository: [https://github.com/DaymareOn/hdtSMP64](https://github.com/DaymareOn/hdtSMP64) 
 
-### **If you want to propose your help** {#if-you-want-to-propose-your-help}
+### **If you want to propose your help**
 
 Contact me (DaydreamingDay) on the FSMP Discord (invite above).
 
-### **External resources** {#external-resources}
+### **External resources**
 
 Treota guide: [https://forums.nexusmods.com/index.php?/topic/3800385-a-guide-to-hdt-smp-usersmodders](https://forums.nexusmods.com/index.php?/topic/3800385-a-guide-to-hdt-smp-usersmodders) 
 
-## I got a problem… {#i-got-a-problem…}
+## I got a problem…
 
 * Set your logs at level 5 (see Configuring FSMP)
 
@@ -489,7 +489,7 @@ Treota guide: [https://forums.nexusmods.com/index.php?/topic/3800385-a-guide-to-
 
 * In hdtSMP64.log?
 
-## How to do a bug report? {#how-to-do-a-bug-report?}
+## How to do a bug report?
 
 Please don’t report a CTD without a crash log from Alandtse Crashlogger, with the correct pdb installed too (see Requirements).
 
@@ -509,17 +509,13 @@ Keep in mind that if you don’t provide the requested information, I won’t be
 
 * the possible crash log.
 
-Please provide a screenshot like this one below, so that we’re sure of the versions of what’s running:
-
-![][image3]
-
 The logs are in C:\\Users\\{you windows user name}\\Documents\\My Games\\Skyrim Special Edition\\SKSE
 
 *Please keep in mind too that there is more than 900 thousands users and only one me, and that every time you force me to ask you for something that you could have given to me directly without me having to request it from you, you make me lose time from my limited free time that I could have used to advance FSMP instead. Or play with my daughter.*
 
 *Don’t ignore this, this is one of the main reasons why mod authors don’t do support to final users.*
 
-## CTDs {#ctds}
+## CTDs
 
 Please don’t report a CTD without a crash log from Alandtse Crashlogger, with the correct skyrim pdb installed too (see requirements).
 
@@ -527,13 +523,13 @@ FSMP is working every frame, so it will be visible in most crash logs, even when
 
 If the first reference of FSMP in the callstack in the crashlog mentions the function “onFrame@UnkEngine”, and there are at least one other line before in the callstack, then the crash is very possibly not related to FSMP.
 
-## Usual bugs {#usual-bugs}
+## Usual bugs
 
-### **Jitters, trembling** {#jitters,-trembling}
+### **Jitters, trembling**
 
 If you use BHUNP, check that you configured the CBPC Physics Toggles (see Configuring BHUNP).
 
-### **Invisibility** {#invisibility}
+### **Invisibility**
 
 Most invisibility bugs were on AE, and were solved with FSMP 1.50.4. However, a specific bug related to Skyrim itself has been noted. Here it is explained.
 
@@ -619,59 +615,55 @@ SkinSingleGeometry skeleton\_female.nif 7 \- VirtualHead, TestChar, (formid 0000
 
 SkinSingleGeometry skeleton\_female.nif 7 \- FemaleBrowsHuman16, TestChar, (formid 00000014 base form 00000007 head template form 00000000\)
 
-# **Advanced** {#advanced}
+# **Advanced**
 
-## Console commands {#console-commands}
+## Console commands
 
-### **smp** {#smp}
+### **smp**
 
 Prints some basic information about the number of tracked and active objects.
 
-### **smp on, smp off** {#smp-on,-smp-off}
+### **smp on, smp off**
 
 Starts/pauses the physics calculus.
 
-### **smp reset** {#smp-reset}
+### **smp reset**
 
 Reloads the configs.xml file, attempts to reload all meshes and reset the whole HDT-SMP system. However, it is a little buggy and may fail to reload some meshes or constraints properly.
 
-### **smp dumptree** {#smp-dumptree}
+### **smp dumptree**
 
 Dumps the entire node tree of the current targeted NPC to the log file.
 
-### **smp detail** {#smp-detail}
+### **smp detail**
 
 Shows extended details of all tracked actors, including active and inactive armors and head parts.
 
 The state of each actor is given, it is among these values:
 
 * Not in scene: the default state
-
 * Is player character: self-explaining, isn’t it? The physics is calculated.
-
 * Unseen by player: requires the actor to have physics, the actor is obstructed from the view of the PC: the physics isn’t calculated.
-
 * Is near player: requires the actor to have physics, the physics is calculated.
-
 * Deactivated for performance: requires the actor to have physics. The actors are ordered depending on their distance from the camera and their angle with the camera axis; a number, depending on the performance configuration, of the first actors in this list are calculated, the others are deactivated for performance.
 
-### **smp list** {#smp-list}
+### **smp list**
 
 Shows a more concise list of tracked actors.
 
-### **smp gpu** {#smp-gpu}
+### **smp gpu**
 
 (For the cuda version only) Toggles the CUDA collision algorithm, if there is at least one CUDA device available. If there is no device available, it does nothing.
 
-### **smp timing** {#smp-timing}
+### **smp timing**
 
 (For the cuda version only) Starts a timing sequence for the collision detection algorithm. The next 200 frames will switch between CPU and GPU collision. Once complete, mean and standard deviation of timings for the two collision algorithms are displayed on the console.
 
-### **smp QueryOverride** {#smp-queryoverride}
+### **smp QueryOverride**
 
 Prints DynamicHDT existing override data: for each actor, the original file and the overriding file.
 
-## About CUDA {#about-cuda}
+## About CUDA
 
 CUDA support is enabled by default, but will only work on the CUDA versions. CUDA versions with CUDA disabled in the configs.xml is absolutely not supported.
 
@@ -682,30 +674,24 @@ The absolute minimum required compute capability is CUDA 3.5, to support dynamic
 The following parts of the collision algortihm are currently GPU accelerated:
 
 * Vertex position calculations for skinned mesh bodies
-
 * Collider bounding box calculations for per-vertex and per-triangle shapes
-
 * Aggregate bounding box calculation for internal nodes of collider trees
-
 * Building collider lists for the final collision check
-
 * Sphere-sphere and sphere-triangle collision checks
-
 * Merging collision results (note that this may reduce performance for objects with lots of bones, as the merge buffer can get quite big \- still working on this\!)
 
 The following parts are still CPU-based:
 
 * Converting collision results to manifolds for the Bullet library to work with
-
 * And, of course, the solver itself, which is part of the Bullet library, not the HDT-SMP plugin
 
 This is still experimental, and may not give good performance. The old CPU collision algorithm was heavily optimized, so matching its framerate is not easy. You will need a high end GPU and a low end CPU to see any real performance benefits.
 
-## How to compile your own FSMP {#how-to-compile-your-own-fsmp}
+## How to compile your own FSMP
 
 If you wish to compile yourself, here is a compilation guide for SSE/AE/VR.
 
-### **Why?** {#why?}
+### **Why?**
 
 Excepted if you’d wish to develop your own evolutions, why would you want to do this?
 
@@ -713,20 +699,15 @@ Because you want to build a version specific to your GPU generation, it might sa
 
 I know of no other reason. If you find one, please tell me.
 
-### **How?** {#how?}
+### **How?**
 
 You will need to download and install:
 
 * Visual Studio 2019 or 2022 (I use now 2022\) (any edition, the free community edition is ok)
-
 * Git
-
 * CMake
-
 * .NET Framework 4.8 Developer Pack too
-
 * 8.1 SDK, not provided with VS2019: https://go.microsoft.com/fwlink/p/?LinkId=323507
-
 * Visual build tools 2015 update 3: https://my.visualstudio.com/Downloads?q=visual%20studio%202015\&wt.mc\_id=o\~msft\~vscom\~older-downloads, take the dvd version and install it
 
 Open a VS2019/VS2022 command prompt (just push the windows key, and begin to type "x64 Native Tools Command Prompt for VS2019" (or 2022)).
@@ -742,39 +723,25 @@ The included bullet code was the same version as aers used when compiling, 2.89,
 This has changed since 1.49.0, we now use bullet 3.24. This allowed for multi-threaded calls to bullet.
 
 cd C:\\
-
 mkdir Games
-
 cd Games
-
 mkdir "Faster HDT-SMP"
-
 cd "Faster HDT-SMP"
-
 git clone https://github.com/microsoft/Detours.git
-
 cd Detours
-
 nmake
 
 * For the Special Edition, download skse64\_2\_00\_20.7z from https://skse.silverlock.org and unpack into C:\\Games\\Faster HDT-SMP\\ (source code is included in the official distribution).
-
 * For the Steam Anniversary Edition, take the last preliminary AE build (currently 2\_02\_06). (NB: This guide hasn't been updated for the specific 2\_02\_03 version).
-
 * For the GOG Anniversary Edition, take the GOG build (currently 2\_02\_06). (NB: This guide hasn't been updated for the specific 2\_02\_03 version).
-
 * For the VR edition, take the last VR build (currently 2\_00\_12).
 
 Get the HDT-SMP source:
 
 cd C:\\Games\\"Faster HDT-SMP"\\skse64\_2\_00\_20\\src\\skse64
-
 git init
-
 git remote add origin https://github.com/DaymareOn/hdtSMP64/
-
 git fetch﻿
-
 git checkout master
 
 For VR, "skse64" is replaced by "sksevr", this is true for following instructions too.
@@ -784,13 +751,9 @@ NB: in the 2\_02\_06\_gog version, there is no ‘skse64’ and ‘common’ fol
 The arborescence must be like this:
 
 skse64\_2\_00\_20\\
-
 skse64\_2\_00\_20\\Data
-
 skse64\_2\_00\_20\\src
-
 skse64\_2\_00\_20\\src\\common (and not common\\common)
-
 skse64\_2\_00\_20\\src\\skse64
 
 So:
@@ -918,65 +881,51 @@ If you choose a CUDA version, and wish max performance, you can configure the CU
 
 Then 'F7'.
 
-# **Postliminaries** {#postliminaries}
+# **Postliminaries**
 
-## Contact {#contact}
+## Contact
 
 DO NOT contact me for support by DM, whether on Nexus, Discord or Github.
-
 DO NOT think I will read the forums (too many people, too much to read, too low signal/noise ratio).
-
 For other reasons: you can contact me on the Nexus by DM, on Discord. It’s no problem at all to ping me on Discord.
 
 Here is a FSMP Discord server invite: [https://discord.gg/tvWRzcKPV3](https://discord.gg/tvWRzcKPV3)
 
 I have a Ko-fi and a patreon, the link is available on the FSMP Nexus description page.
 
-## Congratulations {#congratulations}
+## Congratulations
 
 To have read until there 😊 \!
 
-## Archive: the Changelog before the wiki {#changelog}
+## Archive: the Changelog before the wiki
 
 1.0.0: Initial version
-
 1.1.0: Added
-
 1. the console commands,  
 2. the section on what FSMP does and doesn’t do,  
 3. the “About CUDA” section,  
 4. the Congratulations section.
-
 1.2.0: Added
-
 1. the mistakenly forgotten ousnius in the credits, kudos to him\!  
 2. The “how to update config quickly” section  
 3. The definition of the actor states in the “smp list” and “smp detail” console commands.  
 4. Auto determination of the Skyrim version  
 5. FSMPM – The FSMP MCM  
 6. PrivateProfileRedirector SE \- Faster game start (INI file cacher)
-
 1.3.0: Added
-
 1. Fixing the jittering on BHUNP
-
 1.4.0: Updated
-
 1. Updated the compilation howto for 1.6.1130
-
 1.5.0: Updated
-
 1. Updated the compilation howto for 1.6.1170
-
 1.6.0: Updated
-
 1. Updated the compilation howto for Skyrim GOG 1.6.1179
 
-## Archive: The previous ways to manage HDT-SMP {#there-have-been-different-ways-to-manage-hdt-smp}
+## Archive: The previous ways to manage HDT-SMP
 
 Now, there is only one, you can pass this section if it doesn’t interest you 😊
 
-### **FSMP – Faster HDT-SMP** {#fsmp-–-faster-hdt-smp}
+### **FSMP – Faster HDT-SMP**
 
 It has been forked of Karonar1’s source code, and has reintegrated Alandtse source code for VR.
 
@@ -994,7 +943,7 @@ Alandtse’s code, forked of Karonar1’s code.
 
 * Github repository: [https://github.com/alandtse/hdtSMP64](https://github.com/alandtse/hdtSMP64) 
 
-### **Karonar1 source code** {#karonar1-source-code}
+### **Karonar1 source code**
 
 Karonar1’s code, forked of aers’s.
 
@@ -1002,7 +951,7 @@ Karonar1’s code, forked of aers’s.
 
 * Github repository: [https://github.com/Karonar1/hdtSMP64](https://github.com/Karonar1/hdtSMP64) 
 
-### **HDT-SMP (Skinned Mesh Physics)** {#hdt-smp-(skinned-mesh-physics)}
+### **HDT-SMP (Skinned Mesh Physics)**
 
 Aers’s excellent mod, forked of hydrogensaysHDT source code.
 
@@ -1014,13 +963,13 @@ Aers’s excellent mod, forked of hydrogensaysHDT source code.
 
 * Github repository: [https://github.com/aers/hdtSMP64](https://github.com/aers/hdtSMP64) 
 
-### **hydrogensaysHDT source code** {#hydrogensayshdt-source-code}
+### **hydrogensaysHDT source code**
 
 He is the original author.
 
 * Github repository: [https://github.com/HydrogensaysHDT/hdt-skyrimse-mods](https://github.com/HydrogensaysHDT/hdt-skyrimse-mods) 
 
-### **Easy wind** {#easy-wind}
+### **Easy wind**
 
 It is a repackaging by yours truly of HDT SMP Wind which has been built from unavailable source code forked from aers code by nexusid1234.
 
