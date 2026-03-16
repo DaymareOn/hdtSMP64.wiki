@@ -32,7 +32,7 @@ cmake
 
 ### Building
 ```
-git clone -b test https://github.com/Backporter/hdtSMP64.git
+git clone -b dev https://github.com/DaymareOn/hdtSMP64.git
 cd hdtSMP64
 git submodule update --init --recursive
 cmake --preset vs2022-windows-nocuda-avx2
