@@ -30,18 +30,14 @@ cmake
 git clone -b dev https://github.com/DaymareOn/hdtSMP64.git
 cd hdtSMP64
 git submodule update --init --recursive
-cmake --preset vs2022-windows-nocuda-avx2
+cmake --preset vs2022-windows-avx2
 cmake --build build --config Release
 ```
 ## Build Targets
-- vs2022-windows-nocuda
-- vs2022-windows-nocuda-avx
-- vs2022-windows-nocuda-avx2
-- vs2022-windows-nocuda-avx512
-- vs2022-windows-cuda
-- vs2022-windows-cuda-avx
-- vs2022-windows-cuda-avx2
-- vs2022-windows-cuda-avx512
+- vs2022-windows
+- vs2022-windows-avx
+- vs2022-windows-avx2
+- vs2022-windows-avx512
 
 ## Until [version 2.5.1](https://github.com/DaymareOn/hdtSMP64/tree/1b0846813ce5e3ae5fa4f5eaed92b534b75c3083), FSMP is under the MIT licence.
 
