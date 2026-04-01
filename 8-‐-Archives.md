@@ -110,3 +110,11 @@ The plugin will use the most powerful available CUDA-capable card, regardless of
 anything else. In theory, it's possible to have a Radeon as the primary graphics card, and an nVidia card in
 the same machine for CUDA and physics. I've tested this with two GeForce cards (a 1080Ti and a 1030) in the
 same system, but not a Radeon and a GeForce.
+
+## SMP console commands for the CUDA version
+### smp gpu
+(For the cuda version only) Toggles the CUDA collision algorithm, if there is at least one CUDA device available. If there is no device available, it does nothing.
+
+#### smp timing
+(For the cuda version only) Starts a timing sequence for the collision detection algorithm. The next 200 frames will switch between CPU and GPU collision. Once complete, mean and standard deviation of timings for the two collision algorithms are displayed on the console.
+
