@@ -24,11 +24,5 @@ The state of each actor is given, it is among these values:
 # smp list
 Shows a more concise list of tracked actors.
 
-# smp gpu
-(For the cuda version only) Toggles the CUDA collision algorithm, if there is at least one CUDA device available. If there is no device available, it does nothing.
-
-# smp timing
-(For the cuda version only) Starts a timing sequence for the collision detection algorithm. The next 200 frames will switch between CPU and GPU collision. Once complete, mean and standard deviation of timings for the two collision algorithms are displayed on the console.
-
 # smp QueryOverride
 Prints DynamicHDT existing override data: for each actor, the original file and the overriding file.
