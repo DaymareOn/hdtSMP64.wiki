@@ -17,11 +17,6 @@ I know of no other reason. If you find one, please tell me.
 - [CommonLibSSENG](https://github.com/alandtse/CommonLibVR/tree/ng) Add this as as an environment variable `CommonLibSSEPath`
 - CUDA Toolkit 11.6
 
-### User requirements
-
-- [Address Library for SKSE](https://www.nexusmods.com/skyrimspecialedition/mods/32444) is needed for SSE/AE
-- [VR Address Library for SKSEVR](https://www.nexusmods.com/skyrimspecialedition/mods/58101) is needed for VR
-
 ### Register Visual Studio as a generator
 
 - Open `x64 Native Tools Command Prompt`
