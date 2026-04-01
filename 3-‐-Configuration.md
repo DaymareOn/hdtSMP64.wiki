@@ -18,6 +18,9 @@ FSMP is configured through the FSMP MCM or the configs.xml file found in the mod
 All of this is explained in the FSMP MCM, but some parts are better explained here, because I haven’t the place to explain it in the MCM.
 
 Here is the [commented file of the last version](https://raw.githubusercontent.com/DaymareOn/hdtSMP64/refs/heads/master/configs/configs.xml).
+
+Here is the [commented validator of the last version](https://raw.githubusercontent.com/DaymareOn/hdtSMP64/refs/heads/dev/configs/configs.xsd). You can look at it nicely by uploading it to this [xsd viewer](https://xsdviewer.com/).
+
 ### A bit more info here on min-fps
 
 min-fps: (int 60-300), is the main frequency at which physics simulation will advance; in fact, it defines the main period of time at which the physics simulation will advance; (p=1/f).
