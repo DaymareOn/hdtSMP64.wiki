@@ -5,7 +5,7 @@ Prints some basic information about the number of tracked and active objects.
 Starts/pauses the physics calculus.
 
 # smp reset
-Reloads the configs.xml file, attempts to reload all meshes and reset the whole HDT-SMP system. However, it is a little buggy and may fail to reload some meshes or constraints properly.
+Reloads the configs.xml file, attempts to reload all meshes and reset the whole HDT-SMP system.
 
 # smp dumptree
 Dumps the entire node tree of the current targeted NPC to the log file.
