@@ -23,9 +23,9 @@ Thanks to Yanjding :)
 Allows spells and effects to interact with HDT-SMP. Fireballs will not only send cheese wedges flying, but also mess up your hair. Immersion\!<br>
 Thanks to jg1 :)
 
-## [SMP Wind](https://www.nexusmods.com/skyrimspecialedition/mods/76776)
+## [SMP Wind](https://github.com/Backporter/smp-wind)
 Another implementation of wind.<br>
-Thanks to jg1 :)
+Thanks to jg1 and Kernel Panic:)
 
 ## [Free FPS](https://www.nexusmods.com/skyrimspecialedition/mods/51229)
 Before complaining about SMP performance, improve your setup with this guide by yours truly :)
