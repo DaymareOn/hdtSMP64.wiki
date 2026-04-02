@@ -1,6 +1,5 @@
 # Requirements
 
-* [SKSE](https://skse.silverlock.org/) Install the latest SKSE for this Skyrim version.
 * [XP32 Maximum Skeleton Special Extended – XPMSSE](https://www.nexusmods.com/skyrimspecialedition/mods/1988)
 * [Crash Logger SSE AE VR \- PDB support](https://www.nexusmods.com/skyrimspecialedition/mods/59818) Absolutely install the pdb related to your Skyrim version too.
 - [Address Library for SKSE](https://www.nexusmods.com/skyrimspecialedition/mods/32444) is needed for SSE/AE
