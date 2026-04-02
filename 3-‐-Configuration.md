@@ -25,12 +25,14 @@ Here is the [commented validator of the last version](https://raw.githubusercont
 
 We run lots of things in parallel threads, so most of your physics don't impact your fps.
 
-Here are some info about budgetMS, the cpu time you reserve for FSMP each frame:
+You can see in the logs how many milliseconds you use each frame for FSMP:
 * 1.0ms = SMP cost very light
 * 1ms to 3 ms = SMP cost Normal
 * 3ms to 5ms = SMP cost high
 * 5ms to 8ms = SMP cost very high
 * Above 8ms = You need to manage SMP items in your game °_° !
+
+This cost is limited by budgetMS, the cpu time you reserve for FSMP each frame.
 
 ### A bit more info here on min-fps
 
