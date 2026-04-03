@@ -1,4 +1,4 @@
-# Changelog 2.5.1 -> 3.0.0
+# Version 3.0.0
 All notable player-facing changes are documented here.
 ---
 ### ⚡ Performance Improvements
