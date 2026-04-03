@@ -26,7 +26,7 @@
 - **Fixed preset loading** — loading a preset now correctly reflects success or failure, and the "currently loaded" label is properly tracked even across save/load cycles.
 - **Fixed potential logic inconsistency in config parsing.**
 - **Fixed a bug where existing saves could display incorrect or missing page labels in the MCM.**
-- **<ins>Major thanks to Asdt123123, KernelPanic, Alandtse and /bin/cat for this astounding work!</ins>**
+- **<ins>Major thanks to Asdt123123, BackPorter, Alandtse and /bin/cat for this astounding work!</ins>**
 ---
 ### ✨ New Features
 - **BudgetMS: Time-based physics budget** — The physics timing system has been redesigned. Instead of a frame percentage, you now set a `budgetMs` value: the maximum number of milliseconds FSMP can use per frame. This makes behavior more predictable across different hardware and frame rates. The metrics display has also been improved to show clearer frame-time impact numbers.
@@ -65,7 +65,7 @@
 ---
 ### Library change
 - FSMP now uses CommonLibSSE instead of SKSE.
-Major thanks to KernelPanic for this enormous work! 
+Major thanks to BackPorter for this enormous work! 
 - For the users, it means that FSMP is now version-independent.
 - For the modders, it means the codebase is a lot more readable and easily modifiable / buildable, come contribute :) !
 ---
