@@ -38,6 +38,7 @@
 - **Better dev build identification** — Dev builds now log their exact version string (e.g. `hdtsmp64 v3.0.0-dev-abc1234`) at startup.
 - **MCM — Frame Time Budget control**: A new slider "Allowed frame time budget for SMP (ms)" is now available in the MCM under the auto-adjust section. This replaces the old "Percentage of frame time" approach and lets you set a direct millisecond budget (0.1–16 ms) for SMP physics per frame.
 - **MCM — Active preset indicator**: The Presets page now highlights the currently loaded preset with a "Loaded!" label so you always know which preset is active.
+- **<ins>Major thanks to Asdt123123 and Kanin-Hop for this astounding work!</ins>**
 ---
 ### 🗑️ Removals / Cleanup
 - **CUDA support has been removed** — CUDA-accelerated physics was unmaintained and caused build complexity with no practical benefit. All users were already running the CPU path. The FOMOD installer and the MCM have been cleaned up accordingly.
