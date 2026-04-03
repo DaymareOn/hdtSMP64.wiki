@@ -1,5 +1,4 @@
 # Version 3.0.0
-All notable player-facing changes are documented here.
 ---
 ### ⚡ Performance Improvements
 - **Loading hair/outfit physics in RaceMenu is now 2–4× faster** — `SystemCreator` was heavily optimized: bone lookups are now O(1) via hash maps, triangle-building no longer spams heap allocations, collision shapes are built in parallel, and F16C hardware instructions are used to convert bone weights on supported CPUs (AVX2+).
