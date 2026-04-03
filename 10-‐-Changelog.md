@@ -46,7 +46,7 @@
 ### ⚙️ Default Configuration Changes (configs.xml and MCM)
 - **Frame time budget replaces percentageOfFrameTime**: default is now **3 ms** (was 18% of frame time).
 - **numIterations (Simulation quality)**: default raised from **8 → 16**.
-- **maxSubSteps**: default raised from **1 → 4** (more sub-steps per frame for more stable simulation - it was the real applied value).
+- **maxSubSteps**: default raised from **1 → 4** (more sub-steps per frame for more stable simulation - it was the real applied value in previous versions).
 - **enableCuda and groupIterations** entries removed from all config files.
 - **<ins>Major thanks to Kanin-Hop for his very helpful work in the MCM and wiki!</ins>**
 ---
