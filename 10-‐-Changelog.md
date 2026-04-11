@@ -34,6 +34,7 @@
 - **AVX build is now the default** — The installer now defaults to the AVX variant (better performance on modern CPUs) instead of the no-AVX fallback.
 - **AVX variant is logged at startup** — The log file now reports which AVX level the DLL was compiled for, making it easier to verify your installation.
 - **Config and SMP reset events are now logged** — When the physics config is loaded or SMP resets, the active settings are written to the log. Useful for diagnosing configuration issues.
+- **Dynamic HDT provides 2 new functions:** enabling/disabling physics on a bone; reset physics, with or without snapping back to reference pose.
 - **XSD schema for `configs.xml`** — An XSD validation file is now included, allowing mod authors to validate their `configs.xml` files in editors like VS Code or Notepad++ before shipping.
 - **Better dev build identification** — Dev builds now log their exact version string (e.g. `hdtsmp64 v3.0.0-dev-abc1234`) at startup.
 - **MCM — Frame Time Budget control**: A new slider "Allowed frame time budget for SMP (ms)" is now available in the MCM under the auto-adjust section. This replaces the old "Percentage of frame time" approach and lets you set a direct millisecond budget (0.1–16 ms) for SMP physics per frame.
