@@ -26,6 +26,7 @@
 - **Fixed preset loading** — loading a preset now correctly reflects success or failure, and the "currently loaded" label is properly tracked even across save/load cycles.
 - **Fixed potential logic inconsistency in config parsing.**
 - **Fixed a bug where existing saves could display incorrect or missing page labels in the MCM.**
+- **Ignore constraints declared by modders between two non-physics-enabled bones.**
 - **<ins>Major thanks to Asdt123123, BackPorter, Alandtse and /bin/cat for this astounding work!</ins>**
 ---
 ### ✨ New Features
