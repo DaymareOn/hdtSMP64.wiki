@@ -15,7 +15,7 @@
 - **Facial morphs no longer break** — Fixed a Skyrim bug where hard-part items (like SMP hair) could cause face morphs (expressions, RaceMenu morphs) to stop working. Affects characters with physics-enabled hair or head accessories.
 - **Fixed head corruption leading to CTD** — Corrected an issue where face geometry (FaceGen) processing could corrupt data over time and eventually crash the game.
 - **Dynamic HDT (DHDT) no longer corrupts game saves** — Saving while a DHDT override was active could make the save impossible to load. This is now fixed with a safer save/load system.
-- **Improved DHDT transfer stability** — Switching physics presets via DHDT no longer causes visual explosions or constraint glitches. World transforms are now properly computed before transferring velocities between rigs.
+- **Improved DHDT transfer stability** — Switching physics presets via DHDT no longer causes visual explosions or constraint glitches. World transforms are now properly computed before transferring velocities between rigs. Thread safety is ensured.
 - **Bone name matching is now case-insensitive** — Short or mixed-case bone names no longer cause SMP glitches or physics failures.
 - **Fixed race condition in transform writes** — Transform data is now safely written on the main thread, preventing rare physics corruption.
 - **Fixed a memory leak in skeleton nodes** — Previously, skeleton nodes were not always properly cleaned up, which could cause memory growth over long sessions.
