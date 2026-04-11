@@ -30,7 +30,7 @@
 ---
 ### ✨ New Features
 - **BudgetMS: Time-based physics budget** — The physics timing system has been redesigned. Instead of a frame percentage, you now set a `budgetMs` value: the maximum number of milliseconds FSMP can use per frame. This makes behavior more predictable across different hardware and frame rates. The metrics display has also been improved to show clearer frame-time impact numbers.
-- **Improved wind simulation** — The wind implementation has been overhauled for more realistic and stable cloth/hair movement in wind zones.
+- **Improved wind simulation** — The wind implementation has been overhauled for more realistic and stable cloth/hair movement in wind zones. A new xml setting allows to configure the intensity of wind per-bone.
 - **AVX build is now the default** — The installer now defaults to the AVX variant (better performance on modern CPUs) instead of the no-AVX fallback.
 - **AVX variant is logged at startup** — The log file now reports which AVX level the DLL was compiled for, making it easier to verify your installation.
 - **Config and SMP reset events are now logged** — When the physics config is loaded or SMP resets, the active settings are written to the log. Useful for diagnosing configuration issues.
