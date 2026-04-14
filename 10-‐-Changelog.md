@@ -1,3 +1,14 @@
+# Version 3.1.0
+---
+### ⚡ Performance Improvements
+- Significantly improving performance: enhanced physics simulation performance with optimized collision detection and motion prediction for skinned meshes (optimize broadphase, and batch parallel better). 
+---
+### 🐛 Bug Fixes
+- CTD fix: improved stability when loading actor skeleton and geometry data by preventing crashes from invalid memory references in character models (correctly handle broken head meshes to avoid crashes/corruption). The root cause appears to be bad LE ports which the engine internally handles properly, but we don't.
+- CTD fix: guard against invalid nodes to avoid CTDs (OpenAnimationReplacer creates dummy characters in the main menu which will lead to FSMP reading invalid data and crashing.)
+- Validator fix: correctly made wind-factor a positive float rather than a [0, 1] value to reflect the real fsmp code. Removed the obsolete wind-effect tag.
+---
+
 # Version 3.0.0
 ---
 ### ⚡ Performance Improvements
