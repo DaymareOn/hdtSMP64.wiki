@@ -1,4 +1,4 @@
-# Version 3.1.0
+# Version 3.0.1
 ---
 ### ⚡ Performance Improvements
 - Significantly improving performance: enhanced physics simulation performance with optimized collision detection and motion prediction for skinned meshes (optimize broadphase, and batch parallel better). 
