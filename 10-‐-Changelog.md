@@ -1,3 +1,13 @@
+# Version 3.0.2
+---
+### ⚡ Performance Improvements
+- Significantly improving performance: enhanced physics simulation performance with optimized collision detection and motion prediction for skinned meshes (optimize broadphase, and batch parallel better). 
+---
+### 🐛 Bug Fixes
+- CTD fix: Improved face geometry loading mechanisms and bone reference handling for enhanced stability and reliability. Optimized VR face geometry processing and bone name resolution (the code was only searching for the original name. If a bone had already been renamed then boom!). Existed on 2.5.1.
+- fix: face geometry crashes, invisible NPCs, some performance stutters - Replaced NPC face geometry loading mechanism with improved model-database workflow. Enhanced bone-name resolution validation with stricter memory bounds checking and printable string verification. Improved error logging for failed geometry loading and unresolved bone references (replaces the previous NiStream system with an implementation that mirrors Bethesdas. We now use their BSModelDB, which handles all the broken nifs and what not for us, and has a built-in cache layer and what not. This also implements Bottle's corrupted bone name check as a final fallback - although that should likely never be hit.)
+---
+
 # Version 3.0.1
 ---
 ### ⚡ Performance Improvements
