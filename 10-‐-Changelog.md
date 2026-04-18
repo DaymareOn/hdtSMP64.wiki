@@ -1,3 +1,8 @@
+# Version 3.0.3
+---
+### 🐛 Bug Fixes
+- fix: Fixed face geometry handling in VR mode by properly managing cached node data through cloning instead of direct mutation. Enhanced bone resolution accuracy during VR interactions. Improved diagnostic logging for face geometry operations. (This fixes the black face bug reported by an user when the face geometry is force-reloaded by the game. I assume it's caused by the fact we're mutating the npcFaceGeomNode in the skeleton merge section of processGeometry.). **<ins>Major thanks to Asdt123123 for this fix!</ins>**
+---
 # Version 3.0.2
 ---
 ### ⚡ Performance Improvements
@@ -12,10 +17,6 @@
 ### ✨ MCM
 - beauty: add background image in MCM **<ins>Sincere thanks to Kanin-Hop for this evolution!</ins>**
 ---
-
-
-
-
 # Version 3.0.1
 ---
 ### ⚡ Performance Improvements
