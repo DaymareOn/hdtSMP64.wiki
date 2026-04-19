@@ -1,7 +1,9 @@
 # Version 3.0.3
 ---
 ### 🐛 Bug Fixes
-- fix: Fixed face geometry handling in VR mode by properly managing cached node data through cloning instead of direct mutation. Enhanced bone resolution accuracy during VR interactions. Improved diagnostic logging for face geometry operations. (This fixes the black face bug reported by an user when the face geometry is force-reloaded by the game. I assume it's caused by the fact we're mutating the npcFaceGeomNode in the skeleton merge section of processGeometry.). **<ins>Major thanks to Asdt123123 for this fix!</ins>**
+- fix: fixed face geometry handling in VR mode by properly managing cached node data through cloning instead of direct mutation. Enhanced bone resolution accuracy during VR interactions. Improved diagnostic logging for face geometry operations. (This fixes the black face bug reported by an user when the face geometry is force-reloaded by the game. I assume it's caused by the fact we're mutating the npcFaceGeomNode in the skeleton merge section of processGeometry).
+- fix: instead of overwriting the vfunc, we just use the old detour hook like in 2.5.1. Avoids breaking mods that also hook that function, while still allowing the detour chain to run (this fixes the compatibility issue with Mu Joint Fix introduced in 3.0.0).
+- **<ins>Major thanks to Asdt123123 for these fixes!</ins>**
 ---
 # Version 3.0.2
 ---
