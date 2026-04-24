@@ -1,3 +1,8 @@
+# Version 3.0.4
+---
+### ✨ MCM
+- user-friendly: Replace blocking Debug.MessageBox in tagDefaultValue with a non-blocking Debug.Notification (On startup with only configs.xml present (no preset XMLs, or presets from an older FSMP version missing newer tags), the MCM fired a blocking popup per missing tag — e.g. "This tag isn't set in the loading file: logLevel"). **<ins>Sincere thanks to Kanin-Hop for this evolution!</ins>**
+---
 # Version 3.0.3
 ---
 ### 🐛 Bug Fixes
