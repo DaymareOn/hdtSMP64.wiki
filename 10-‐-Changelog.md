@@ -1,7 +1,7 @@
 # Version 3.0.5
 ---
 ### ⚡ Performance Improvements
-- perf: replaced 'ppl' threading system by Intel 'tbb'
+- perf: replaced 'ppl' threading system by Intel 'tbb' **<ins>Major thanks to Kanin-Hop and Asdt123123 for this improvement!</ins>**
 ----
 # Version 3.0.4
 ---
