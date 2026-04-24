@@ -1,3 +1,8 @@
+# Version 3.0.5
+---
+### ⚡ Performance Improvements
+- perf: replaced 'ppl' threading system by Intel 'tbb'
+----
 # Version 3.0.4
 ---
 ### ✨ MCM
