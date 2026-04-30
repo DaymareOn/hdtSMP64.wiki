@@ -3,6 +3,8 @@
 ### ⚡ Performance Improvements
 - perf: replaced 'ppl' threading system by Intel 'tbb' **<ins>Major thanks to Kanin-Hop and Asdt123123 for this improvement!</ins>**
 - perf: Improved physics profiling in the logs when at log level 5. **<ins>Major thanks to Asdt123123 for this improvement!</ins>**
+### ✨ MCM
+- feat, user-friendliness: removed obsolete tag groupEnableMLCP and related message from MCM and config
 
 ----
 # Version 3.0.4
