@@ -5,6 +5,8 @@
 - perf: Improved physics profiling in the logs when at log level 5. **<ins>Major thanks to Asdt123123 for this improvement!</ins>**
 ### ✨ MCM
 - feat, user-friendliness: removed obsolete tag groupEnableMLCP and related message from MCM and config
+### ✨ Validator
+- feat, user-friendliness: improved validator with new assertions (error messages when a xml file isn't valid)
 
 ----
 # Version 3.0.4
