@@ -24,5 +24,7 @@ The state of each actor is given, it is among these values:
 # smp list
 Shows a more concise list of tracked actors.
 
+#smp profile
+
 # smp QueryOverride
 Prints DynamicHDT existing override data: for each actor, the original file and the overriding file.
