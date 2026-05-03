@@ -2,7 +2,7 @@
 ---
 ### ⚡ Performance Improvements
 - perf: replaced 'ppl' threading system by Intel 'tbb'. PR#303 **<ins>Major thanks to Kanin-Hop and Asdt123123 for this improvement!</ins>**
-- perf: Improved physics profiling in the logs when at log level 5. PR#308 **<ins>Major thanks to Asdt123123 for this improvement!</ins>**
+- perf: Improved physics profiling in the logs when at log level 5, introduced the 'smp profile' command. PR#308, PR#314 **<ins>Major thanks to Asdt123123 for this improvement!</ins>**
 ### 🐛 Bug Fixes
 - fix: fixes smp reset PR#306 **<ins>Major thanks to Asdt123123 for this improvement!</ins>**
   - sometimes SMP clothing got permanently stuck, and doing "smp reset" did not fix it;
