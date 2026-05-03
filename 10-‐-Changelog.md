@@ -4,7 +4,11 @@
 - perf: replaced 'ppl' threading system by Intel 'tbb'. PR#303 **<ins>Major thanks to Kanin-Hop and Asdt123123 for this improvement!</ins>**
 - perf: Improved physics profiling in the logs when at log level 5. PR#308 **<ins>Major thanks to Asdt123123 for this improvement!</ins>**
 ### 🐛 Bug Fixes
-- fix: fixes smp reset ( 1) sometimes SMP clothing got permanently stuck, and doing "smp reset" did not fix it; 2) issues when dynamically scaled nodes were reset (animation scales a bone after we captured the original, smp reset then resets it back to 1.0); 3) the actor T pose on smp reset - now only physics items will be reset; 4) lots of pointless overhead) PR#306 **<ins>Major thanks to Asdt123123 for this improvement!</ins>**
+- fix: fixes smp reset PR#306 **<ins>Major thanks to Asdt123123 for this improvement!</ins>**
+  - sometimes SMP clothing got permanently stuck, and doing "smp reset" did not fix it;
+  - issues when dynamically scaled nodes were reset (animation scales a bone after we captured the original, smp reset then resets it back to 1.0);
+  - the actor T pose on smp reset - now only physics items will be reset;
+  - lots of pointless overhead)
 ### ✨ MCM
 - feat, user-friendliness: removed obsolete tag groupEnableMLCP and related message from MCM and config
 ### ✨ Validator
