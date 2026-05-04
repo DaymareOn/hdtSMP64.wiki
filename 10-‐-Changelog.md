@@ -3,6 +3,10 @@
 ### ⚡ Performance Improvements
 - perf: replaced 'ppl' threading system by Intel 'tbb'. PR#303 **<ins>Major thanks to Kanin-Hop and Asdt123123 for this improvement!</ins>**
 - perf: Improved physics profiling in the logs when at log level 5, introduced the 'smp profile' command. PR#308, PR#314 **<ins>Major thanks to Asdt123123 for this improvement!</ins>**
+- perf: PR#313 **<ins>Major thanks to Asdt123123 for this improvement!</ins>**
+  - prevents complex collisions (like two actors being stuck inside each other) from exploding, or just consuming tons of CPU.
+  - stops simulating if the calculated movement is too small. It's not going to make a massive change for the average user, however if you're running at 128 iterations, it's light and day.
+
 ### 🐛 Bug Fixes
 - fix: fixes smp reset PR#306 **<ins>Major thanks to Asdt123123 for this improvement!</ins>**
   - sometimes SMP clothing got permanently stuck, and doing "smp reset" did not fix it;
