@@ -13,6 +13,7 @@
   - issues when dynamically scaled nodes were reset (animation scales a bone after we captured the original, smp reset then resets it back to 1.0);
   - the actor T pose on smp reset - now only physics items will be reset;
   - lots of pointless overhead)
+- fix: restore Improved Camera compatibility (improves skeletal animation accuracy and prevents transform-related visual glitches during physics-driven updates) PR#321 **<ins>Major thanks to TwistedModding for this fix!</ins>**
 ### ✨ MCM
 - feat, user-friendliness: removed obsolete tag groupEnableMLCP and related message from MCM and config
 ### ✨ Validator
