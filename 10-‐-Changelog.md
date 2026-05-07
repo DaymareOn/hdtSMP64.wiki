@@ -16,7 +16,7 @@
 ### ✨ MCM
 - feat, user-friendliness: removed obsolete tag groupEnableMLCP and related message from MCM and config
 ### ✨ Validator
-- feat, user-friendliness: improved validator with new validations
+- feat, user-friendliness: improved validator with lots of new validations
 ----
 # Version 3.0.4
 ---
