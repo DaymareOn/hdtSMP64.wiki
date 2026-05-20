@@ -1,3 +1,7 @@
+# Version 3.0.6
+---
+- fix: restore Improved Camera compatibility (improves skeletal animation accuracy and prevents transform-related visual glitches during physics-driven updates) PR#321 **<ins>Major thanks to TwistedModding for this fix!</ins>**
+---
 # Version 3.0.5
 ---
 ### ⚡ Performance Improvements
@@ -8,12 +12,15 @@
   - stops simulating if the calculated movement is too small. It's not going to make a massive change for the average user, however if you're running at 128 iterations, it's light and day.
 
 ### 🐛 Bug Fixes
+- CTD fix: PR#326 null-check dynamicData before using it as vertex source (BSDynamicTriShape::dynamicData can be null if the mesh hasn't been
+rendered yet and the GPU buffer hasn't been populated. The previous check only tested that the shape itself was non-null, causing a null
+pointer dereference when iterating vertex positions in generateMeshBody.) **<ins>Major thanks to Alandtse for this CTD fix!</ins>**
 - fix: fixes smp reset PR#306 **<ins>Major thanks to Asdt123123 for this improvement!</ins>**
   - sometimes SMP clothing got permanently stuck, and doing "smp reset" did not fix it;
   - issues when dynamically scaled nodes were reset (animation scales a bone after we captured the original, smp reset then resets it back to 1.0);
   - the actor T pose on smp reset - now only physics items will be reset;
   - lots of pointless overhead)
-- fix: restore Improved Camera compatibility (improves skeletal animation accuracy and prevents transform-related visual glitches during physics-driven updates) PR#321 **<ins>Major thanks to TwistedModding for this fix!</ins>**
+- fix: "IsAmong" had a flaw where it would detect MOV anywhere within a string, this is invalid for finding a prefix so we've swapped to std::string::rfind, we've also removed the usage of a singleton class since it wasn't truly required. **<ins>Major thanks to Backporter for this fix!</ins>**
 ### ✨ MCM
 - feat, user-friendliness: removed obsolete tag groupEnableMLCP and related message from MCM and config
 ### ✨ Validator
