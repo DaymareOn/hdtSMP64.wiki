@@ -1,6 +1,7 @@
 # Version 3.0.6
 ---
-- fix: restore Improved Camera compatibility (improves skeletal animation accuracy and prevents transform-related visual glitches during physics-driven updates) PR#321 **<ins>Major thanks to TwistedModding for this fix!</ins>**
+### 🐛 Bug Fixes
+fix: Install the frame hooks later to avoid other mods breaking them PR#330 **<ins>Major thanks to Asdt123123 for this improvement!</ins>** (This fixes a recently reported issue where the physics simulation just outright doesn't work, as somehow the frame events are never called. Some plugin must either be hooking the same position as us and not forwarding the game call downstream, or it's doing some other magic. Divided the hook installs into two separate functions: one intended for High priority installs - where we'll more likely get called before other mod's hooks, and one that is intended for low priority hooks - where we want to give other plugins the opportunity to get the call before us since some of these hooks do not call the original function.)
 ---
 # Version 3.0.5
 ---
