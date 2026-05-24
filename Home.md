@@ -30,3 +30,7 @@ Thank you 😊 \!<br>
 However, this has brought some very specific challenges, for example how to maintain a useful and up-to-date knowledge base in a thriving and diverse community.<br>
 This wiki aims to try and solve some of these challenges.<br>
 I hope to update it each time I see a way to save my time and your time.
+
+# FSMP Commits history
+
+https://youtu.be/AO_yix7Y2b0
