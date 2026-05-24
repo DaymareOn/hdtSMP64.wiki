@@ -33,4 +33,4 @@ I hope to update it each time I see a way to save my time and your time.
 
 # FSMP Commits history
 
-https://youtu.be/AO_yix7Y2b0
+[![FSMP Commits history](http://img.youtube.com/vi/AO_yix7Y2b0/0.jpg)](http://www.youtube.com/watch?v=AO_yix7Y2b0 "FSMP Commits history")
