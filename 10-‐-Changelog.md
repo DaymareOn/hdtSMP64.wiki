@@ -1,3 +1,8 @@
+# Version 3.0.7
+---
+### ✨ MCM
+- fix: completed previous fix concerning obsolete tag groupEnableMLCP and related message from MCM and config **<ins>Major thanks to Kanin-Hop for this fix!</ins>**
+---
 # Version 3.0.6
 ---
 ### 🐛 Bug Fixes
