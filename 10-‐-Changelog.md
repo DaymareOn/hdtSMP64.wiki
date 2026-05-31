@@ -1,3 +1,7 @@
+# Version 3.1.0
+---
+- feature: improves the wind system with a continuous gust model PR#327 **<ins>Major thanks to Asdt123123 for this improvement!</ins>** (uses layered periodic gusts direction/speed, crosswind flutter, and a small off-center pressure offset so wind can induce rotation instead of only pushing bodies linearly. It keeps the existing FSMP wind controls: global wind strength, perbone wind factors, and actor obstruction scaling. The goal is to make hair, cloth, etc respond with more natural push/release and flutter, closer in spirit to the SMP Wind mod while staying integrated (and stable) with FSMP internals.)
+---
 # Version 3.0.7
 ---
 ### ✨ MCM
