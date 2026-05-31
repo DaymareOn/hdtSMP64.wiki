@@ -9,7 +9,7 @@
 ### ⚡ Performance Improvements
 - perf: very minor perf improvement PR#336 **<ins>Major thanks to Asdt123123 for this improvement!</ins>**
 ---
-# Version 3.0.7
+# Version 3.0.7 (published on Nexus within 3.1.0)
 ---
 ### ✨ MCM
 - fix: completed previous fix concerning obsolete tag groupEnableMLCP and related message from MCM and config **<ins>Major thanks to Kanin-Hop for this fix!</ins>**
