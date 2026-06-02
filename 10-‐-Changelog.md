@@ -1,3 +1,8 @@
+# Version 3.1.1
+---
+### 🐛 Bug Fixes
+- fix: VR bug (refined bone iteration and data access methods across skinning pipeline, backup/restore operations, mesh generation, and diagnostic logging components, fixed in CommonLibVR). PR#349 **<ins>Major credit to Skorm from the FSMP discord for testing, and helping figure out the VR bug!</ins>** and **<ins>Major thanks to Asdt123123 for this improvement!</ins>**
+---
 # Version 3.1.0
 ---
 ### ✨ Features
