@@ -31,7 +31,7 @@ git clone -b dev https://github.com/DaymareOn/hdtSMP64.git
 cd hdtSMP64
 git submodule update --init --recursive
 cmake --preset vs2022-windows-avx2
-cmake --build build --config Release
+cmake --build out\build\<target> --config Release
 ```
 ## Build Targets
 - vs2022-windows
