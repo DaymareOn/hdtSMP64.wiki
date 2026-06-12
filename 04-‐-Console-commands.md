@@ -28,3 +28,10 @@ Shows a more concise list of tracked actors.
 
 # smp QueryOverride
 Prints DynamicHDT existing override data: for each actor, the original file and the overriding file.
+
+# smp report
+Validates all the physics assets (physics XMLs and NIFs) of your load order and writes a timestamped report file to the SKSE log folder. Read-only: it never modifies your mods.
+
+Variants: `smp report gear` (only the gear currently equipped on tracked actors), `smp report error` (errors only), `smp report gear error`.
+
+See [Validating your mods with smp report](11-‐-Validating-your-mods-with-smp-report) for how to run it, how to read the report, and how to configure it.

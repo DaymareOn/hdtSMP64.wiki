@@ -29,6 +29,7 @@ Contact me (DaydreamingDay) on the [FSMP Discord server](https://discord.gg/tvWR
 
 # I got a problem…
 
+* If the problem happens with a specific armor, hair, body, etc.: run `smp report` in the console first. It checks every physics file in your load order and writes a report naming exactly which files are broken and why — see [Validating your mods with smp report](11-‐-Validating-your-mods-with-smp-report).
 * Set your logs at level 5 (see Configuring FSMP)
 * Look at the logs in here: C:\\Users\\{you windows user name}\\Documents\\My Games\\Skyrim Special Edition\\SKSE
 * Do you have an error about hdtSMP64 in skse64.log?
