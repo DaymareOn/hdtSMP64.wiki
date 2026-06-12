@@ -1,6 +1,9 @@
 # smp
 Prints some basic information about the number of tracked and active objects.
 
+# smp help
+Lists every available smp command with a one-line description. If you only remember one command, remember this one.
+
 # smp on, smp off
 Starts/pauses the physics calculus.
 
@@ -25,6 +28,7 @@ The state of each actor is given, it is among these values:
 Shows a more concise list of tracked actors.
 
 # smp profile
+Toggles the physics profiler capture: `smp profile [sample_frames] [print_every_frames]` (defaults: 240/240). Results go to the log.
 
 # smp QueryOverride
 Prints DynamicHDT existing override data: for each actor, the original file and the overriding file.
