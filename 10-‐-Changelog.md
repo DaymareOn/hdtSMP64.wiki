@@ -1,7 +1,7 @@
 # Version 3.2.0
 ---
 ### ✨ Features
-- The 'smp report' console command scans all your modlist, and give you warnings and errors on your physics mods. Use 'smp help' to have details on this command.
+- The 'smp report' console command scans all your modlist, and give you warnings and errors on your physics mods. Use 'smp help' to have details on this command. [Validating your mods with smp report](11-%E2%80%90-Validating-your-mods-with-smp-report) and [Dev ‐ Validator Analysis](Dev-‐-Validator-Analysis) for details
 ---
 # Version 3.1.1
 ---
