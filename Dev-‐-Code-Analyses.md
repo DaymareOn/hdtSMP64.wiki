@@ -15,6 +15,7 @@ problems…). If you are a **mod author**, you want
 | Page | Subsystem | What it covers |
 | --- | --- | --- |
 | [Validator Analysis](Dev-‐-Validator-Analysis) | `src/Validator/` | The `smp report` physics-asset validator: checks performed, pipeline architecture, design properties, usefulness, limitations, code map. |
+| [Benchmark Analysis](Dev-‐-Benchmark-Analysis) | `tests/benchmark/`, `src/Replay/` | The `smp_replay` physics benchmark: what it measures, the record/replay design, the two timing passes, the in-game build-cost readout, limitations, comparing recordings, code map. |
 
 ## Conventions for this section
 
