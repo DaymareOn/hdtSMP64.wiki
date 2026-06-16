@@ -1,3 +1,8 @@
+# Version 3.2.1
+---
+### 🐛 Bug Fixes
+- fix(validator): warn on orphaned physics marker instead of false missing-XML (A NIF can carry the "HDT Skinned Mesh Physics Object" marker string in its header string table with no NiStringExtraData block referencing it. It indicated wrong paths. Now, we emit a WARNING that the marker is leftover and no physics is applied, instead of a false "missing XML" error.) **Major credit to CodeJunkie from the FSMP discord for reporting the bug and testing the soluton!**
+---
 # Version 3.2.0
 ---
 ### ✨ Features
