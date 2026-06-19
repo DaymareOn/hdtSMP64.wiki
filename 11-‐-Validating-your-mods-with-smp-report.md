@@ -104,6 +104,7 @@ Each finding is tagged `[ERROR]` or `[WARNING]`:
 | `BSTriShape[i] (…): … data corruption` / `triangle references a non-existent vertex`          | The mesh's skin partition is internally inconsistent.                                 | Re-export / repair the NIF.                                               |
 | `_0.nif has physics data but the matching _1.nif … was not found or has no physics reference` | A weight-variant body pair is mismatched.                                             | Ensure both `_0` and `_1` reference the same physics XML.                 |
 | `_0/_1 NIF pair reference different physics XMLs` / `different number of physics XML blocks`  | The pair will behave inconsistently between weights.                                  | Make the pair match.                                                      |
+| `node '<name>' is absent from the '<skeleton>' skeleton — <bone> body skipped / N constraint(s) dropped` | (`smp report gear` only) A physics XML binds a `<bone>` or a constraint endpoint to a node the equipped actor's skeleton doesn't have. SMP silently skips that bone and drops every constraint pointing at it, so a dynamic bone anchored only through it detaches/sags. | Fix the node name in the XML, or install/enable the skeleton (or armature) mod that supplies the node. |
 
 ### Common warnings and what they mean
 
@@ -116,6 +117,26 @@ Each finding is tagged `[ERROR]` or `[WARNING]`:
 | `… is not allowed inside <…>; this tag will be ignored`                                          | An unknown/misplaced element the runtime ignores.                               |
 | `Skyrim LE / pre-SE NIF (bsVersion <n>); FSMP requires SE-format meshes`                         | The NIF is Oldrim format. Convert it (e.g. SSE NIF Optimizer).                  |
 | `vertex format not recognised by this tool`                                                      | An SSE mesh layout the structural check doesn't analyse; skipped, not an error. |
+
+### Equipped-only: the missing-node check (`smp report gear`)
+
+`smp report gear` runs one check the full scan cannot: it cross-references every node a physics
+XML binds to — each `<bone>`'s `name` and each constraint's `bodyA` / `bodyB` — against the
+**live skeleton** of the equipped actor.
+
+It has to use the live skeleton because the "static" node a physics bone is anchored to is usually
+a **skeleton bone** (for example `NPC Spine2 [Spn2]`) that is *not* stored in the armor or headpart
+NIF — the skeleton supplies it when the item is equipped and its nodes are merged in. Scanning a NIF
+file on its own therefore can't tell a genuinely-missing node from a normal skeleton-provided one,
+so this check only runs in `gear` mode (it also applies the same per-item node renaming the runtime
+does, so renamed bones resolve correctly).
+
+When a referenced node is missing, the runtime **silently** skips creating that bone and **drops
+every constraint** that points at it — normally you'd only ever see it as a line in the SMP log. A
+dynamic bone that was held in place only by a constraint to the missing node is then a free body
+under gravity and wind, so its physics detaches, sags, or falls. The report names each missing node,
+what referenced it (a bone body and/or how many constraints), and the resulting effect, so you can
+trace why a piece of equipment's physics is misbehaving.
 
 ## 5. Configuration
 
