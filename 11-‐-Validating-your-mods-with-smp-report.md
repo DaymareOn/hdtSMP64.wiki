@@ -112,6 +112,7 @@ Each finding is tagged `[ERROR]` or `[WARNING]`:
 | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
 | `Multiple "HDT Skinned Mesh Physics Object" blocks found (N); only the first is used`            | The NIF has extra physics references that the runtime ignores.                  |
 | `<tag> is set to the effective inherited default value … can be removed`                         | The tag duplicates the inherited template default; deleting it changes nothing. |
+| `<bone> "…" only restates the default bone settings … can be removed`                            | The whole `<bone>` declaration matches the bone FSMP auto-creates for an undeclared node, so it adds nothing: a referenced node gets an identical bone on demand, and an unreferenced one is inert. |
 | `<tag> is shadowed by later <tag> … can be removed`                                              | A later tag in the same block overrides this one.                               |
 | `… is out of range …; runtime clamps this value to [0, 1], so the effective value will be '<v>'` | An out-of-`[0,1]` "factor" value; the engine clamps it.                         |
 | `… is not allowed inside <…>; this tag will be ignored`                                          | An unknown/misplaced element the runtime ignores.                               |
@@ -137,6 +138,10 @@ dynamic bone that was held in place only by a constraint to the missing node is 
 under gravity and wind, so its physics detaches, sags, or falls. The report names each missing node,
 what referenced it (a bone body and/or how many constraints), and the resulting effect, so you can
 trace why a piece of equipment's physics is misbehaving.
+
+The **full** scan (`smp report`) cannot do this and says so: its NIF-discovery phase prints a note
+that the missing-node check was skipped and that you should run `smp report gear` to perform it. So a
+clean full-scan report never implies your skeleton bindings were verified — only `gear` checks them.
 
 ## 5. Configuration
 
