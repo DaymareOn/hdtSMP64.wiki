@@ -53,13 +53,13 @@ ctest --test-dir out/build/vs2022-windows-avx2 -C Release --output-on-failure
 You should see:
 
 ```
-[doctest] test cases: 15 | 15 passed | 0 failed | 0 skipped
+[doctest] test cases: 17 | 17 passed | 0 failed | 0 skipped
 [doctest] Status: SUCCESS!
 ```
 
 These check the recording file (round-trip + the safety checks), the shared bone-driving maths, the
-record-then-replay round-trip, a full run with collision, outfits coming and going, and that two runs
-match. A non-zero exit means something broke.
+record-then-replay round-trip, a full run with collision, outfits coming and going, that two runs
+match, and that the pprof profile (§5) is written correctly. A non-zero exit means something broke.
 
 ## 4. Record while playing
 
@@ -155,6 +155,8 @@ loaded C:\Temp\smp_capture.bin
   replay_step                             ...
   performDiscreteCollisionDetection       ...
   ...
+
+wrote pprof profile: C:\Temp\smp_capture.pb  (open: pprof -http=: C:\Temp\smp_capture.pb)
 ```
 
 ### Reading it
@@ -187,6 +189,8 @@ it to gauge load/equip hitches; it's separate from the per-tick cost below.
 - It runs **single-threaded with the profiler on**, so the absolute times are **inflated**. Use it to
   see *where* the time goes and the *relative* sizes — never quote a Pass 2 number as the result. Pass 1
   is the result.
+- The same breakdown is also written as a **pprof profile** you can open as an interactive flame graph
+  and diff between runs — see [The pprof profile](#the-pprof-profile) below.
 
 ### Comparing builds or machines
 
@@ -196,6 +200,48 @@ For the full do's and don'ts, see [Dev ‐ Benchmark Analysis](Dev-‐-Benchmark
 
 To compare two different **in-game setups** (e.g. different culling), record one for each and compare
 them — those are capture-time choices, so each is its own recording.
+
+### The pprof profile
+
+Every normal run also writes the Pass 2 breakdown as a [pprof](https://github.com/google/pprof)
+profile: the same per-scope tree, but as an interactive **flame graph** you can explore and — more
+usefully — **compare between two runs**. By default it lands next to the recording with a `.pb`
+extension (`smp_capture.bin` → `smp_capture.pb`); `--pprof PATH` writes it elsewhere and `--no-pprof`
+turns it off.
+
+It carries the call **nesting** (which scope ran inside which) that the flat Pass 2 text table drops,
+plus two value columns — **time** (nanoseconds) and **call count** — switchable from pprof's sample
+dropdown (top-left) or with `-sample_index`. Like Pass 2 it is the **single-threaded** breakdown, so
+treat its absolute times the way you treat Pass 2: for *where* the time goes and *relative* sizes,
+never as a headline. Pass 1 is the headline.
+
+**One-time setup** — install Go, then pprof:
+
+```powershell
+winget install GoLang.Go
+go install github.com/google/pprof@latest   # builds pprof.exe into %USERPROFILE%\go\bin
+```
+
+Reopen your terminal afterwards so the updated `PATH` is picked up (a running shell keeps the `PATH` it
+started with). The flame-graph view needs nothing else; only pprof's *call-graph* view also wants
+Graphviz (`winget install Graphviz.Graphviz`).
+
+**Explore one run** — opens a browser; pick **Flame Graph** for the call tree, or **Top**/**Peek** for a
+flat list:
+
+```powershell
+pprof -http=: C:\Temp\smp_capture.pb
+```
+
+**Compare two runs of the same recording** (before/after a change, or two builds) — the flame graph is
+coloured by the delta: red where the second run got slower, blue where it got faster:
+
+```powershell
+pprof -diff_base=before.pb after.pb -http=:
+```
+
+This is the offline way to see *which scope* a change moved; the Pass 1 headline tells you *by how much*
+overall. (The profile is uncompressed protobuf; pprof reads it directly. `gzip` it if a tool insists.)
 
 ## 6. Parity check (did the physics stay correct?)
 
@@ -226,6 +272,8 @@ file exists. See [tests/benchmark/fixtures/README.md](https://github.com/Daymare
 | `--frames N` | how many ticks to run; `0` = the whole recording; loops it if `N` is larger |
 | `--threads N` | how many worker threads; `1` = single-threaded (use for parity) |
 | `--warmup N` | throw away the first `N` timed ticks from the headline (default `0`) |
+| `--pprof PATH` | write the Pass 2 breakdown as a pprof profile to `PATH` (default: the recording with a `.pb` extension) |
+| `--no-pprof` | don't write a pprof profile |
 | `--check-golden` | parity mode: compare against the recorded result; non-zero exit on mismatch (needs a `golden=true` recording) |
 | `--tolerance F` | parity tolerance in world units (default `0.01`) |
 | `--selftest` | run the unit tests and exit |
@@ -249,3 +297,7 @@ build itself also builds the tool (it's on by default) and ships it alongside th
   `frames` count.
 - **`write` looks impossibly small** — that's expected; see the read/write note above.
 - **`smp_replay` target not found** — you didn't configure with `-DBUILD_BENCHMARK=ON`.
+- **`pprof` isn't recognised after installing it** — reopen your terminal (and, in an IDE, the IDE
+  itself) so the updated `PATH` is loaded; `go install` puts `pprof.exe` in `%USERPROFILE%\go\bin`.
+- **No `.pb` file appeared** — you passed `--no-pprof`, or the run stopped before Pass 2 (a load error,
+  an empty recording, or `--check-golden`/`--selftest`, none of which write a profile).
