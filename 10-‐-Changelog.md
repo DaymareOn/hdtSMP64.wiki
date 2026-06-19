@@ -1,3 +1,8 @@
+# Version 3.2.2
+---
+### ⚡ Performance Improvements
+- perf: inline sphere collision, mutiplication instead of division (optimization ranging up to 0.5-1ms saved in very heavy ~12ms HDTSMP_processCollision workloads) PR#361 **<ins>Major thanks to Asdt123123 for this improvement!</ins>**
+---
 # Version 3.2.1
 ---
 ### 🐛 Bug Fixes
