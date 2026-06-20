@@ -1,27 +1,23 @@
-# How to quickly modify configs.xml
-
-Use the [FSMP MCM](03-‐-The-FSMP-MCM) 😊
-
-Your modified xml will need a Skyrim restart to be taken into account if [PrivateProfileRedirector SE \- Faster game start (INI file cacher)](https://www.nexusmods.com/skyrimspecialedition/mods/18860) is installed, so disable it while you’re configuring FSMP.
-
-If you don't want to use the MCM:
-* It is MANDATORY to adapt FSMP to your setup by configuring the configs.xml file.
-* This file is in Data\\SKSE\\Plugins\\hdtSkinnedMeshConfigs.  
-* You can create a quick access to this directory in Explorer to access it quicker next time.
-* You can modify the configs.xml file while running the game :)  
-* First you modify it (no need to do it in the virtual filesystem of MO2), then you run the command 'smp reset' in the game console. That way, you can quickly test your changes without restarting the game each time.
-
 # Configuring FSMP
-## General
-FSMP is configured through the FSMP MCM or the configs.xml file found in the mod.
 
-All of this is explained in the FSMP MCM, but some parts are better explained here, because I haven’t the place to explain it in the MCM.
+It is MANDATORY to adapt FSMP to your setup. There are two ways to do it:
+
+* **The in-game [FSMP MCM](03-‐-The-FSMP-MCM)** — the easiest way 😊. A menu that edits the settings for you; most options are explained right there.
+* **Editing `configs.xml` by hand** — the underlying configuration file. This page documents that file and explains some settings in more depth than the menu has room for.
+
+## Editing configs.xml directly
+
+* `configs.xml` is in `Data\\SKSE\\Plugins\\hdtSkinnedMeshConfigs`.
+* You can create a quick access to this directory in Explorer to reach it faster next time.
+* You can edit it while the game is running (no need to do it in the virtual filesystem of MO2).
+* After editing, run `smp reset` in the game console to apply your changes without restarting the game — that way you can quickly test your changes.
+* Caveat: if [PrivateProfileRedirector SE \- Faster game start (INI file cacher)](https://www.nexusmods.com/skyrimspecialedition/mods/18860) is installed, your modified xml needs a Skyrim restart to be taken into account, so disable it while you’re configuring FSMP. (This applies to the MCM too, since it writes the same file.)
 
 Here is the [commented file of the last version](https://raw.githubusercontent.com/DaymareOn/hdtSMP64/refs/heads/master/configs/configs.xml).
 
 Here is the [commented validator of the last version](https://raw.githubusercontent.com/DaymareOn/hdtSMP64/refs/heads/dev/configs/configs.xsd). You can look at it nicely by uploading it to this [xsd viewer](https://xsdviewer.com/).
 
-### About the time used by FSMP
+## About the time used by FSMP
 
 We run lots of things in parallel threads, so most of your physics don't impact your fps.
 
@@ -34,7 +30,7 @@ You can see in the logs how many milliseconds you use each frame for FSMP:
 
 This cost is limited by budgetMS, the cpu time you reserve for FSMP each frame.
 
-### A bit more info here on min-fps
+## A bit more info here on min-fps
 
 min-fps: (int 60-300), is the main frequency at which physics simulation will advance; in fact, it defines the main period of time at which the physics simulation will advance; (p=1/f).
 
