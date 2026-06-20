@@ -3,6 +3,10 @@
 ### ⚡ Performance Improvements
 - perf: inline sphere collision, mutiplication instead of division (optimization ranging up to 0.5-1ms saved in very heavy ~12ms HDTSMP_processCollision workloads) PR#361 **<ins>Major thanks to Asdt123123 for this improvement!</ins>**
 ---
+### ✨ Features
+- feat(validator): "falling clothes": 'smp report gear' now flags physics-XML nodes that are absent from the equipped skeleton. Reported as an error in the NIF-scan violations section (this runs only in 'gear' mode: we can't tell until it's being equipped). PR#365
+- feat(validator): 'smp report' now warns on redundant `<bone>` declarations. PR#365
+---
 # Version 3.2.1
 ---
 ### 🐛 Bug Fixes
