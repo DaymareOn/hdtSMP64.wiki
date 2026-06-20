@@ -1,4 +1,4 @@
-# Version 3.2.2
+# Version 3.3.0
 ---
 ### ⚡ Performance Improvements
 - perf: inline sphere collision, mutiplication instead of division (optimization ranging up to 0.5-1ms saved in very heavy ~12ms HDTSMP_processCollision workloads) PR#361 **<ins>Major thanks to Asdt123123 for this improvement!</ins>**
@@ -6,6 +6,9 @@
 ### ✨ Features
 - feat(validator): "falling clothes": 'smp report gear' now flags physics-XML nodes that are absent from the equipped skeleton. Reported as an error in the NIF-scan violations section (this runs only in 'gear' mode: we can't tell until it's being equipped). PR#365
 - feat(validator): 'smp report' now warns on redundant `<bone>` declarations. PR#365
+---
+### 🐛 Bug Fixes
+- CTD fixes: 3 guards against nullpointers provided by the Skyrim engine (a null armor model when attaching an armor, a null skeleton's user data when 'all' skinning, a null skeleton when 'single' skinning). PR#371 **<ins>Major thanks to TonyCubed2 for reporting these crashes and suggesting fixes!</ins>**
 ---
 # Version 3.2.1
 ---
