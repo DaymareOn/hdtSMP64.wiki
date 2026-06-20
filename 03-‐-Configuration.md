@@ -1,6 +1,6 @@
 # How to quickly modify configs.xml
 
-Use the FSMP MCM 😊
+Use the [FSMP MCM](03-‐-The-FSMP-MCM) 😊
 
 Your modified xml will need a Skyrim restart to be taken into account if [PrivateProfileRedirector SE \- Faster game start (INI file cacher)](https://www.nexusmods.com/skyrimspecialedition/mods/18860) is installed, so disable it while you’re configuring FSMP.
 
