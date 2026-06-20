@@ -1,3 +1,8 @@
+# Version 3.4.0
+---
+### ✨ Features
+- feat: "Skip physics for dead actors" — SMP is skipped for dead non-player actors (corpses) to save performance; the player is never affected. Off by default, on in the Performance preset, and toggleable in the MCM. PR#377, FSMP-MCM PR#15. See [The FSMP MCM](03-‐-The-FSMP-MCM).
+---
 # Version 3.3.0
 ---
 ### ⚡ Performance Improvements
