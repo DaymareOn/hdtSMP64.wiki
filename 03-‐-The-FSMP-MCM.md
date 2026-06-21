@@ -28,6 +28,7 @@ These options keep visuals where they matter and drop physics where it won't be 
 - **No SMP for your PC when in 1st person view** — skips your character's physics while in first person.
 - **Skip physics for dead actors** — see below.
 - **SMP is always on below this distance** — never cull skeletons closer than this.
+- **Skip SMP for NPCs smaller on screen than** — drop physics for NPCs too small on screen; see below.
 - **Maximum SMP NPC number** / **Auto adjust the max number of SMP NPCs** — cap how many NPCs get physics at once.
 
 ### Skip physics for dead actors
@@ -38,3 +39,12 @@ When enabled, FSMP stops calculating physics for **dead, non-player actors** (co
 - **Default: off.** It is enabled in the **Performance** preset and off in the others.
 - **Trade-off:** with it on, a corpse's hair/cloth freezes instead of settling. If you like physics on bodies, leave it off.
 - **Verifying:** dead actors show as deactivated in `smp detail` (see [Console commands](04-‐-Console-commands)).
+
+### Skip SMP for small on-screen NPCs
+
+`minScreenSizeFraction` skips SMP for **non-player** NPCs whose projected size on screen is below a fraction of the screen height — i.e. NPCs far enough that they appear tiny, where physics isn't noticeable. It uses the scene field of view, so it stays consistent as your FOV changes.
+
+- **Your character is never affected.**
+- **Default: off (0).** The slider enables it; higher values cull more aggressively (more distant/small NPCs lose physics). The **Performance** preset uses `0.025`, **Reasonable** uses `0.015`.
+- **Trade-off:** set too high and physics will visibly "pop in" as NPCs approach. Small values (≈0.01–0.03) cull only clearly-tiny NPCs.
+- **Verifying:** culled NPCs show as deactivated in `smp detail` (see [Console commands](04-‐-Console-commands)).

@@ -2,6 +2,7 @@
 ---
 ### ✨ Features
 - feat: "Skip physics for dead actors" — SMP is skipped for dead non-player actors (corpses) to save performance; the player is never affected. Off by default, on in the Performance preset, and toggleable in the MCM. PR#377, FSMP-MCM PR#15. See [The FSMP MCM](03-‐-The-FSMP-MCM).
+- feat: "Screen-size culling" — SMP is skipped for non-player NPCs whose on-screen size is below `minScreenSizeFraction` of the screen height (FOV-aware). The player is never affected. Off by default; Performance preset 0.025, Reasonable 0.015. Adjustable via the MCM. #379. See [The FSMP MCM](03-‐-The-FSMP-MCM).
 ---
 # Version 3.3.0
 ---
