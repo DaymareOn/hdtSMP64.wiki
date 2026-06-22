@@ -42,9 +42,9 @@ When enabled, FSMP stops calculating physics for **dead, non-player actors** (co
 
 ### Skip SMP for small on-screen NPCs
 
-`minScreenSizeFraction` skips SMP for **non-player** NPCs whose projected size on screen is below a fraction of the screen height — i.e. NPCs far enough that they appear tiny, where physics isn't noticeable. It uses the scene field of view, so it stays consistent as your FOV changes.
+`minScreenSizePercent` skips SMP for **non-player** NPCs whose projected size on screen is below a percentage of the screen height — i.e. NPCs far enough that they appear tiny, where physics isn't noticeable. It uses the scene field of view, so it stays consistent as your FOV changes.
 
 - **Your character is never affected.**
-- **Default: off (0).** The slider enables it; higher values cull more aggressively (more distant/small NPCs lose physics). The **Performance** preset uses `0.025`, **Reasonable** uses `0.015`.
-- **Trade-off:** set too high and physics will visibly "pop in" as NPCs approach. Small values (≈0.01–0.03) cull only clearly-tiny NPCs.
+- **Default: off (0%).** The slider enables it; higher values cull more aggressively (more distant/small NPCs lose physics). The **Performance** preset uses `2.5%`, **Reasonable** uses `1.5%`.
+- **Trade-off:** set too high and physics will visibly "pop in" as NPCs approach. Small values (≈1–3%) cull only clearly-tiny NPCs.
 - **Verifying:** culled NPCs show as deactivated in `smp detail` (see [Console commands](04-‐-Console-commands)).

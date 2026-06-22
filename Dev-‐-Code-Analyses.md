@@ -16,6 +16,7 @@ problems…). If you are a **mod author**, you want
 | --- | --- | --- |
 | [Validator Analysis](Dev-‐-Validator-Analysis) | `src/Validator/` | The `smp report` physics-asset validator: checks performed, pipeline architecture, design properties, usefulness, limitations, code map. |
 | [Benchmark Analysis](Dev-‐-Benchmark-Analysis) | `tests/benchmark/`, `src/Replay/` | The `smp_replay` physics benchmark: what it measures, the record/replay design, the two timing passes, the in-game build-cost readout, limitations, comparing recordings, code map. |
+| [Scenegraph Audit Analysis](Dev-‐-Scenegraph-Audit-Analysis) | `src/NodeHookAudit.*`, `src/NodeAuditCore.h` | The `auditScenegraph` diagnostic: how the `NiNode` detach-family vtable hooks name the DLL detaching FSMP-managed nodes, the testable pure core, caller attribution, limits (SE/AE only), code map. |
 
 ## Conventions for this section
 

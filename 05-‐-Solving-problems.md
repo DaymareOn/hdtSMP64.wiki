@@ -23,9 +23,9 @@ Contact me (DaydreamingDay) on the [FSMP Discord server](https://discord.gg/tvWR
 
 Contact me (DaydreamingDay) on the [FSMP Discord server](https://discord.gg/tvWRzcKPV3).
 
-## External resources
+## Writing your own SMP physics files
 
-[Treota guide](https://forums.nexusmods.com/index.php?/topic/3800385-a-guide-to-hdt-smp-usersmodders) 
+See the [SMP Modder Guide](https://github.com/DaymareOn/FSMP-Validator/wiki) — how to author and validate SMP physics XML, built around the [hdtSMP64.xsd](https://raw.githubusercontent.com/DaymareOn/FSMP-Validator/refs/heads/main/skse/plugins/hdtSkinnedMeshConfigs/hdtSMP64.xsd) schema.
 
 # I got a problem…
 
@@ -66,6 +66,38 @@ If the first reference of hdtSMP64.dll in the callstack in the crashlog mentions
 ## Jitters, trembling
 
 If you use BHUNP, check that you configured the CBPC Physics Toggles (see Configuring BHUNP).
+
+## Another mod is breaking FSMP’s skeletons (scenegraph audit)
+
+When FSMP takes over an armor or a head, it renames the node so it can find it again later (the name starts with `hdtSSEPhysics_AutoRename_`). If a *different* mod then detaches that node behind FSMP’s back — to swap a mesh, hide a part, re-parent something — FSMP loses track of it and the physics on that actor breaks: cloth or hair goes stiff, snaps to a weird place, or stops moving, often right after an equip/unequip or a racemenu change.
+
+If `smp report` comes back clean but an actor’s physics still dies in-game, this is what to check. There’s a built-in diagnostic that names the culprit DLL.
+
+**1. Enable it.** In your `configs.xml` (see [Configuring FSMP](03-‐-Configuration)), set:
+
+```xml
+<auditScenegraph>true</auditScenegraph>
+```
+
+Also set your log level to 5. Leave the audit off during normal play — it has a small per-call cost; only turn it on while hunting a bug.
+
+**Why a file setting and not a `smp` console command?** The breakage sometimes strikes during load or the first equip — before you could even open the console. The file setting has the watcher recording from the moment the game starts; a console command would only catch what happens after you type it.
+
+**2. Reproduce.** Load the game and do whatever makes the physics break (equip the armor, open/close racemenu, enter the cell…).
+
+**3. Read the log.** Open `hdtSMP64.log` in `C:\Users\{your windows user name}\Documents\My Games\Skyrim Special Edition\SKSE` and search for `[FSMP-Audit]`. Each hit is one detach of an FSMP-managed node and looks like:
+
+```
+[FSMP-Audit] DetachChild2: node="hdtSSEPhysics_AutoRename_Armor_0000ABCD" ptr=0x... parent=0x... caller=SomeMod.dll+0x1A2B3
+```
+
+**4. Find the culprit.** Look at `caller=`. A caller of `hdtSkinnedMeshPhysics.dll` is FSMP managing its own nodes — that’s normal, ignore it. **Any other DLL is a third-party mod detaching FSMP’s nodes** — that `SomeMod.dll` is your conflict. Disable it (or talk to its author) and re-test.
+
+When you’re done, set `<auditScenegraph>false</auditScenegraph>` again.
+
+> Currently the audit is installed on Skyrim SE/AE only, not VR.
+>
+> Developers: how this works internally is on [Scenegraph Audit Analysis](Dev-‐-Scenegraph-Audit-Analysis).
 
 ## Invisibility
 

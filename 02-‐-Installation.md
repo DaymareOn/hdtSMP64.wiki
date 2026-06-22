@@ -133,7 +133,7 @@ Those below are suggestions, be smart about them, and report your own tips :)
 
 * configure this mod with the [FSMP MCM](https://www.nexusmods.com/skyrimspecialedition/mods/104462),
 * [Free FPS](https://www.nexusmods.com/skyrimspecialedition/mods/51229) (shameless promotion, since I'm the author too).
-* write your own hdt smp xml files: here is treota's [Guide to HDT-SMP Users/Modders](https://forums.nexusmods.com/index.php?/topic/3800385-a-guide-to-hdt-smp-usersmodders/#entry34554535), and here is [the FSMP-Validator hdtSMP64.xsd file](https://raw.githubusercontent.com/DaymareOn/FSMP-Validator/refs/heads/main/skse/plugins/hdtSkinnedMeshConfigs/hdtSMP64.xsd) in which you can find exactly all I know about the smp xml.
+* write your own hdt smp xml files: see the [SMP Modder Guide](https://github.com/DaymareOn/FSMP-Validator/wiki), built around [the FSMP-Validator hdtSMP64.xsd file](https://raw.githubusercontent.com/DaymareOn/FSMP-Validator/refs/heads/main/skse/plugins/hdtSkinnedMeshConfigs/hdtSMP64.xsd) in which you can find exactly all I know about the smp xml.
 
 ## What is the difference between the configs.xml file and the other HDT-SMP xml files?
 
