@@ -20,6 +20,7 @@ Oh my\! How many people to credit and thank\!
 * **webspam**
 * **Kernel Panic**
 * **asdt123123**
+* **SimplisticMind**
 
 Those are people who have contributed to code and build, please regard them as nice people to thank and not bother ^^
 
