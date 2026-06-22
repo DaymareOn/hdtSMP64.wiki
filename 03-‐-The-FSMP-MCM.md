@@ -18,6 +18,7 @@ The **Presets** page lets you load a ready-made configuration (Performance, Reas
 - **Simplification** — turn physics off where it isn't worth computing, to save performance (see below).
 - **Performance** — simulation quality, frequency and frame-time budget.
 - **Wind** — FSMP-native wind.
+- **Logs** — your log level, and the scenegraph audit (see [Diagnostics](#diagnostics-find-the-mod-breaking-smp) below).
 - **Presets** — load a ready-made configuration.
 
 ## Simplification
@@ -48,3 +49,12 @@ When enabled, FSMP stops calculating physics for **dead, non-player actors** (co
 - **Default: off (0%).** The slider enables it; higher values cull more aggressively (more distant/small NPCs lose physics). The **Performance** preset uses `2.5%`, **Reasonable** uses `1.5%`.
 - **Trade-off:** set too high and physics will visibly "pop in" as NPCs approach. Small values (≈1–3%) cull only clearly-tiny NPCs.
 - **Verifying:** culled NPCs show as deactivated in `smp detail` (see [Console commands](04-‐-Console-commands)).
+
+## Diagnostics: find the mod breaking SMP
+
+On the **Logs** page, **Audit scenegraph (find the mod breaking SMP)** turns on a diagnostic that names the mod corrupting FSMP's skeletons. When another mod detaches a node FSMP manages — to swap a mesh, hide a part, re-parent something — the physics on that actor breaks (hair/cloth stiffens, snaps, or stops). With the audit on, FSMP logs every such detach together with the DLL responsible.
+
+- **Default: off**, and there is no cost while off.
+- **Takes effect after a game restart** — unlike the other MCM options, this one does *not* apply immediately. The audit is set up once, when FSMP loads, so ticking the box saves the setting but only starts watching at the next launch.
+- **How to use it:** tick it, set a high log level, restart, reproduce the bug, then search `hdtSMP64.log` for `[FSMP-Audit]`. Any caller that isn't `hdtSkinnedMeshPhysics.dll` is your culprit. Turn it back off when you're done. Full walkthrough: [Another mod is breaking FSMP's skeletons](05-‐-Solving-problems#another-mod-is-breaking-fsmps-skeletons-scenegraph-audit).
+- **SE/AE only** for now.
