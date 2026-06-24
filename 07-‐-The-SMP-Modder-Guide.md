@@ -1,12 +1,5 @@
 The SMP Modder Guide lives on the **[FSMP-Validator wiki](https://github.com/DaymareOn/FSMP-Validator/wiki)**, next to the XSD/Schematron schemas that define what a physics XML may contain. Modding documentation and the schemas change together, so they are maintained together.
 
-# What you'll find there
-
-* Using the validator as a **mod author** — checking your physics XMLs against the schemas while you write them
-* The **4-bones limitation** and weight painting, explained
-* **NPC head parts** and physics — restrictions and workarounds
-* A work-in-progress authoring manual
-
 # Which wiki for what?
 
 | You want to… | Go to |
