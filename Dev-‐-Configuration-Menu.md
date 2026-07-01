@@ -45,8 +45,9 @@ Every user-visible string goes through `hdt::loc::tr("English")` (`src/UI/Locali
 translation for the active language, or the English source string when there is none — so the menu always
 renders. Tooltips are translated inside the `tip()` helper, so page code just passes the English text.
 
-- **Language selection:** `configs.json`'s optional top-level `"language"` key wins; otherwise the code is
-  derived from Skyrim's `sLanguage` INI setting (`RE::GetINISetting("sLanguage:General")`).
+- **Locale selection:** `configs.json`'s optional top-level `"locale"` key wins; otherwise the code is
+  derived from Skyrim's `sLanguage` INI setting (`RE::GetINISetting("sLanguage:General")`). The available
+  locales are discovered by scanning the `localization/` folder, with region fallback (`fr_fr` → `fr` → en).
 - **Files:** `Data\SKSE\Plugins\hdtSkinnedMeshConfigs\localization\<code>.json`, an English-source → translated
   map. `en.json` (shipped from `configs/localization/`) is the complete template of every string.
 - **Adding strings:** wrap new UI text in `tr(...)` and add the English key to `configs/localization/en.json`.
