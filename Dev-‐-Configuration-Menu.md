@@ -8,36 +8,38 @@ The menu lives in `src/UI/`:
 | File | Role |
 |------|------|
 | `FSMPMenu.cpp` / `.h` | The pages themselves (one `Render*` per tab) + `Register()` |
-| `SKSEMenuFramework.h` | Minimal interface to the SKSE Menu Framework (the ImGui host) |
 | `Localization.cpp` / `.h` | String translation (`tr()`) |
+
+The SKSE Menu Framework SDK header (the ImGui host) is vendored under `extern/SKSEMenuFramework/include/`
+(see below), not `src/UI/`.
 
 It is drawn by the **[SKSE Menu Framework](https://www.nexusmods.com/skyrimspecialedition/mods/120352)**
 (Thiago099), which owns the D3D11/Dear ImGui hook and calls our `Render*` callbacks while its Mod Control
 Panel is open. `FSMPMenu::Register()` runs at `kPostPostLoad`; it no-ops cleanly when the framework is not
 installed, so FSMP has no hard build-time dependency on it.
 
-## The SKSEMenuFramework.h shim
+## The vendored SDK header
 
-The framework ships an SDK header that is **~11 000 lines** — it re-declares the entire Dear ImGui API. Every
-function in it is the *same* trivial inline wrapper: typedef a function pointer, `GetProcAddress` a cimgui
-`ig*` export from `SKSEMenuFramework.dll`, and call it. FSMP uses about **20** of those functions.
+The framework's SDK header (`extern/SKSEMenuFramework/include/SKSEMenuFramework.h`) is vendored **exactly as
+shipped** — the same way we manage bullet3 (vendor upstream unmodified, express any change as a patch). It
+re-declares the whole Dear ImGui API; each function is a trivial `GetProcAddress` of a cimgui `ig*` export
+from `SKSEMenuFramework.dll`, and FSMP calls about 20 of them (via the `ImGuiMCP` namespace).
 
-So instead of vendoring the whole third-party header (which also needed a local `GetModuleHandleW` patch to
-compile in FSMP's non-`UNICODE` build), `src/UI/SKSEMenuFramework.h` declares **only what we call** — roughly
-140 lines, copied verbatim from the SDK: same signatures, same export names, same ABI. This keeps the
-interface small and reviewable and makes FSMP's dependency on the framework explicit.
+hdtSMP64 builds without `UNICODE`, so the header's `GetModuleHandle(L"...")` would resolve to
+`GetModuleHandleA` and reject the wide literal. Rather than edit the vendored file, `src/CMakeLists.txt`
+patches it at **configure time** with a `string(REPLACE)` (→ `GetModuleHandleW`) and writes the patched copy
+into the build tree; the file under `extern/` is never modified. The two `/W4` warnings the header carries
+(`C4099`, `C5054`) are silenced on `FSMPMenu.cpp` in CMake (`/wd4099 /wd5054`), not with source pragmas, so
+the rest of the build stays `/W4 /WX`.
 
-### Adding a widget
+There is no `vcpkg_from_github` port because the SDK publishes no releases/tags to pin.
 
-If you need a framework/ImGui function that isn't in the shim yet:
+### Updating the SDK header
 
-1. Find its inline wrapper in the SDK header (download the "Header" file from the framework's Nexus Files
-   tab, or its [SDK repo](https://github.com/Thiago099/SKSE-Menu-Framework-SDK)).
-2. Copy that wrapper **verbatim** into the `ImGuiMCP` namespace in `SKSEMenuFramework.h` (the body is always
-   the three-line `GetProcAddress` pattern; keep the exact `ig*` export name).
-3. If it uses a type the shim doesn't declare yet (a flag typedef, an enum value), add that too.
-
-Do **not** re-vendor the full SDK header; the point is to carry only what we use.
+Replace `extern/SKSEMenuFramework/include/SKSEMenuFramework.h` with the newer "Header" file from the
+framework's Nexus Files tab (or its [SDK repo](https://github.com/Thiago099/SKSE-Menu-Framework-SDK)),
+keeping it pristine. If the upstream `GetModuleHandle` line or the warning set changes, adjust the
+`string(REPLACE)` / `/wd` list in `src/CMakeLists.txt` accordingly.
 
 ## Localization
 
