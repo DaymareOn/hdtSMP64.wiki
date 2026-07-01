@@ -63,22 +63,26 @@ Load a ready-made configuration — **Default**, **Performance**, **Reasonable**
 
 ## Languages
 
-The menu is localized. It picks the language automatically from Skyrim's own language setting
-(`sLanguage`); if there is no translation for that language it falls back to English, so the menu always
-works. You can force a language by adding a top-level `"language"` key to `configs.json`, e.g.:
+The menu is localized. It picks the locale automatically from Skyrim's own language setting (`sLanguage`);
+if there is no matching file it falls back to English, so the menu always works. FSMP ships English
+(`en.json`) and French (`fr_fr.json`). You can force a locale by adding a top-level `"locale"` key to
+`configs.json`, e.g.:
 
 ```json
 {
-  "language": "fr",
+  "locale": "fr_fr",
   "smp": { ... }
 }
 ```
 
-### Translating FSMP into another language
+The available locales are whatever files are present — nothing is hardcoded. Selection falls back sensibly:
+a regional code like `fr_ca` uses `fr_ca.json` if present, else the base `fr.json`, else English.
 
-Translations live in `Data\SKSE\Plugins\hdtSkinnedMeshConfigs\localization\`, one JSON file per language,
-named by its short code (`fr.json`, `de.json`, `ru.json`, …). Each file maps the **English** menu string to
-its translation:
+### Translating FSMP into another locale
+
+Translations live in `Data\SKSE\Plugins\hdtSkinnedMeshConfigs\localization\`, one JSON file per locale,
+named by its code — a language (`de.json`) or a region-specific one (`fr_fr.json`, `pt_br.json`). Each file
+maps the **English** menu string to its translation:
 
 ```json
 {
@@ -88,14 +92,14 @@ its translation:
 }
 ```
 
-To add a language:
+To add a locale:
 
 1. Copy the shipped **`localization/en.json`** (it lists every string in the menu) to `localization/<code>.json`.
 2. Translate only the **values** (the right-hand side); leave the keys (the English) exactly as they are —
    they are how FSMP looks each string up.
 3. Keep any placeholders intact: `%d` in `"(%d found)"`, and the `\n` line breaks in the longer tooltips.
 4. Any string you leave untranslated (or omit) simply shows in English.
-5. Set the game to that language (or add the `"language"` key above) and reopen the menu.
+5. Set the game to that language (or add the `"locale"` key above) and reopen the menu.
 
 Translations are welcome — share your `<code>.json` on the mod page or as a pull request.
 
