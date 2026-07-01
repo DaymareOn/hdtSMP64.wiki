@@ -61,6 +61,44 @@ The master **SMP enabled** switch plus buttons for the [console commands](04-‐
 
 Load a ready-made configuration — **Default**, **Performance**, **Reasonable**, **Quality**, **Debug**. The currently-matching preset (if any) is marked **(loaded)**. Loading a preset overwrites the physics settings but keeps your **Mods folder**; you can fine-tune individual options afterwards. Presets are JSON files in `Data\SKSE\Plugins\hdtSkinnedMeshConfigs\configsPresets\` — you can add your own.
 
+## Languages
+
+The menu is localized. It picks the language automatically from Skyrim's own language setting
+(`sLanguage`); if there is no translation for that language it falls back to English, so the menu always
+works. You can force a language by adding a top-level `"language"` key to `configs.json`, e.g.:
+
+```json
+{
+  "language": "fr",
+  "smp": { ... }
+}
+```
+
+### Translating FSMP into another language
+
+Translations live in `Data\SKSE\Plugins\hdtSkinnedMeshConfigs\localization\`, one JSON file per language,
+named by its short code (`fr.json`, `de.json`, `ru.json`, …). Each file maps the **English** menu string to
+its translation:
+
+```json
+{
+    "Disabling some SMP": "Désactiver du SMP",
+    "Disable SMP hair when there's a wig": "Désactiver les cheveux SMP sous une perruque",
+    "(loaded)": "(chargé)"
+}
+```
+
+To add a language:
+
+1. Copy the shipped **`localization/en.json`** (it lists every string in the menu) to `localization/<code>.json`.
+2. Translate only the **values** (the right-hand side); leave the keys (the English) exactly as they are —
+   they are how FSMP looks each string up.
+3. Keep any placeholders intact: `%d` in `"(%d found)"`, and the `\n` line breaks in the longer tooltips.
+4. Any string you leave untranslated (or omit) simply shows in English.
+5. Set the game to that language (or add the `"language"` key above) and reopen the menu.
+
+Translations are welcome — share your `<code>.json` on the mod page or as a pull request.
+
 ## See also
 
 - [Configuration](03-‐-Configuration) — the `configs.json` file and deeper explanations of each setting.
