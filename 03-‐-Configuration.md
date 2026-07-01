@@ -3,13 +3,19 @@
 It is MANDATORY to adapt FSMP to your setup. There are two ways to do it:
 
 * **The in-game [FSMP config menu](03-‐-The-FSMP-config-menu)** — the easiest way 😊. An in-game menu (drawn through the [SKSE Menu Framework](https://www.nexusmods.com/skyrimspecialedition/mods/120352)) that edits the settings for you; most options are explained right there.
-* **Editing `configs.json` by hand** — the underlying configuration file. This page documents that file and explains some settings in more depth than the menu has room for.
+* **Editing the JSON by hand** — the underlying configuration files. This page documents them and explains some settings in more depth than the menu has room for.
 
-## Editing configs.json directly
+## configs.json vs userConfigs.json
 
-* `configs.json` is in `Data\\SKSE\\Plugins\\hdtSkinnedMeshConfigs`.
+Two files, both in `Data\\SKSE\\Plugins\\hdtSkinnedMeshConfigs`:
+
+* **`configs.json`** — the **shipped defaults**. It comes with FSMP and may be replaced when you update FSMP, so don't keep your personal tweaks only here.
+* **`userConfigs.json`** — **your settings**. The in-game menu writes here, and FSMP never ships it, so your changes survive updates. At load it is layered on top of `configs.json`, so anything you never changed keeps the current default. Create it yourself (or just use the menu) to make edits that persist.
+
+## Editing the JSON directly
+
 * You can create a quick access to this directory in Explorer to reach it faster next time.
-* You can edit it while the game is running (no need to do it in the virtual filesystem of MO2).
+* You can edit while the game is running (no need to do it in the virtual filesystem of MO2).
 * After editing, run `smp reset` in the game console to apply your changes without restarting the game — that way you can quickly test your changes.
 * It is plain JSON, grouped into `smp`, `solver`, `wind` and `validation` sections. If the file is missing or malformed, FSMP falls back to safe defaults rather than crashing, and out-of-range values are clamped — so a typo can't break the game.
 

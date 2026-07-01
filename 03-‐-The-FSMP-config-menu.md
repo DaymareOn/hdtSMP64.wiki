@@ -12,7 +12,9 @@ If the framework is not installed, FSMP still runs normally — you just won't s
 
 ## How it applies and saves
 
-When you change a value, FSMP writes it to `Data\SKSE\Plugins\hdtSkinnedMeshConfigs\configs.json` and reloads + resets the physics world (the same thing `smp reset` does), so changes apply immediately without a restart. Sliders apply when you release them; toggles and buttons apply on click.
+When you change a value, FSMP writes it to `Data\SKSE\Plugins\hdtSkinnedMeshConfigs\userConfigs.json` and reloads + resets the physics world (the same thing `smp reset` does), so changes apply immediately without a restart. Sliders apply when you release them; toggles and buttons apply on click.
+
+`configs.json` holds the **shipped defaults** and may be replaced when you update FSMP; your changes go to **`userConfigs.json`**, which FSMP never ships, so **your settings survive updates**. At load, `userConfigs.json` is layered on top of `configs.json`, so anything you never changed keeps the current default.
 
 > If [PrivateProfileRedirector SE](https://www.nexusmods.com/skyrimspecialedition/mods/18860) is installed it does not affect `configs.json` (it only caches `.ini` files), so no restart is needed.
 
@@ -64,9 +66,9 @@ Load a ready-made configuration — **Default**, **Performance**, **Reasonable**
 ## Languages
 
 The menu is localized. It picks the locale automatically from Skyrim's own language setting (`sLanguage`);
-if there is no matching file it falls back to English, so the menu always works. FSMP ships English
-(`en.json`) and French (`fr_fr.json`). You can force a locale by adding a top-level `"locale"` key to
-`configs.json`, e.g.:
+if there is no matching file it falls back to English, so the menu always works. FSMP ships translations for
+every language Skyrim SE offers (English, French, German, Italian, Spanish, Polish, Russian, Japanese,
+Chinese). You can force a locale by adding a top-level `"locale"` key to `configs.json` (or `userConfigs.json`), e.g.:
 
 ```json
 {
