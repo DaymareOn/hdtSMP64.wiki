@@ -4,7 +4,7 @@ FSMP has an **in-game configuration menu** that lets you change its settings wit
 
 ## Opening the menu
 
-1. Install the **SKSE Menu Framework** (and its `imgui.dll`) — see its mod page for requirements.
+1. Install the **SKSE Menu Framework** — see its mod page for requirements.
 2. In game, open the framework's **Mod Control Panel** (default hotkey is set by the framework).
 3. Choose the **FSMP** section. Each page below is one entry there.
 
