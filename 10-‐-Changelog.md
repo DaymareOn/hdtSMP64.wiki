@@ -4,6 +4,9 @@
 - feat: "Skip physics for dead actors" — SMP is skipped for dead non-player actors (corpses) to save performance; the player is never affected. Off by default, on in the Performance preset, and toggleable in the MCM. PR#377, FSMP-MCM PR#15. See [The FSMP MCM](03-‐-The-FSMP-MCM).
 - feat: "Screen-size culling" — SMP is skipped for non-player NPCs whose on-screen size is below `minScreenSizePercent` of the screen height (FOV-aware). The player is never affected. Off by default; Performance preset 2.5%, Reasonable 1.5%. Adjustable via the MCM. PR#382, FSMP-MCM PR#16. See [The FSMP MCM](03-‐-The-FSMP-MCM).
 ---
+### 🔀 Changes
+- change(validator): `smp report` now defaults to **errors only**. Use `smp report warnings` for the full report (errors + warnings + info). Previously `smp report` included warnings and `smp report error` gave errors-only; `smp report error` remains as a deprecated alias for the new errors-only default. `gear` composes with both (`smp report gear`, `smp report gear warnings`). PR#403
+---
 ### ⚡ Performance Improvements
 - perf: dropped a `setlocale` call from XML/config parsing that permanently put MSVC's CRT on a slow locale-aware path for the rest of the session — slowing string functions like `_stricmp_l` even after the locale was restored. Number parsing now uses locale-independent `std::from_chars`. On a loading-screen benchmark, time spent in `_stricmp_l` fell from ~4950ms to ~30ms. Parsing is also hardened (tolerates surrounding whitespace and a leading `+`, and rejects malformed numbers instead of silently reading 0). PR#380 (continues PR#334) **<ins>Major thanks to SimplisticMind for this improvement!</ins>**
 ---

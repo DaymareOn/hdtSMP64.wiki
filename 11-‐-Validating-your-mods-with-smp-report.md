@@ -23,12 +23,14 @@ crash or misbehave in game.
 
 Open the in-game console (`~`) and type:
 
-| Command                 | What it does                                                                               |
-| ----------------------- | ------------------------------------------------------------------------------------------ |
-| `smp report`            | Validate **all** physics assets in the load order. Full report.                            |
-| `smp report gear`       | Validate **only the gear currently equipped** on tracked actors (you + nearby NPCs). Fast. |
-| `smp report error`      | Full scan, but the report lists **errors only** (no warnings/info).                        |
-| `smp report gear error` | Equipped-only, errors-only.                                                                |
+| Command                    | What it does                                                                               |
+| -------------------------- | ------------------------------------------------------------------------------------------ |
+| `smp report`               | Validate **all** physics assets in the load order. Lists **errors only** (no warnings/info). |
+| `smp report warnings`      | Same full scan, but the report **also includes warnings and info** — the complete report.  |
+| `smp report gear`          | Validate **only the gear currently equipped** on tracked actors (you + nearby NPCs). Fast. Errors only. |
+| `smp report gear warnings` | Equipped-only, with warnings and info.                                                     |
+
+`smp report` defaults to **errors only** so the report stays focused on what actually breaks physics; add `warnings` when you want the redundant/ignored/adjusted findings too. (`smp report error` still works as a deprecated alias for the errors-only default.)
 
 (`smp help` lists every `smp` command and its usage, if you forget the syntax.)
 
@@ -85,8 +87,8 @@ Generated: 20260607_141233
 ```
 
 Start at the bottom **`== Errors ==`** / **`== Warnings ==`** indexes for a quick list, then scroll
-up to the matching `Phase` section for context (which NIF/XML it came from). `smp report error`
-prints just the Summary + Errors.
+up to the matching `Phase` section for context (which NIF/XML it came from). `smp report` (the
+default) prints just the Summary + Errors; add `warnings` to include the Warnings section too.
 
 Each finding is tagged `[ERROR]` or `[WARNING]`:
 

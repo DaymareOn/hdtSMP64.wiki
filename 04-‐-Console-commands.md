@@ -34,8 +34,8 @@ Toggles the physics profiler capture: `smp profile [sample_frames] [print_every_
 Prints DynamicHDT existing override data: for each actor, the original file and the overriding file.
 
 # smp report
-Validates all the physics assets (physics XMLs and NIFs) of your load order and writes a timestamped report file to the SKSE log folder. Read-only: it never modifies your mods.
+Validates all the physics assets (physics XMLs and NIFs) of your load order and writes a timestamped report file to the SKSE log folder. Read-only: it never modifies your mods. By default the report lists **errors only**.
 
-Variants: `smp report gear` (only the gear currently equipped on tracked actors), `smp report error` (errors only), `smp report gear error`.
+Variants: `smp report warnings` (also include warnings and info — the complete report), `smp report gear` (only the gear currently equipped on tracked actors), `smp report gear warnings`. (`smp report error` is a deprecated alias for the errors-only default.)
 
 See [Validating your mods with smp report](11-‐-Validating-your-mods-with-smp-report) for how to run it, how to read the report, and how to configure it.
