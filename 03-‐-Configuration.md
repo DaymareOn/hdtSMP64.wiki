@@ -12,11 +12,8 @@ It is MANDATORY to adapt FSMP to your setup. There are two ways to do it:
 * You can edit it while the game is running (no need to do it in the virtual filesystem of MO2).
 * After editing, run `smp reset` in the game console to apply your changes without restarting the game — that way you can quickly test your changes.
 * It is plain JSON, grouped into `smp`, `solver`, `wind` and `validation` sections. If the file is missing or malformed, FSMP falls back to safe defaults rather than crashing, and out-of-range values are clamped — so a typo can't break the game.
-* (Settings used to live in `configs.xml`, written by the old SkyUI MCM. FSMP now reads `configs.json`; see [The FSMP MCM (replaced)](03-‐-The-FSMP-MCM) if you are upgrading.)
 
-Each field is documented in the [commented reference `configs.xml`](https://raw.githubusercontent.com/DaymareOn/hdtSMP64/refs/heads/master/configs/configs.xml) — the tag names map one-to-one to the JSON keys.
-
-Here is the [commented validator of the last version](https://raw.githubusercontent.com/DaymareOn/hdtSMP64/refs/heads/dev/configs/configs.xsd). You can look at it nicely by uploading it to this [xsd viewer](https://xsdviewer.com/).
+Each setting is explained on this page and, in more depth, in the [configuration menu](03-‐-The-FSMP-config-menu) — every option there has a tooltip describing what it does and its range.
 
 ## About the time used by FSMP
 
