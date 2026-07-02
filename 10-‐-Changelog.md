@@ -40,7 +40,7 @@ Here is everything the new menu can do, in plain words:
 
 ---
 ### ⚠️ If you're upgrading
-The old SkyUI **FSMP MCM is retired** — the menu is built into FSMP now. You can uninstall the MCM, and FSMP no longer needs SkyUI / JContainers / PapyrusUtil / ConsoleUtil for its configuration. Your old MCM settings don't carry over, so just re-pick your options once in the new menu. FSMP now needs the free **SKSE Menu Framework** (and its `imgui.dll`) to show the menu.
+The old SkyUI **FSMP MCM is retired** — the menu is built into FSMP now. You can uninstall the MCM, and FSMP no longer needs SkyUI / JContainers / PapyrusUtil / ConsoleUtil for its configuration. Your old MCM settings don't carry over, so just re-pick your options once in the new menu. FSMP now needs the free **SKSE Menu Framework** to show the menu.
 
 ---
 # Version 3.5.0
