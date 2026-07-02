@@ -1,3 +1,13 @@
+# Version 3.4.1
+---
+### 🔀 Changes
+- change(validator): the "`<bone>` only restates the default bone settings … can be removed" warning is **removed** — following it could break mods (a default-looking `<bone>` on an otherwise-unreferenced node is that node's only collider, and the XML alone cannot tell the two apart). Replaced by a new warning that only flags **provably** removable declarations: a `<bone>` whose name an earlier element in the same file already claims (the first use creates the bone; the engine skips later declarations). Issue#402, PR#407
+---
+### 🐛 Bug Fixes
+- fix: a duplicate `<bone>` declaration in a physics XML no longer breaks the file: the parser previously did not consume the duplicate element, so everything after it was **silently dropped** — and a duplicate carrying a `<shape>` child could abort the item's whole physics system. Issue#404, PR#407
+- fix: bones referenced by `can-collide-with-bone`/`no-collide-with-bone` are now created under the **renamed** bone name; under renamed skeletons (skeleton merge, DynamicHDT) such references were silently dropped or created a bone under the wrong identity. Issue#405, PR#407
+- fix(validator): the `smp report gear` missing-node check no longer reports false positives: names are now resolved exactly as the engine resolves them (case-insensitive, whole-tree search), and bones the item's own mesh is skinned to count as present. Issue#402, PR#407
+---
 # Version 3.4.0
 ---
 ### ✨ Features
@@ -6,12 +16,6 @@
 ---
 ### 🔀 Changes
 - change(validator): `smp report` now defaults to **errors only**. Use `smp report warnings` for the full report (errors + warnings + info). Previously `smp report` included warnings and `smp report error` gave errors-only; the standalone `error` argument has been removed — use `smp report` for errors only. `gear` composes with both (`smp report gear`, `smp report gear warnings`). PR#403
-- change(validator): the "`<bone>` only restates the default bone settings … can be removed" warning is **removed** — following it could break mods (a default-looking `<bone>` on an otherwise-unreferenced node is that node's only collider, and the XML alone cannot tell the two apart). Replaced by a new warning that only flags **provably** removable declarations: a `<bone>` whose name an earlier element in the same file already claims (the first use creates the bone; the engine skips later declarations). Issue#402, PR#407
----
-### 🐛 Bug Fixes
-- fix: a duplicate `<bone>` declaration in a physics XML no longer breaks the file: the parser previously did not consume the duplicate element, so everything after it was **silently dropped** — and a duplicate carrying a `<shape>` child could abort the item's whole physics system. Issue#404, PR#407
-- fix: bones referenced by `can-collide-with-bone`/`no-collide-with-bone` are now created under the **renamed** bone name; under renamed skeletons (skeleton merge, DynamicHDT) such references were silently dropped or created a bone under the wrong identity. Issue#405, PR#407
-- fix(validator): the `smp report gear` missing-node check no longer reports false positives: names are now resolved exactly as the engine resolves them (case-insensitive, whole-tree search), and bones the item's own mesh is skinned to count as present. Issue#402, PR#407
 ---
 ### ⚡ Performance Improvements
 - perf: dropped a `setlocale` call from XML/config parsing that permanently put MSVC's CRT on a slow locale-aware path for the rest of the session — slowing string functions like `_stricmp_l` even after the locale was restored. Number parsing now uses locale-independent `std::from_chars`. On a loading-screen benchmark, time spent in `_stricmp_l` fell from ~4950ms to ~30ms. Parsing is also hardened (tolerates surrounding whitespace and a leading `+`, and rejects malformed numbers instead of silently reading 0). PR#380 (continues PR#334) **<ins>Major thanks to SimplisticMind for this improvement!</ins>**
