@@ -8,7 +8,7 @@
 - fix(runtime): bones referenced by `can-collide-with-bone`/`no-collide-with-bone` are now created under the **renamed** bone name; under renamed skeletons (skeleton merge, DynamicHDT), such references were silently dropped or created a bone under the wrong identity. PR#407
 - fix(validator): the warning "`<bone>` only restates the default bone settings, it can be removed" is replaced by a new warning that only flags **provably** removable declarations (a `<bone>` which name is already claimed by an earlier element in the same file). PR#407
 - fix(validator): the `smp report gear` missing-node check no longer reports false positives: names are now resolved exactly as the engine resolves them (case-insensitive, whole-tree search), and the bones that the item's own mesh is skinned to don't count as missing. PR#407
-- fix(installer): the FOMOD now installs `hdtSMP64.xsd` into the `hdtSkinnedMeshConfigs` subfolder where the runtime loads it; previously it landed one folder up in `SKSE/Plugins`, so the schema was never found and physics XML validation was silently skipped. PR#409
+- fix(validator): the FOMOD now installs `hdtSMP64.xsd` into the `hdtSkinnedMeshConfigs` subfolder where the runtime loads it; previously it landed one folder up in `SKSE/Plugins`, so the schema was never found and physics XML validation was silently skipped. PR#409
 ---
 # Version 3.4.0
 ---
