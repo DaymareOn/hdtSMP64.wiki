@@ -41,8 +41,8 @@ time.
 On completion the console prints a summary and the **path to the report file**, e.g.:
 
 ```
-[HDT-SMP] Report complete in 12.34s: 318 XML(s) found, 305 passed, 13 failed, 47 warning(s)
-[HDT-SMP] Report written to: ...\Documents\My Games\Skyrim Special Edition\SKSE\hdtSMP64_validation_20260607_141233.log
+[Validator] Report complete in 12.34s: 318 XML(s) found, 305 passed, 13 failed, 47 warning(s)
+[Validator] Report written to: ...\Documents\My Games\Skyrim Special Edition\SKSE\hdtSMP64_validation_20260607_141233.log
 ```
 
 ## 3. Where the report goes
