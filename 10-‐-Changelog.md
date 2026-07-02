@@ -1,8 +1,11 @@
-# Version 3.4.1
+# Version 3.5.0
+---
+### 🔀 Feature finetuning
+- feat(validator): `smp report` now only reports **errors**. Use `smp report warnings` for the full report (errors + warnings + info). (Previously `smp report` included warnings and `smp report error` gave errors-only; the standalone `error` argument has been removed). PR#403
 ---
 ### 🐛 Bug Fixes
-- fix(validator): the "`<bone>` only restates the default bone settings … can be removed" warning is **removed** — following it could break mods (a default-looking `<bone>` on an otherwise-unreferenced node is that node's only collider, and the XML alone cannot tell the two apart). Replaced by a new warning that only flags **provably** removable declarations: a `<bone>` whose name an earlier element in the same file already claims (the first use creates the bone; the engine skips later declarations). Issue#402, PR#407
-- fix: a duplicate `<bone>` declaration in a physics XML no longer breaks the file: the parser previously did not consume the duplicate element, so everything after it was **silently dropped** — and a duplicate carrying a `<shape>` child could abort the item's whole physics system. Issue#404, PR#407
+- fix: a duplicate `<bone>` declaration in a physics XML no longer breaks the file (the parser previously did not consume the duplicate element, so everything after it was silently dropped and a duplicate carrying a `<shape>` child could abort the item's whole physics system) PR#407
+- fix(validator): the warning "`<bone>` only restates the default bone settings, it can be removed" is replaced by a new warning that only flags **provably** removable declarations (a `<bone>` which name is already claimed by an earlier element in the same file). PR#407
 - fix: bones referenced by `can-collide-with-bone`/`no-collide-with-bone` are now created under the **renamed** bone name; under renamed skeletons (skeleton merge, DynamicHDT) such references were silently dropped or created a bone under the wrong identity. Issue#405, PR#407
 - fix(validator): the `smp report gear` missing-node check no longer reports false positives: names are now resolved exactly as the engine resolves them (case-insensitive, whole-tree search), and bones the item's own mesh is skinned to count as present. Issue#402, PR#407
 ---
@@ -11,9 +14,6 @@
 ### ✨ Features
 - feat: "Skip physics for dead actors" — SMP is skipped for dead non-player actors (corpses) to save performance; the player is never affected. Off by default, on in the Performance preset, and toggleable in the MCM. PR#377, FSMP-MCM PR#15. See [The FSMP MCM](03-‐-The-FSMP-MCM).
 - feat: "Screen-size culling" — SMP is skipped for non-player NPCs whose on-screen size is below `minScreenSizePercent` of the screen height (FOV-aware). The player is never affected. Off by default; Performance preset 2.5%, Reasonable 1.5%. Adjustable via the MCM. PR#382, FSMP-MCM PR#16. See [The FSMP MCM](03-‐-The-FSMP-MCM).
----
-### 🔀 Changes
-- change(validator): `smp report` now defaults to **errors only**. Use `smp report warnings` for the full report (errors + warnings + info). Previously `smp report` included warnings and `smp report error` gave errors-only; the standalone `error` argument has been removed — use `smp report` for errors only. `gear` composes with both (`smp report gear`, `smp report gear warnings`). PR#403
 ---
 ### ⚡ Performance Improvements
 - perf: dropped a `setlocale` call from XML/config parsing that permanently put MSVC's CRT on a slow locale-aware path for the rest of the session — slowing string functions like `_stricmp_l` even after the locale was restored. Number parsing now uses locale-independent `std::from_chars`. On a loading-screen benchmark, time spent in `_stricmp_l` fell from ~4950ms to ~30ms. Parsing is also hardened (tolerates surrounding whitespace and a leading `+`, and rejects malformed numbers instead of silently reading 0). PR#380 (continues PR#334) **<ins>Major thanks to SimplisticMind for this improvement!</ins>**
