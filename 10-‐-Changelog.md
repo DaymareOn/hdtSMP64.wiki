@@ -1,3 +1,48 @@
+# Version 4.0.0
+---
+### ✨ A brand-new in-game settings menu
+
+FSMP now has its **own settings menu right inside the game**. Before, you needed a separate SkyUI "MCM" mod (plus SkyUI, JContainers, PapyrusUtil and ConsoleUtil) just to change FSMP's options. Not anymore! FSMP draws its own menu using the free **[SKSE Menu Framework](https://www.nexusmods.com/skyrimspecialedition/mods/120352)**: open that framework's panel in-game and pick the **FSMP** section. PR#410
+
+If you don't install the framework, FSMP still works perfectly — you just won't see the menu, and you can still change settings by editing [`configs.json`](03-‐-Configuration) or typing [`smp` console commands](04-‐-Console-commands).
+
+Everything you change is saved to your own `userConfigs.json`, which **survives FSMP updates**, so you never lose your tweaks. Changes take effect **right away** — no restart.
+
+Here is everything the new menu can do, in plain words:
+
+**The pages** (each is an item on the left):
+
+- **Home** — a welcome page with the FSMP logo, the version number, and useful links. It also has a **one-click "make a bug report" button**: press it and FSMP zips up your `hdtSMP64.log` for you (and, if you tick the boxes, a fresh problem-report and your most recent crash log too), drops the zip in your log folder, and can open that folder with the zip already selected — ready to attach when you ask for help.
+- **Presets** — ready-made setting bundles: **Default, Performance, Reasonable, Quality, Debug**. Pick one and all the values jump to sensible settings. The one you're currently on is marked **(loaded)**; loading a preset keeps your Mods-folder path.
+- **Simplification** — turn physics off where you won't notice, to save frames: skip hair physics under a wig, skip your own body in first-person, NPC face physics on/off, always keep physics on things right next to the camera, skip tiny far-away NPCs, skip dead bodies, and cap how many NPCs get physics at once (with an optional **auto-adjust** that lowers the count to keep your framerate inside a time budget).
+- **Performance** — the deeper knobs: how hard the physics solver works, whether it follows real time, how many steps per second it runs, and "don't explode when you spin around fast" protections.
+- **Wind** — switch on FSMP's own wind and set its strength and the near/far distances over which it builds up.
+- **Commands** — a master **SMP on/off** switch plus one-click buttons for the handy console commands (reset, list, detail, dump the player's node tree, query overrides) so you don't have to type them.
+- **Measures** — watch **live** how much time physics costs each frame, a detailed profiler you can toggle, and a small **on-screen overlay** you can pop up while you play to see the numbers in real time.
+- **Logs** — choose how chatty the log file is, and read the end of the log **right in the menu** without alt-tabbing.
+- **Validation** — point FSMP at your mod manager's mods folder and run the **mod checker** ([`smp report`](11-‐-Validating-your-mods-with-smp-report)) to find broken physics mods; pointing it at the real folder is much faster on big load orders.
+
+**Nice touches everywhere:**
+
+- A **search box** to filter the settings by name.
+- A little **reset arrow** next to each setting to put just that one back to its default.
+- **Hover tooltips** that explain what each setting does.
+- **Two-colour sliders** so you can see at a glance how far a value is set.
+- **Bigger / smaller text** buttons (A- / A+) for the output areas, the log viewer and the overlay — and your choice is remembered.
+- A **status strip at the top**, reachable from any page, showing whether physics is ON or OFF, with a **language picker** and the overlay controls.
+- A shared **Output box** inside the menu: when a command produces a report, a node dump or a profiler table, the whole thing appears right there (not just in the console).
+
+**Speaks your language:** the menu comes with **12 built-in translations** — English, French, German (plus Austrian German), Italian, Spanish, Polish, Russian, Japanese, Chinese, and Portuguese (both Portugal and Brazil). It follows your Skyrim language automatically, or you can pick one in the menu; anything not translated simply shows in English, and you can add your own translation with a single JSON file.
+
+---
+### 🐛 Bug Fixes
+- `smp dumptree` no longer crashes the game. It used to work out each texture's name in an unsafe way that could read bad memory; now it asks every material for its own textures safely. PR#410
+
+---
+### ⚠️ If you're upgrading
+The old SkyUI **FSMP MCM is retired** — the menu is built into FSMP now. You can uninstall the MCM, and FSMP no longer needs SkyUI / JContainers / PapyrusUtil / ConsoleUtil for its configuration. Your old MCM settings don't carry over, so just re-pick your options once in the new menu. FSMP now needs the free **SKSE Menu Framework** (and its `imgui.dll`) to show the menu.
+
+---
 # Version 3.5.0
 ---
 ### ✨ Features finetuning
