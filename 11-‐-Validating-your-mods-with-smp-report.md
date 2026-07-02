@@ -106,7 +106,7 @@ Each finding is tagged `[ERROR]` or `[WARNING]`:
 | `BSTriShape[i] (…): … data corruption` / `triangle references a non-existent vertex`          | The mesh's skin partition is internally inconsistent.                                 | Re-export / repair the NIF.                                               |
 | `_0.nif has physics data but the matching _1.nif … was not found or has no physics reference` | A weight-variant body pair is mismatched.                                             | Ensure both `_0` and `_1` reference the same physics XML.                 |
 | `_0/_1 NIF pair reference different physics XMLs` / `different number of physics XML blocks`  | The pair will behave inconsistently between weights.                                  | Make the pair match.                                                      |
-| `node '<name>' is absent from the '<skeleton>' skeleton — <bone> body skipped / N constraint(s) dropped` | (`smp report gear` only) A physics XML binds a `<bone>` or a constraint endpoint to a node the equipped actor's skeleton doesn't have. SMP silently skips that bone and drops every constraint pointing at it, so a dynamic bone anchored only through it detaches/sags. | Fix the node name in the XML, or install/enable the skeleton (or armature) mod that supplies the node. |
+| `node '<name>' is absent from the '<skeleton>' skeleton — <bone> body skipped / N constraint(s) dropped` | (`smp report gear` only) A physics XML binds a `<bone>` or a constraint endpoint to a node that neither the equipped actor's skeleton nor the item's own mesh provides. SMP silently skips that bone and drops every constraint pointing at it, so a dynamic bone anchored only through it detaches/sags. Names are resolved exactly as the engine resolves them (case-insensitive, with the item's node renaming applied), so a reported node is one the engine really fails to bind. | Fix the node name in the XML, or install/enable the skeleton (or armature) mod that supplies the node. |
 
 ### Common warnings and what they mean
 
@@ -114,7 +114,7 @@ Each finding is tagged `[ERROR]` or `[WARNING]`:
 | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
 | `Multiple "HDT Skinned Mesh Physics Object" blocks found (N); only the first is used`            | The NIF has extra physics references that the runtime ignores.                  |
 | `<tag> is set to the effective inherited default value … can be removed`                         | The tag duplicates the inherited template default; deleting it changes nothing. |
-| `<bone> "…" only restates the default bone settings … can be removed`                            | The whole `<bone>` declaration matches the bone FSMP auto-creates for an undeclared node, so it adds nothing: a referenced node gets an identical bone on demand, and an unreferenced one is inert. |
+| `<bone> "…" is never used: an earlier <bone> or bone reference in this file already claims this name … can be removed` | An earlier element in the same file — another `<bone>`, a constraint `bodyA`/`bodyB`, or a `can`/`no-collide-with-bone` — already claims this bone name, and the engine creates the bone at the *first* claim ("Bone X already exists, skipped"). Deleting this later declaration changes nothing, whatever the skeleton looks like. |
 | `<tag> is shadowed by later <tag> … can be removed`                                              | A later tag in the same block overrides this one.                               |
 | `… is out of range …; runtime clamps this value to [0, 1], so the effective value will be '<v>'` | An out-of-`[0,1]` "factor" value; the engine clamps it.                         |
 | `… is not allowed inside <…>; this tag will be ignored`                                          | An unknown/misplaced element the runtime ignores.                               |
@@ -131,8 +131,12 @@ It has to use the live skeleton because the "static" node a physics bone is anch
 a **skeleton bone** (for example `NPC Spine2 [Spn2]`) that is *not* stored in the armor or headpart
 NIF — the skeleton supplies it when the item is equipped and its nodes are merged in. Scanning a NIF
 file on its own therefore can't tell a genuinely-missing node from a normal skeleton-provided one,
-so this check only runs in `gear` mode (it also applies the same per-item node renaming the runtime
-does, so renamed bones resolve correctly).
+so this check only runs in `gear` mode.
+
+The check resolves each name **exactly the way the engine does**, so it never flags a node SMP
+actually finds: the lookup is case-insensitive, applies the same per-item node renaming the runtime
+does, searches the whole skeleton tree, and also counts the bones the item's own mesh is skinned to
+(the engine creates those directly from the mesh's skin data, without any name lookup).
 
 When a referenced node is missing, the runtime **silently** skips creating that bone and **drops
 every constraint** that points at it — normally you'd only ever see it as a line in the SMP log. A
