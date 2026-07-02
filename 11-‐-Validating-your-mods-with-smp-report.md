@@ -30,7 +30,7 @@ Open the in-game console (`~`) and type:
 | `smp report gear`          | Validate **only the gear currently equipped** on tracked actors (you + nearby NPCs). Fast. Errors only. |
 | `smp report gear warnings` | Equipped-only, with warnings and info.                                                     |
 
-`smp report` defaults to **errors only** so the report stays focused on what actually breaks physics; add `warnings` when you want the redundant/ignored/adjusted findings too. (`smp report error` still works as a deprecated alias for the errors-only default.)
+`smp report` defaults to **errors only** so the report stays focused on what actually breaks physics; add `warnings` when you want the redundant/ignored/adjusted findings too.
 
 (`smp help` lists every `smp` command and its usage, if you forget the syntax.)
 
