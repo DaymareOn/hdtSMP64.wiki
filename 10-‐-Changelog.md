@@ -1,13 +1,13 @@
 # Version 3.5.0
 ---
-### 🔀 Feature finetuning
-- feat(validator): `smp report` now only reports **errors**. Use `smp report warnings` for the full report (errors + warnings + info). (Previously `smp report` included warnings and `smp report error` gave errors-only; the standalone `error` argument has been removed). PR#403
+### ✨ Features finetuning
+- feat(validator): `smp report` now only reports **errors**. Use `smp report warnings` for the full report (errors + warnings + info) (previously `smp report` included warnings and `smp report error` gave errors-only; the standalone `error` argument has been removed). PR#403
 ---
 ### 🐛 Bug Fixes
-- fix: a duplicate `<bone>` declaration in a physics XML no longer breaks the file (the parser previously did not consume the duplicate element, so everything after it was silently dropped and a duplicate carrying a `<shape>` child could abort the item's whole physics system) PR#407
+- fix(runtime): a duplicate `<bone>` declaration in a physics XML no longer breaks the file (the parser previously did not consume the duplicate element, so everything after it was silently dropped and a duplicate carrying a `<shape>` child could abort the item's whole physics system). PR#407
+- fix(runtime): bones referenced by `can-collide-with-bone`/`no-collide-with-bone` are now created under the **renamed** bone name; under renamed skeletons (skeleton merge, DynamicHDT), such references were silently dropped or created a bone under the wrong identity. PR#407
 - fix(validator): the warning "`<bone>` only restates the default bone settings, it can be removed" is replaced by a new warning that only flags **provably** removable declarations (a `<bone>` which name is already claimed by an earlier element in the same file). PR#407
-- fix: bones referenced by `can-collide-with-bone`/`no-collide-with-bone` are now created under the **renamed** bone name; under renamed skeletons (skeleton merge, DynamicHDT) such references were silently dropped or created a bone under the wrong identity. Issue#405, PR#407
-- fix(validator): the `smp report gear` missing-node check no longer reports false positives: names are now resolved exactly as the engine resolves them (case-insensitive, whole-tree search), and bones the item's own mesh is skinned to count as present. Issue#402, PR#407
+- fix(validator): the `smp report gear` missing-node check no longer reports false positives: names are now resolved exactly as the engine resolves them (case-insensitive, whole-tree search), and the bones that the item's own mesh is skinned to don't count as missing. PR#407
 ---
 # Version 3.4.0
 ---
