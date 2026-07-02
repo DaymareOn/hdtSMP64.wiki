@@ -1,9 +1,7 @@
 # Version 3.4.1
 ---
-### 🔀 Changes
-- change(validator): the "`<bone>` only restates the default bone settings … can be removed" warning is **removed** — following it could break mods (a default-looking `<bone>` on an otherwise-unreferenced node is that node's only collider, and the XML alone cannot tell the two apart). Replaced by a new warning that only flags **provably** removable declarations: a `<bone>` whose name an earlier element in the same file already claims (the first use creates the bone; the engine skips later declarations). Issue#402, PR#407
----
 ### 🐛 Bug Fixes
+- fix(validator): the "`<bone>` only restates the default bone settings … can be removed" warning is **removed** — following it could break mods (a default-looking `<bone>` on an otherwise-unreferenced node is that node's only collider, and the XML alone cannot tell the two apart). Replaced by a new warning that only flags **provably** removable declarations: a `<bone>` whose name an earlier element in the same file already claims (the first use creates the bone; the engine skips later declarations). Issue#402, PR#407
 - fix: a duplicate `<bone>` declaration in a physics XML no longer breaks the file: the parser previously did not consume the duplicate element, so everything after it was **silently dropped** — and a duplicate carrying a `<shape>` child could abort the item's whole physics system. Issue#404, PR#407
 - fix: bones referenced by `can-collide-with-bone`/`no-collide-with-bone` are now created under the **renamed** bone name; under renamed skeletons (skeleton merge, DynamicHDT) such references were silently dropped or created a bone under the wrong identity. Issue#405, PR#407
 - fix(validator): the `smp report gear` missing-node check no longer reports false positives: names are now resolved exactly as the engine resolves them (case-insensitive, whole-tree search), and bones the item's own mesh is skinned to count as present. Issue#402, PR#407
