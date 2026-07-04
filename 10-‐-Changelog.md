@@ -37,6 +37,7 @@ Here is everything the new menu can do, in plain words:
 ---
 ### ✨ Features
 - feat: "Lock a bone's position from Papyrus" — the new `DynamicHDT.LockTranslation(Actor, String[] boneNames, Bool lockX, Bool lockY, Bool lockZ)` native lets a mod script pin chosen bones on chosen **world** axes while they keep jiggling in place under physics — unlike `TogglePhysics`, which freezes a bone completely. Session-only and reversible per axis; returns, per bone, whether it was found on the actor. See [DynamicHDT Papyrus API](13-‐-DynamicHDT-Papyrus-API). PR#415
+- feat: "Hide SMP hair while invisible" — physics hair is now hidden while its actor is under an Invisibility effect (spell or potion), so it no longer floats visibly on an otherwise-invisible actor. FSMP re-skins hair onto its own physics bones, which the game's invisibility shader never reaches — that's why it used to stay visible. The hair is hidden the instant an active invisibility effect is detected and shown again as soon as it ends or breaks (attacking, activating). On by default; toggle it in the [config menu](03-‐-The-FSMP-MCM). PR#416
 
 ---
 ### 🐛 Bug Fixes
