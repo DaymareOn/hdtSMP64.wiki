@@ -26,6 +26,7 @@ The **Presets** page lets you load a ready-made configuration (Performance, Reas
 These options keep visuals where they matter and drop physics where it won't be noticed:
 
 - **Disable SMP hair when there's a wig** — skips hair physics under a wig.
+- **Hide SMP hair when invisible** — hides physics hair while an invisibility effect (spell or potion) is active, so it doesn't stay visible on an invisible actor. On by default.
 - **No SMP for your PC when in 1st person view** — skips your character's physics while in first person.
 - **Skip physics for dead actors** — see below.
 - **SMP is always on below this distance** — never cull skeletons closer than this.
