@@ -5,6 +5,7 @@ The SMP Modder Guide lives on the **[FSMP-Validator wiki](https://github.com/Day
 * Using the validator as a **mod author** — checking your physics XMLs against the schemas while you write them
 * The **4-bones limitation** and weight painting, explained
 * **NPC head parts** and physics — restrictions and workarounds
+* **Creatures & animals** — giving SMP outfits to creatures/animals, not just humanoids (since 3.5.0)
 * A work-in-progress authoring manual
 
 # Which wiki for what?
