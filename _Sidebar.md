@@ -15,6 +15,7 @@
 
 - [The SMP Modder Guide](07-‐-The-SMP-Modder-Guide)
 - [Validating your mods with smp report](11-‐-Validating-your-mods-with-smp-report)
+- [DynamicHDT (Papyrus API)](13-‐-DynamicHDT-Papyrus-API)
 
 **Building FSMP** — developers & contributors
 
@@ -23,7 +24,10 @@
 - [Code Analyses](Dev-‐-Code-Analyses) — *start here*
 - [Validator Analysis](Dev-‐-Validator-Analysis)
 - [Benchmark Analysis](Dev-‐-Benchmark-Analysis)
-- [Scenegraph Audit Analysis](Dev-‐-Scenegraph-Audit-Analysis)
+- [Pattern Expander Analysis](Dev-‐-Pattern-Expander-Analysis) *(Unreleased)*
+- [Node-Tampering Audit Analysis](Dev-‐-Node-Tampering-Audit-Analysis)
+- [Frame-Hook Integrity Analysis](Dev-‐-Frame-Hook-Integrity-Analysis)
+- [Physics Suspension Analysis](Dev-‐-Physics-Suspension-Analysis)
 
 **About & history**
 

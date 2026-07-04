@@ -16,7 +16,9 @@ problems…). If you are a **mod author**, you want
 | --- | --- | --- |
 | [Validator Analysis](Dev-‐-Validator-Analysis) | `src/Validator/` | The `smp report` physics-asset validator: checks performed, pipeline architecture, design properties, usefulness, limitations, code map. |
 | [Benchmark Analysis](Dev-‐-Benchmark-Analysis) | `tests/benchmark/`, `src/Replay/` | The `smp_replay` physics benchmark: what it measures, the record/replay design, the two timing passes, the in-game build-cost readout, limitations, comparing recordings, code map. |
-| [Scenegraph Audit Analysis](Dev-‐-Scenegraph-Audit-Analysis) | `src/NodeHookAudit.*`, `src/NodeAuditCore.h` | The `auditScenegraph` diagnostic: how the `NiNode` detach-family vtable hooks name the DLL detaching FSMP-managed nodes, the testable pure core, caller attribution, limits (SE/AE only), code map. |
+| [Node-Tampering Audit Analysis](Dev-‐-Node-Tampering-Audit-Analysis) | `src/NodeAudit/` | The `auditNodeTampering` diagnostic: how the `NiNode` detach-family vtable hooks name the DLL detaching FSMP-managed nodes, the testable pure core, caller attribution, code map. |
+| [Frame-Hook Integrity Analysis](Dev-‐-Frame-Hook-Integrity-Analysis) | `src/Hooks.*`, `src/hdtSkyrimPhysicsWorld.*` | Detecting when another SKSE plugin overwrites SMP's per-frame hooks (the silent "physics does nothing" conflict): the load-time byte-integrity check, the runtime FrameSync liveness watchdog and why it can't false-positive, the warn-don't-repair stance, code map. |
+| [Physics Suspension Analysis](Dev-‐-Physics-Suspension-Analysis) | `src/hdtSkyrimPhysicsWorld.*`, `src/Events.cpp` | The suspend/resume lifecycle: the three "don't simulate" states, what triggers a suspend (pause, loading, RaceSex), how the produce/consume frame pipeline is gated so a suspended SMP launches no async work, why menu saves already run against a still simulation, the one unpaused quicksave/autosave window, and why external plugins should use the plugin interface instead of the internals. |
 
 ## Conventions for this section
 
