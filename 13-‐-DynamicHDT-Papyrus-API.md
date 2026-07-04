@@ -1,6 +1,6 @@
 # DynamicHDT — controlling SMP from Papyrus
 
-DynamicHDT is a set of **native Papyrus functions** FSMP exposes so a script can change physics on a live actor: swap the XML an item uses, ask which XML it's using, freeze or unfreeze individual bones, or rebuild an actor's physics. This is the scripting hook behind effects like "stiffen the cloak while sneaking" or "freeze jiggle during a cutscene."
+DynamicHDT is a set of **native Papyrus functions** FSMP exposes so a script can change physics on a live actor: swap the XML an item uses, ask which XML it's using, freeze or unfreeze individual bones, pin a bone's position on chosen axes, or rebuild an actor's physics. This is the scripting hook behind effects like "stiffen the cloak while sneaking" or "freeze jiggle during a cutscene."
 
 It is derived from SesamePaste's [DynamicHDT](https://www.nexusmods.com/skyrimspecialedition/mods/63017) (MIT); FSMP ships the script and provides the functions from the DLL.
 
@@ -55,6 +55,19 @@ Turns physics **on** (dynamic) or **off** (frozen/kinematic) for the named bones
 - `boneNames` — physics-bone names, e.g. `"NPC L Breast"`, `"HDT Belly"`.
 - Returns a `Bool[]` the same length as `boneNames`; each entry is that bone's **previous** state (`true` = was dynamic, `false` = was kinematic or not found).
 - A zero-mass bone can't be made dynamic, so requesting `on = true` on one is silently ignored for that bone.
+
+### LockTranslation
+
+```papyrus
+Bool[] Function LockTranslation(Actor actor, String[] boneNames, Bool lockX, Bool lockY, Bool lockZ) native global
+```
+
+Pins the named bones' **position** on the chosen world axes while leaving them free to rotate: the bone still jiggles in place under physics but can't drift along a locked axis. This is different from `TogglePhysics`, which freezes a bone completely (kinematic) — a `LockTranslation`-ed bone stays a live, rotating physics body. Any velocity on a newly locked axis is dropped so the bone doesn't coast.
+
+- `boneNames` — physics-bone names, e.g. `"NPC L Breast"`, `"HDT Belly"`.
+- `lockX` / `lockY` / `lockZ` — which **world** axes to freeze. `true` locks that axis, `false` frees it. Because the axes are world-space, a bone locked on all three is held at a fixed point *in the world* — best while the actor is stationary or for tightly-scripted moments; on a walking actor a fully-locked bone would lag behind the body.
+- Returns a `Bool[]` the same length as `boneNames`; each entry is `true` if that bone was found on the actor and locked, `false` if it wasn't found.
+- The lock is **session-only** (not written to the co-save) and fully reversible: call again with the axis set to `false` to restore normal movement — no mass or motion is lost. To unlock everything, pass all three as `false`.
 
 ### ResetPhysics
 

@@ -35,6 +35,10 @@ Here is everything the new menu can do, in plain words:
 **Speaks your language:** the menu comes with **12 built-in translations** — English, French, German (plus Austrian German), Italian, Spanish, Polish, Russian, Japanese, Chinese, and Portuguese (both Portugal and Brazil). It follows your Skyrim language automatically, or you can pick one in the menu; anything not translated simply shows in English, and you can add your own translation with a single JSON file.
 
 ---
+### ✨ Features
+- feat: "Lock a bone's position from Papyrus" — the new `DynamicHDT.LockTranslation(Actor, String[] boneNames, Bool lockX, Bool lockY, Bool lockZ)` native lets a mod script pin chosen bones on chosen **world** axes while they keep jiggling in place under physics — unlike `TogglePhysics`, which freezes a bone completely. Session-only and reversible per axis; returns, per bone, whether it was found on the actor. See [DynamicHDT Papyrus API](13-‐-DynamicHDT-Papyrus-API). PR#415
+
+---
 ### 🐛 Bug Fixes
 - `smp dumptree` no longer crashes the game. It used to work out each texture's name in an unsafe way that could read bad memory; now it asks every material for its own textures safely. PR#410
 
