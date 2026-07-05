@@ -24,7 +24,7 @@
 - [Code Analyses](Dev-‐-Code-Analyses) — *start here*
 - [Validator Analysis](Dev-‐-Validator-Analysis)
 - [Benchmark Analysis](Dev-‐-Benchmark-Analysis)
-- [Pattern Expander Analysis](Dev-‐-Pattern-Expander-Analysis) *(Unreleased)*
+- [Pattern Expander Analysis](Dev-‐-Pattern-Expander-Analysis)
 - [Node-Tampering Audit Analysis](Dev-‐-Node-Tampering-Audit-Analysis)
 - [Frame-Hook Integrity Analysis](Dev-‐-Frame-Hook-Integrity-Analysis)
 - [Physics Suspension Analysis](Dev-‐-Physics-Suspension-Analysis)
