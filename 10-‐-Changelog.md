@@ -35,8 +35,14 @@ Here is everything the new menu can do, in plain words:
 **Speaks your language:** the menu comes with **12 built-in translations** — English, French, German (plus Austrian German), Italian, Spanish, Polish, Russian, Japanese, Chinese, and Portuguese (both Portugal and Brazil). It follows your Skyrim language automatically, or you can pick one in the menu; anything not translated simply shows in English, and you can add your own translation with a single JSON file.
 
 ---
+### ✨ Patterns — reusable constraint macros
+
+Making a cape, a skirt, or any springy cloth used to mean hand-writing the same cluster of bones and constraints over and over. Now you describe that cluster **once** as a `<pattern-default>` and stamp it into any physics file with a single `<pattern>` tag — with parameters, `${...}` substitution, and `<repeat>` loops for chains and grids. Patterns are expanded *before* validation, so the result behaves exactly as if you'd typed it all out by hand.
+
+You can also **publish** a pattern (drop it in `SKSE\Plugins\hdtSkinnedMeshConfigs\patterns\`) so any mod can reuse it — namespaced by `author=` and versioned so an update doesn't break mods that relied on the old one. Needs the schema (`hdtSMP64.xsd`) 2.2.0 or later. Full guide: [Patterns — reusable constraint macros](https://github.com/DaymareOn/FSMP-Validator/wiki/40-%E2%80%90-Patterns-reusable-constraint-macros).
+
+---
 ### ✨ Features
-- feat: "Lock a bone's position from Papyrus" — the new `DynamicHDT.LockTranslation(Actor, String[] boneNames, Bool lockX, Bool lockY, Bool lockZ)` native lets a mod script pin chosen bones on chosen **world** axes while they keep jiggling in place under physics — unlike `TogglePhysics`, which freezes a bone completely. Session-only and reversible per axis; returns, per bone, whether it was found on the actor. See [DynamicHDT Papyrus API](13-‐-DynamicHDT-Papyrus-API). PR#415
 - feat: "Hide SMP hair while invisible" — physics hair is now hidden while its actor is under an Invisibility effect (spell or potion), so it no longer floats visibly on an otherwise-invisible actor. FSMP re-skins hair onto its own physics bones, which the game's invisibility shader never reaches — that's why it used to stay visible. The hair is hidden the instant an active invisibility effect is detected and shown again as soon as it ends or breaks (attacking, activating). On by default; toggle it in the [config menu](03-‐-The-FSMP-MCM). PR#416
 
 ---
