@@ -55,7 +55,9 @@ You can also **publish** a pattern (drop it in `SKSE\Plugins\hdtSkinnedMeshConfi
 
 ---
 ### ⚠️ If you're upgrading
-The old SkyUI **FSMP MCM is retired** — the menu is built into FSMP now. You can uninstall the MCM, and FSMP no longer needs SkyUI / JContainers / PapyrusUtil / ConsoleUtil for its configuration. Your old MCM settings don't carry over, so just re-pick your options once in the new menu. FSMP now needs the free **SKSE Menu Framework** to show the menu.
+The old SkyUI **FSMP MCM is retired** — the menu is built into FSMP now, and FSMP uses the free **SKSE Menu Framework** for it instead. On a fresh install FSMP no longer needs the MCM or its dependencies (SkyUI / JContainers / PapyrusUtil / ConsoleUtil) for its configuration. Your old MCM settings don't carry over, so just re-pick your options once in the new menu.
+
+> ⚠️ **On a save that already used the FSMP MCM, keep its plugin installed.** Removing a plugin that's baked into an existing save corrupts the save — you can't safely delete the MCM `.esp` mid-playthrough. The MCM does nothing now, but leave it in place for those saves; only a brand-new game can drop it.
 
 ---
 # Version 3.5.0
