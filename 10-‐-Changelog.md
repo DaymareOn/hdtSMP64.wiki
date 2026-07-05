@@ -17,7 +17,7 @@ Here is everything the new menu can do:
 
 **The pages**:
 
-- **Home** — the version number, the smp on/off button, the overlay on/off button, and useful links. It has a **one-click bug-report button**: press it and FSMP zips up your `hdtSMP64.log` and config files for you (and, if you tick the boxes, a fresh validation report and your most recent crash log too), drops the zip in your log folder, and can open that folder with the zip already selected — ready to attach when you ask for help.
+- **Home** — the FSMP logo, the version number, and links to the documentation, the Nexus page, and the GitHub bug tracker. It has a **one-click bug-report button**: press it and FSMP zips up your `hdtSMP64.log` and config files for you (and, if you tick the boxes, a fresh validation report and your most recent crash log too), drops the zip in your log folder, and can open that folder with the zip already selected — ready to attach when you ask for help.
 - **Presets** — ready-made setting bundles: **Default, Performance, Reasonable, Quality, Debug**. The one you're currently on is marked **(loaded)**; loading a preset keeps your Mods-folder path.
 - **Simplification** — turn physics off where you won't notice, to save frames: skip hair physics under a wig, skip your own body in first-person, always keep physics on things right next to the camera, skip tiny far-away NPCs, skip dead bodies, and cap how many NPCs get physics at once (with an optional **auto-adjust** that lowers the count to keep your framerate inside a time budget). These are optional because of niche other mods.
 - **Performance**: how hard the physics solver works, whether it follows real time, etc.
