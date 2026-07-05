@@ -1,6 +1,6 @@
 # Version 4.0.0
 ---
-### ✨ A brand-new in-game settings menu
+### ✨ An in-game settings menu, no more MCM
 
 FSMP now has its **own settings menu right inside the game**. Before, you needed a separate SkyUI "MCM" mod (plus SkyUI, JContainers, PapyrusUtil and ConsoleUtil) just to change FSMP's options. Not anymore! FSMP draws its own menu using the free **[SKSE Menu Framework](https://www.nexusmods.com/skyrimspecialedition/mods/120352)**: open that framework's panel in-game and pick the **FSMP** section. PR#410
 
@@ -8,7 +8,7 @@ If you don't install the framework, FSMP still works perfectly — you just won'
 
 Everything you change is saved to your own `userConfigs.json`, which **survives FSMP updates**, so you never lose your tweaks. Changes take effect **right away** — no restart.
 
-Here is everything the new menu can do, in plain words:
+Here is everything the new menu can do:
 
 **The pages**:
 
@@ -25,10 +25,9 @@ Here is everything the new menu can do, in plain words:
 **Ease-of-life functions:**
 
 - A **search box** to filter the settings by name.
-- A little **reset arrow** next to each setting to put just that one back to its default.
+- A **reset arrow** next to each setting to put just that one back to its default.
 - **Hover tooltips** that explain what each setting does.
-- **Two-colour sliders** so you can see at a glance how far a value is set.
-- **Bigger / smaller text** buttons (A- / A+) for the output areas, the log viewer and the overlay — and your choice is remembered.
+- **Bigger / smaller text** buttons (A- / A+) for the output areas, the log viewer and the overlay.
 - A **status strip at the top**, reachable from any page, showing whether physics is ON or OFF, with a **language picker** and the overlay controls.
 - A shared **Output box** inside the menu: when a command produces a report, a node dump or a profiler table, the whole thing appears right there (not just in the console).
 
