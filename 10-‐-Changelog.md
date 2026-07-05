@@ -1,3 +1,8 @@
+# Version 4.0.1
+---
+### 🐛 Bug Fixes
+- CTD fix
+---
 # Version 4.0.0
 ---
 ### ✨ An in-game settings menu, no more MCM
