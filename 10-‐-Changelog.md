@@ -10,19 +10,19 @@ Everything you change is saved to your own `userConfigs.json`, which **survives 
 
 Here is everything the new menu can do, in plain words:
 
-**The pages** (each is an item on the left):
+**The pages**:
 
-- **Home** — a welcome page with the FSMP logo, the version number, and useful links. It also has a **one-click "make a bug report" button**: press it and FSMP zips up your `hdtSMP64.log` for you (and, if you tick the boxes, a fresh problem-report and your most recent crash log too), drops the zip in your log folder, and can open that folder with the zip already selected — ready to attach when you ask for help.
-- **Presets** — ready-made setting bundles: **Default, Performance, Reasonable, Quality, Debug**. Pick one and all the values jump to sensible settings. The one you're currently on is marked **(loaded)**; loading a preset keeps your Mods-folder path.
-- **Simplification** — turn physics off where you won't notice, to save frames: skip hair physics under a wig, skip your own body in first-person, always keep physics on things right next to the camera, skip tiny far-away NPCs, skip dead bodies, and cap how many NPCs get physics at once (with an optional **auto-adjust** that lowers the count to keep your framerate inside a time budget).
-- **Performance** — the deeper knobs: how hard the physics solver works, whether it follows real time, how many steps per second it runs, and "don't explode when you spin around fast" protections.
+- **Home** — the version number, the smp on/off button, the overlay on/off button, and useful links. It has a **one-click "make a bug report" button**: press it and FSMP zips up your `hdtSMP64.log` for you (and, if you tick the boxes, a fresh problem-report and your most recent crash log too), drops the zip in your log folder, and can open that folder with the zip already selected — ready to attach when you ask for help.
+- **Presets** — ready-made setting bundles: **Default, Performance, Reasonable, Quality, Debug**. The one you're currently on is marked **(loaded)**; loading a preset keeps your Mods-folder path.
+- **Simplification** — turn physics off where you won't notice, to save frames: skip hair physics under a wig, skip your own body in first-person, always keep physics on things right next to the camera, skip tiny far-away NPCs, skip dead bodies, and cap how many NPCs get physics at once (with an optional **auto-adjust** that lowers the count to keep your framerate inside a time budget). These are optional because of niche other mods.
+- **Performance**: how hard the physics solver works, whether it follows real time, etc.
 - **Wind** — switch on FSMP's own wind and set its strength and the near/far distances over which it builds up.
-- **Commands** — a master **SMP on/off** switch plus one-click buttons for the handy console commands (reset, list, detail, dump the player's node tree, query overrides) so you don't have to type them.
+- **Commands** — one-click buttons for the handy console commands (reset, list, detail, dump the player's node tree, query overrides) so you don't have to type them.
 - **Measures** — watch **live** how much time physics costs each frame, a detailed profiler you can toggle, and a small **on-screen overlay** you can pop up while you play to see the numbers in real time.
 - **Logs** — choose how chatty the log file is, and read the end of the log **right in the menu** without alt-tabbing.
 - **Validation** — point FSMP at your mod manager's mods folder and run the **mod checker** ([`smp report`](11-‐-Validating-your-mods-with-smp-report)) to find broken physics mods; pointing it at the real folder is much faster on big load orders.
 
-**Nice touches everywhere:**
+**Ease-of-life functions:**
 
 - A **search box** to filter the settings by name.
 - A little **reset arrow** next to each setting to put just that one back to its default.
