@@ -2,20 +2,24 @@
 
 It is MANDATORY to adapt FSMP to your setup. There are two ways to do it:
 
-* **The in-game [FSMP MCM](03-‐-The-FSMP-MCM)** — the easiest way 😊. A menu that edits the settings for you; most options are explained right there.
-* **Editing `configs.xml` by hand** — the underlying configuration file. This page documents that file and explains some settings in more depth than the menu has room for.
+* **The in-game [FSMP config menu](03-‐-The-FSMP-config-menu)** — the easiest way 😊. An in-game menu (drawn through the [SKSE Menu Framework](https://www.nexusmods.com/skyrimspecialedition/mods/120352)) that edits the settings for you; most options are explained right there.
+* **Editing the JSON by hand** — the underlying configuration files. This page documents them and explains some settings in more depth than the menu has room for.
 
-## Editing configs.xml directly
+## configs.json vs userConfigs.json
 
-* `configs.xml` is in `Data\\SKSE\\Plugins\\hdtSkinnedMeshConfigs`.
+Two files, both in `Data\\SKSE\\Plugins\\hdtSkinnedMeshConfigs`:
+
+* **`configs.json`** — the **shipped defaults**. It comes with FSMP and may be replaced when you update FSMP, so don't keep your personal tweaks only here.
+* **`userConfigs.json`** — **your settings**. The in-game menu writes here, and FSMP never ships it, so your changes survive updates. At load it is layered on top of `configs.json`, so anything you never changed keeps the current default. Create it yourself (or just use the menu) to make edits that persist.
+
+## Editing the JSON directly
+
 * You can create a quick access to this directory in Explorer to reach it faster next time.
-* You can edit it while the game is running (no need to do it in the virtual filesystem of MO2).
+* You can edit while the game is running (no need to do it in the virtual filesystem of MO2).
 * After editing, run `smp reset` in the game console to apply your changes without restarting the game — that way you can quickly test your changes.
-* Caveat: if [PrivateProfileRedirector SE \- Faster game start (INI file cacher)](https://www.nexusmods.com/skyrimspecialedition/mods/18860) is installed, your modified xml needs a Skyrim restart to be taken into account, so disable it while you’re configuring FSMP. (This applies to the MCM too, since it writes the same file.)
+* It is plain JSON, grouped into `smp`, `solver`, `wind` and `validation` sections. If the file is missing or malformed, FSMP falls back to safe defaults rather than crashing, and out-of-range values are clamped — so a typo can't break the game.
 
-Here is the [commented file of the last version](https://raw.githubusercontent.com/DaymareOn/hdtSMP64/refs/heads/master/configs/configs.xml).
-
-Here is the [commented validator of the last version](https://raw.githubusercontent.com/DaymareOn/hdtSMP64/refs/heads/dev/configs/configs.xsd). You can look at it nicely by uploading it to this [xsd viewer](https://xsdviewer.com/).
+Each setting is explained on this page and, in more depth, in the [configuration menu](03-‐-The-FSMP-config-menu) — every option there has a tooltip describing what it does and its range.
 
 ## About the time used by FSMP
 

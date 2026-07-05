@@ -6,7 +6,7 @@
 
 - [Installation](02-‐-Installation)
 - [Configuration](03-‐-Configuration)
-- [The FSMP MCM](03-‐-The-FSMP-MCM)
+- [The FSMP config menu](03-‐-The-FSMP-config-menu)
 - [Console commands](04-‐-Console-commands)
 - [Solving problems](05-‐-Solving-problems)
 - [Changelog](10-‐-Changelog)
