@@ -67,7 +67,7 @@ If the first reference of hdtSMP64.dll in the callstack in the crashlog mentions
 
 If you use BHUNP, check that you configured the CBPC Physics Toggles (see Configuring BHUNP).
 
-## Another mod is breaking FSMP’s skeletons (scenegraph audit)
+## Another mod is breaking FSMP’s skeletons (node-tampering audit)
 
 When FSMP takes over an armor or a head, it renames the node so it can find it again later (the name starts with `hdtSSEPhysics_AutoRename_`). If a *different* mod then detaches that node behind FSMP’s back — to swap a mesh, hide a part, re-parent something — FSMP loses track of it and the physics on that actor breaks: cloth or hair goes stiff, snaps to a weird place, or stops moving, often right after an equip/unequip or a racemenu change.
 
@@ -76,7 +76,7 @@ If `smp report` comes back clean but an actor’s physics still dies in-game, th
 **1. Enable it.** In your `configs.xml` (see [Configuring FSMP](03-‐-Configuration)), set:
 
 ```xml
-<auditScenegraph>true</auditScenegraph>
+<auditNodeTampering>true</auditNodeTampering>
 ```
 
 Also set your log level to 5. Leave the audit off during normal play — it has a small per-call cost; only turn it on while hunting a bug.
@@ -93,11 +93,11 @@ Also set your log level to 5. Leave the audit off during normal play — it has 
 
 **4. Find the culprit.** Look at `caller=`. A caller of `hdtSkinnedMeshPhysics.dll` is FSMP managing its own nodes — that’s normal, ignore it. **Any other DLL is a third-party mod detaching FSMP’s nodes** — that `SomeMod.dll` is your conflict. Disable it (or talk to its author) and re-test.
 
-When you’re done, set `<auditScenegraph>false</auditScenegraph>` again.
+When you’re done, set `<auditNodeTampering>false</auditNodeTampering>` again.
 
-> Currently the audit is installed on Skyrim SE/AE only, not VR.
+> Works on Skyrim SE/AE and VR.
 >
-> Developers: how this works internally is on [Scenegraph Audit Analysis](Dev-‐-Scenegraph-Audit-Analysis).
+> Developers: how this works internally is on [Node-Tampering Audit Analysis](Dev-‐-Node-Tampering-Audit-Analysis).
 
 ## Invisibility
 

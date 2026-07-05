@@ -18,7 +18,7 @@ The **Presets** page lets you load a ready-made configuration (Performance, Reas
 - **Simplification** — turn physics off where it isn't worth computing, to save performance (see below).
 - **Performance** — simulation quality, frequency and frame-time budget.
 - **Wind** — FSMP-native wind.
-- **Logs** — your log level, and the scenegraph audit (see [Diagnostics](#diagnostics-find-the-mod-breaking-smp) below).
+- **Logs** — your log level, and the node-tampering audit (see [Diagnostics](#diagnostics-find-the-mod-breaking-smp) below).
 - **Presets** — load a ready-made configuration.
 
 ## Simplification
@@ -27,10 +27,21 @@ These options keep visuals where they matter and drop physics where it won't be 
 
 - **Disable SMP hair when there's a wig** — skips hair physics under a wig.
 - **No SMP for your PC when in 1st person view** — skips your character's physics while in first person.
+- **Disable physics while using furniture** — see below.
 - **Skip physics for dead actors** — see below.
 - **SMP is always on below this distance** — never cull skeletons closer than this.
 - **Skip SMP for NPCs smaller on screen than** — drop physics for NPCs too small on screen; see below.
 - **Maximum SMP NPC number** / **Auto adjust the max number of SMP NPCs** — cap how many NPCs get physics at once.
+
+### Disable physics while using furniture
+
+When enabled, FSMP stops calculating physics for **any actor bound to a furniture reference** — sitting on a chair or throne, sleeping in a bed, working a crafting station, or standing on a furniture idle marker (leaning, sweeping, praying). While an actor is anchored to furniture the body barely moves, so its cloak/skirt/hair physics is mostly wasted work. A tavern full of seated patrons or a busy throne room is where this pays off.
+
+- **Applies to everyone**, the player included — sit down and your own physics pauses too.
+- **Mounts are unaffected.** A horse is not a furniture reference, so a rider's cloak keeps flowing while mounted.
+- **Default: off.** Toggle it in the MCM.
+- **Trade-off:** a seated NPC's hair/cloth freezes in place instead of settling. If you like physics on seated actors, leave it off.
+- **Automatic recovery:** physics resumes on the frame the actor stands up and leaves the furniture — nothing to reset.
 
 ### Skip physics for dead actors
 
@@ -52,9 +63,9 @@ When enabled, FSMP stops calculating physics for **dead, non-player actors** (co
 
 ## Diagnostics: find the mod breaking SMP
 
-On the **Logs** page, **Audit scenegraph (find the mod breaking SMP)** turns on a diagnostic that names the mod corrupting FSMP's skeletons. When another mod detaches a node FSMP manages — to swap a mesh, hide a part, re-parent something — the physics on that actor breaks (hair/cloth stiffens, snaps, or stops). With the audit on, FSMP logs every such detach together with the DLL responsible.
+On the **Logs** page, **Audit node tampering (find the mod breaking SMP)** turns on a diagnostic that names the mod corrupting FSMP's skeletons. When another mod detaches a node FSMP manages — to swap a mesh, hide a part, re-parent something — the physics on that actor breaks (hair/cloth stiffens, snaps, or stops). With the audit on, FSMP logs every such detach together with the DLL responsible.
 
 - **Default: off**, and there is no cost while off.
 - **Takes effect after a game restart** — unlike the other MCM options, this one does *not* apply immediately. The audit is set up once, when FSMP loads, so ticking the box saves the setting but only starts watching at the next launch.
-- **How to use it:** tick it, set a high log level, restart, reproduce the bug, then search `hdtSMP64.log` for `[FSMP-Audit]`. Any caller that isn't `hdtSkinnedMeshPhysics.dll` is your culprit. Turn it back off when you're done. Full walkthrough: [Another mod is breaking FSMP's skeletons](05-‐-Solving-problems#another-mod-is-breaking-fsmps-skeletons-scenegraph-audit).
-- **SE/AE only** for now.
+- **How to use it:** tick it, set a high log level, restart, reproduce the bug, then search `hdtSMP64.log` for `[FSMP-Audit]`. Any caller that isn't `hdtSkinnedMeshPhysics.dll` is your culprit. Turn it back off when you're done. Full walkthrough: [Another mod is breaking FSMP's skeletons](05-‐-Solving-problems#another-mod-is-breaking-fsmps-skeletons-node-tampering-audit).
+- **Works on SE/AE and VR.**

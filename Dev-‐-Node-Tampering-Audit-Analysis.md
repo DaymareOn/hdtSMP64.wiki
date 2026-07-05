@@ -1,9 +1,9 @@
-# Scenegraph Audit — Analysis (`auditScenegraph`)
+# Node-Tampering Audit — Analysis (`auditNodeTampering`)
 
-Developer documentation for the scenegraph-mutation audit: an opt-in diagnostic that names the
-DLL detaching FSMP-managed nodes from the engine scene graph. If you are a player chasing a
+Developer documentation for the node-tampering audit: an opt-in diagnostic that names the
+DLL detaching FSMP-managed nodes from the engine node tree. If you are a player chasing a
 broken-physics bug, you want the how-to instead:
-[Another mod is breaking FSMP’s skeletons](05-‐-Solving-problems#another-mod-is-breaking-fsmps-skeletons-scenegraph-audit).
+[Another mod is breaking FSMP’s skeletons](05-‐-Solving-problems#another-mod-is-breaking-fsmps-skeletons-node-tampering-audit).
 
 ## 1. The one-sentence idea
 
@@ -26,7 +26,7 @@ While enabled, it emits one log line per detach of an FSMP-managed node:
   address. A caller of `hdtSkinnedMeshPhysics.dll` is FSMP itself (expected); anything else is the
   suspect.
 
-It is **off by default** (`<auditScenegraph>false</auditScenegraph>`). When off, the hooks are
+It is **off by default** (`<auditNodeTampering>false</auditNodeTampering>`). When off, the hooks are
 never installed, so there is zero runtime cost — the switch is checked once at startup, not per
 frame.
 
@@ -34,16 +34,16 @@ frame.
 
 Two halves, split so the decision/formatting logic is testable without the game:
 
-- **Pure core — `src/NodeAuditCore.h`** (header-only, no CommonLibSSE / Win32 / fmt). The managed-name
+- **Pure core — `src/NodeAudit/NodeAuditCore.h`** (header-only, no CommonLibSSE / Win32 / fmt). The managed-name
   match (`isManagedNodeName`, a prefix test on the shared `hdtSSEPhysics_AutoRename_` stem), the
   module-path basename reduction, a `0x`-hex helper, and the exact log-line formatter. This is what
   the unit tests pin (see §6).
-- **DLL hook — `src/NodeHookAudit.{h,cpp}`**. Overwrites four slots in the shared `NiNode` vtable
+- **DLL hook — `src/NodeAudit/NodeHookAudit.{h,cpp}`**. Overwrites four slots in the shared `NiNode` vtable
   (`NiNode::VTABLE[0]`) with thunks that audit, then chain to the original — the engine's behaviour
   is unchanged, only observed. The four slots are the whole **detach family**, because FSMP itself
   removes managed nodes through three of them, so foreign code can use any:
 
-  | Virtual | CommonLibSSE index | Why hooked |
+  | Virtual | SE/AE index (VR: +1) | Why hooked |
   | --- | --- | --- |
   | `DetachChild1(NiAVObject*, NiPointer&)` | `0x37` | name-based removal with out-param |
   | `DetachChild2(NiAVObject*)` | `0x38` | name-based removal, FSMP uses it (`ActorManager`) |
@@ -56,7 +56,10 @@ Two halves, split so the decision/formatting logic is testable without the game:
   not us) fed to `GetModuleHandleExA` + `GetModuleFileNameA`. A thread-local re-entry guard keeps the
   audit body safe and cheap.
 
-  The slots come from CommonLibSSE's documented `RE::NiNode` indices and are written with
+  The indices come from CommonLibVR's own `NiNode.cpp`, which dispatches these same methods via
+  `REL::RelocateVirtual(seAeIndex, vrIndex)` — e.g. `DetachChild1 → (0x37, 0x38)`. VR inserts one
+  extra virtual before `AttachChild`, so the hook adds **+1** to each index on VR (`Module::IsVR()`),
+  while `VTABLE_NiNode[0]` itself resolves to the right vtable per runtime. Slots are written with
   `REL::Relocation::write_vfunc` (which handles page protection and returns the original) — **not** a
   hand-counted offset.
 
@@ -74,9 +77,6 @@ the config flag; the flag is parsed in `config.cpp` and the option is declared i
 
 ## 5. What it does NOT do
 
-- **SE/AE only.** VR lays out the `NiNode` vtable differently, so the SE/AE indices would patch the
-  wrong slots; on VR the hooks are skipped with a warning rather than risk a crash. Correct VR
-  indices are a clean follow-up.
 - **Detach only.** It watches removal (`DetachChild*`), not `AttachChild` / `SetAt` / direct
   `m_children` writes. Removal is the corruption vector that actually breaks FSMP's bookkeeping;
   re-parenting via attach is not yet covered.
@@ -87,12 +87,12 @@ the config flag; the flag is parsed in `config.cpp` and the option is declared i
 
 ## 6. Tests
 
-The pure core is unit-tested in the standalone benchmark harness (it links no CommonLibSSE):
-`tests/benchmark/tests/nodeAudit.cpp` pins the managed-name match (including empty / too-short /
-not-at-start boundaries), the path-basename reduction, the hex helper, and the exact audit-line
-wording. The live vtable hook and the Win32 caller lookup need the running game and are verified
-in-game via the audit log itself. Run with `smp_replay --selftest`
-(see [Benchmark Analysis](Dev-‐-Benchmark-Analysis)).
+The pure core is unit-tested in the standalone unit-test suite (`tests/unit/`, the `fsmp_tests`
+target — links no game code): `tests/unit/nodeAudit.cpp` pins the managed-name match (including empty
+/ too-short / not-at-start boundaries), the path-basename reduction, the hex helper, and the exact
+audit-line wording. The live vtable hook and the Win32 caller lookup need the running game and are
+verified in-game via the audit log itself. Build with `-DFSMP_UNIT_TESTS=ON` (default) and run via
+`ctest -R fsmp_tests` or the `fsmp_tests` executable directly.
 
 ## 7. Where the code lives
 
@@ -100,9 +100,9 @@ Links point at the [`dev` branch](https://github.com/DaymareOn/hdtSMP64/tree/dev
 
 | File | Role |
 | --- | --- |
-| [`src/NodeAuditCore.h`](https://github.com/DaymareOn/hdtSMP64/blob/dev/src/NodeAuditCore.h) | Pure logic: name match, basename, hex, line formatter (shared by DLL + tests). |
-| [`src/NodeHookAudit.h`](https://github.com/DaymareOn/hdtSMP64/blob/dev/src/NodeHookAudit.h) / [`.cpp`](https://github.com/DaymareOn/hdtSMP64/blob/dev/src/NodeHookAudit.cpp) | The four vtable thunks, caller attribution, and `Install()`. |
+| [`src/NodeAudit/NodeAuditCore.h`](https://github.com/DaymareOn/hdtSMP64/blob/dev/src/NodeAudit/NodeAuditCore.h) | Pure logic: name match, basename, hex, line formatter (shared by DLL + tests). |
+| [`src/NodeAudit/NodeHookAudit.h`](https://github.com/DaymareOn/hdtSMP64/blob/dev/src/NodeAudit/NodeHookAudit.h) / [`.cpp`](https://github.com/DaymareOn/hdtSMP64/blob/dev/src/NodeAudit/NodeHookAudit.cpp) | The four vtable thunks, caller attribution, and `Install()`. |
 | [`src/Hooks.cpp`](https://github.com/DaymareOn/hdtSMP64/blob/dev/src/Hooks.cpp) | Calls `NodeAuditHooks::Install()` from `InstallLowPriority`. |
-| [`src/config.cpp`](https://github.com/DaymareOn/hdtSMP64/blob/dev/src/config.cpp) | Parses `<auditScenegraph>` into `hdt::g_auditScenegraph`. |
+| [`src/config.cpp`](https://github.com/DaymareOn/hdtSMP64/blob/dev/src/config.cpp) | Parses `<auditNodeTampering>` into `hdt::g_auditNodeTampering`. |
 | [`configs/configs.xml`](https://github.com/DaymareOn/hdtSMP64/blob/dev/configs/configs.xml) / [`configs.xsd`](https://github.com/DaymareOn/hdtSMP64/blob/dev/configs/configs.xsd) | The option, documented, and its schema entry. |
-| [`tests/benchmark/tests/nodeAudit.cpp`](https://github.com/DaymareOn/hdtSMP64/blob/dev/tests/benchmark/tests/nodeAudit.cpp) | Unit tests for the pure core. |
+| [`tests/unit/nodeAudit.cpp`](https://github.com/DaymareOn/hdtSMP64/blob/dev/tests/unit/nodeAudit.cpp) | Unit tests for the pure core (`fsmp_tests` target). |
