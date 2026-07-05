@@ -9,7 +9,7 @@
 
 FSMP now has its **own settings menu right inside the game**. Before, you needed a separate SkyUI "MCM" mod (plus SkyUI, JContainers, PapyrusUtil and ConsoleUtil) just to change FSMP's options. Not anymore! FSMP draws its own menu using the free **[SKSE Menu Framework](https://www.nexusmods.com/skyrimspecialedition/mods/120352)**: open that framework's panel in-game and pick the **FSMP** section. PR#410
 
-If you don't install the framework, FSMP still works perfectly — you just won't see the menu, and you can still change settings by editing [`configs.json`](03-‐-Configuration) or typing [`smp` console commands](04-‐-Console-commands).
+If you don't install the framework, FSMP still works perfectly — you just won't see the menu, and you can still change settings by editing [`configs.json`](03-‐-Configuration); the [`smp` console commands](04-‐-Console-commands) also remain for runtime control (on/off, reset…).
 
 Everything you change is saved to your own `userConfigs.json`, which **survives FSMP updates**, so you never lose your tweaks. Changes take effect **right away** — no restart.
 
@@ -17,11 +17,11 @@ Here is everything the new menu can do:
 
 **The pages**:
 
-- **Home** — the version number, the smp on/off button, the overlay on/off button, and useful links. It has a **one-click "make a bug report" button**: press it and FSMP zips up your `hdtSMP64.log` for you (and, if you tick the boxes, a fresh problem-report and your most recent crash log too), drops the zip in your log folder, and can open that folder with the zip already selected — ready to attach when you ask for help.
+- **Home** — the version number, the smp on/off button, the overlay on/off button, and useful links. It has a **one-click bug-report button**: press it and FSMP zips up your `hdtSMP64.log` and config files for you (and, if you tick the boxes, a fresh validation report and your most recent crash log too), drops the zip in your log folder, and can open that folder with the zip already selected — ready to attach when you ask for help.
 - **Presets** — ready-made setting bundles: **Default, Performance, Reasonable, Quality, Debug**. The one you're currently on is marked **(loaded)**; loading a preset keeps your Mods-folder path.
 - **Simplification** — turn physics off where you won't notice, to save frames: skip hair physics under a wig, skip your own body in first-person, always keep physics on things right next to the camera, skip tiny far-away NPCs, skip dead bodies, and cap how many NPCs get physics at once (with an optional **auto-adjust** that lowers the count to keep your framerate inside a time budget). These are optional because of niche other mods.
 - **Performance**: how hard the physics solver works, whether it follows real time, etc.
-- **Wind** — switch on FSMP's own wind and set its strength and the near/far distances over which it builds up.
+- **Wind** — switch on FSMP's own wind, set its strength, and set the near/far distances that ramp the wind around obstructions (blocked up close, full strength farther out).
 - **Commands** — one-click buttons for the handy console commands (reset, list, detail, dump the player's node tree, query overrides) so you don't have to type them.
 - **Measures** — watch **live** how much time physics costs each frame, a detailed profiler you can toggle, and a small **on-screen overlay** you can pop up while you play to see the numbers in real time.
 - **Logs** — choose how chatty the log file is, and read the end of the log **right in the menu** without alt-tabbing.
