@@ -28,7 +28,7 @@ the head of **every** parse site, or a validator would check raw `<pattern>` ele
   physics XML on disk
         │
         ▼
-  expandPatterns(raw, options)        ← src/hdtXmlPatternExpander.cpp  (pure pugixml + STL)
+  expandPatterns(raw, options)        ← src/Patterns/hdtXmlPatternExpander.cpp  (pure pugixml + STL)
         │   ${...} substitution, <repeat> unroll, <pattern> → body, <pattern-default> removed
         ▼
   expanded XML (ordinary elements)  ──►  runtime loader / XSD / Schematron / redundancy / bone-ref
@@ -57,7 +57,7 @@ expander follows it rather than reporting the same error five times.
 
 ## The expander pipeline
 
-[`expandPatterns(const std::string& raw, const PatternOptions&)`](https://github.com/DaymareOn/hdtSMP64/blob/dev/src/hdtXmlPatternExpander.cpp)
+[`expandPatterns(const std::string& raw, const PatternOptions&)`](https://github.com/DaymareOn/hdtSMP64/blob/dev/src/Patterns/hdtXmlPatternExpander.cpp)
 returns a `PatternExpansion { xml, ok, changed, diags, sourceMap }`:
 
 1. **Short-circuit.** If `raw` doesn't even contain the substring `"<pattern"`, return it **untouched**
@@ -88,7 +88,7 @@ returns a `PatternExpansion { xml, ok, changed, diags, sourceMap }`:
 ### Shared libraries, namespacing, versioning
 
 `PatternOptions::libraries` is a load-ordered list of `PatternLibrary { xml, origin }`.
-[`getGlobalPatternLibraries()`](https://github.com/DaymareOn/hdtSMP64/blob/dev/src/hdtPatternLibrary.h)
+[`getGlobalPatternLibraries()`](https://github.com/DaymareOn/hdtSMP64/blob/dev/src/Patterns/hdtPatternLibrary.h)
 scans `Data/SKSE/Plugins/hdtSkinnedMeshConfigs/patterns/*.xml` once (filename order, cached) and both the
 runtime and the validator seam pass it in. `author=` makes the registry key `author.name`; `version=` +
 `<pattern version="…">` pin a version; a clash within one source is an error, a clash across sources is a
