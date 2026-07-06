@@ -4,6 +4,7 @@
 
 - **Monospace output.** The config menu's **Output** box and the **Logs** viewer now render in a fixed-width font, so node-tree dumps, validation reports, profiler tables and log lines line up in neat columns instead of ragged proportional text. FSMP ships the font (Roboto Mono); it needs a reasonably recent SKSE Menu Framework and falls back to the normal font on older ones. PR#424
 - **Smaller menu text.** The A-/A+ buttons in the Output and log panels can now shrink the text much further — down to about a tenth of the base size — for scanning a lot of output at a glance.
+- **Save-safe updates from FSMP 3.x.** The installer now looks for the old `FSMPM - The FSMP MCM.esp` in your load order, and only when it is there offers — preselected — to keep it: it installs a stub of the retired MCM whose menu is a single splash page titled "Use the SKSE Menu Framework menu". Removing an esp that a save-game references destroys that save, so this lets a 3.x playthrough continue safely on FSMP 4. Fresh installs never see the step. PR#425, FSMP-MCM PR#19
 ---
 ### 🔧 Changes
 
@@ -68,7 +69,7 @@ You can also **publish** a pattern (drop it in `SKSE\Plugins\hdtSkinnedMeshConfi
 ### ⚠️ If you're upgrading
 The old SkyUI **FSMP MCM is retired** — the menu is built into FSMP now, and FSMP uses the free **SKSE Menu Framework** for it instead. On a fresh install FSMP no longer needs the MCM or its dependencies (SkyUI / JContainers / PapyrusUtil / ConsoleUtil) for its configuration. Your old MCM settings don't carry over, so just re-pick your options once in the new menu.
 
-> ⚠️ **On a save that already used the FSMP MCM, keep its plugin installed.** Removing a plugin that's baked into an existing save corrupts the save — you can't safely delete the MCM `.esp` mid-playthrough. The MCM does nothing now, but leave it in place for those saves; only a brand-new game can drop it.
+> ⚠️ **On a save that already used the FSMP MCM, keep its plugin installed.** Removing a plugin that's baked into an existing save corrupts the save — you can't safely delete the MCM `.esp` mid-playthrough. The MCM does nothing now, but leave it in place for those saves; only a brand-new game can drop it. *(Since 4.1.0 the installer detects the esp and offers to keep a small stub of it for you.)*
 
 ---
 # Version 3.5.0
