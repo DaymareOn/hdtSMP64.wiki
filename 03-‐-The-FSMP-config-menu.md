@@ -25,7 +25,7 @@ When you change a value, FSMP writes it to `Data\SKSE\Plugins\hdtSkinnedMeshConf
 Keep visuals where they matter and drop physics where it won't be noticed:
 
 - **Disable SMP hair when there's a wig** — skips hair physics when an armor occupies the hair/longhair slot.
-- **Hide SMP hair when invisible** — hides physics hair while an invisibility effect (spell or potion) is active, so it doesn't linger on an invisible actor. On by default.
+- **Hide SMP hair when invisible** — hides physics hair while an invisibility effect (spell or potion) is active, so it doesn't linger on an invisible actor. Off by default.
 - **No SMP for your character in 1st person view** — skips your character's physics while in first person.
 - **Always-on distance** — never cull skeletons closer than this many units (useful for an NPC just behind the camera).
 - **Min screen size %** — skip non-player skeletons smaller than this share of screen height; `0` disables the check.

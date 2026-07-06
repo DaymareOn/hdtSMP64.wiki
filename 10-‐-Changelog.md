@@ -1,3 +1,14 @@
+# Version 4.1.0
+---
+### ✨ Features
+
+- **Monospace output.** The config menu's **Output** box and the **Logs** viewer now render in a fixed-width font, so node-tree dumps, validation reports, profiler tables and log lines line up in neat columns instead of ragged proportional text. FSMP ships the font (Roboto Mono); it needs a reasonably recent SKSE Menu Framework and falls back to the normal font on older ones. PR#424
+- **Smaller menu text.** The A-/A+ buttons in the Output and log panels can now shrink the text much further — down to about a tenth of the base size — for scanning a lot of output at a glance.
+---
+### 🔧 Changes
+
+- **"Hide SMP hair when invisible" now starts off.** It was on by default in 4.0.0. It is a niche cosmetic fix (physics hair floating on an actor under an Invisibility effect), so it now defaults off — tick it on the menu's **Simplification** page if you want it. If you already turned it on, your setting is kept.
+---
 # Version 4.0.1
 ---
 ### 🐛 Bug Fixes
