@@ -4,11 +4,11 @@
 
 - **Monospace output.** The config menu's **Output** box and the **Logs** viewer now render in a fixed-width font, so node-tree dumps, validation reports, profiler tables and log lines line up in neat columns instead of ragged proportional text. FSMP ships the font (Roboto Mono); it needs a reasonably recent SKSE Menu Framework and falls back to the normal font on older ones. PR#424
 - **Smaller menu text.** The A-/A+ buttons in the Output and log panels can now shrink the text much further — down to about a tenth of the base size — for scanning a lot of output at a glance.
-- **Save-safe updates from FSMP 3.x.** The installer now looks for the old `FSMPM - The FSMP MCM.esp` in your load order, and only when it is there offers — preselected — to keep it: it installs a stub of the retired MCM whose menu is a single splash page titled "Use the SKSE Menu Framework menu". Removing an esp that a save-game references destroys that save, so this lets a 3.x playthrough continue safely on FSMP 4. Fresh installs never see the step. PR#425, FSMP-MCM PR#19
+- **Save-safe updates from FSMP 3.x.** The installer now looks for the old `FSMPM - The FSMP MCM.esp` in your load order, and only when it is there offers — preselected — to keep it: it installs a stub of the retired MCM whose menu is a single splash page titled "Use the SKSE Menu Framework menu". Fresh installs never see the step. PR#425, FSMP-MCM PR#19
 ---
 ### 🔧 Changes
 
-- **"Hide SMP hair when invisible" now starts off.** It was on by default in 4.0.0. It is a niche cosmetic fix (physics hair floating on an actor under an Invisibility effect), so it now defaults off — tick it on the menu's **Simplification** page if you want it. If you already turned it on, your setting is kept.
+- **"Hide SMP hair when invisible" now starts off.** It was on by default in 4.0.0. Tick it on the menu's **Simplification** page if you want it. If you already turned it on, your setting is kept.
 ---
 # Version 4.0.1
 ---
