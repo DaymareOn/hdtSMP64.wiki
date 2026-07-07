@@ -69,6 +69,19 @@ physics** (`hasPhysics()`), `scanActorForBakedPhysics` looks up `race->skeletonM
 physics-less `Armor` through the armor-attach path (its NIF carries no SMP XML), and that must not
 suppress the default.
 
+### The `defaultBBPs/` drop-in folder
+
+`<creature>` defaults only pay off if many creature mods can each register their race, but only one
+`defaultBBPs.xml` survives the mod manager's virtual file system, so mods shipping that file overwrite
+each other. `loadDefaultBBPs()` therefore also scans a sibling `defaultBBPs/` folder: every `*.xml`
+there is fed through the same `parseDefaultBBPsDocument` as the single file, in ascending filename
+order. The parse is factored out precisely so both sources share one code path. Precedence is decided
+purely by feed order plus the pre-existing first-wins `insert`: the single `defaultBBPs.xml` is read
+first (stays authoritative), then folder files A→Z, so the folder is purely additive and an empty
+folder changes nothing. The runtime uses raw `std::filesystem` to list the directory (the VFS makes
+each mod's loose files visible); the `smp report` validator (`discoverDefaultBBPXMLs`) walks the same
+file set, so a broken folder entry is reported like a broken `defaultBBPs.xml` entry.
+
 ## Why it is useful
 
 It turns a large latent capability into a real, opt-in feature. The simulation core never cared
