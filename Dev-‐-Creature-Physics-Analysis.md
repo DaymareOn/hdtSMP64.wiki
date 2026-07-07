@@ -95,8 +95,9 @@ same XML workflow as humanoid armor.
 - **Content is still required.** The engine makes creature physics possible; a vanilla creature has
   no jiggle bones on its own. Value depends on custom skeletons/meshes, or on driving existing
   animation bones with physics (as the tail example does).
-- **`defaultBBPs.xml` is single-file** in the virtual file system, so per-race defaults share the
-  long-standing conflict of that registry; the baked-tag method is conflict-free.
+- **The single `defaultBBPs.xml` is one-winner** in the virtual file system, so per-race defaults put
+  there share the long-standing conflict of that registry. The `defaultBBPs/` folder (above) sidesteps
+  it — a mod drops its own file with no clash; the baked-tag method is conflict-free too.
 - **A physics-less body `Armor`** is created per creature by the pre-existing armor-attach path
   (any `NPC`-rooted skeleton did this already). It is harmless bookkeeping, not new here, but it is
   why the per-race gate checks for physics rather than armor presence.
