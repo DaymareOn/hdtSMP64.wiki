@@ -28,6 +28,7 @@
 - [Node-Tampering Audit Analysis](Dev-‐-Node-Tampering-Audit-Analysis)
 - [Frame-Hook Integrity Analysis](Dev-‐-Frame-Hook-Integrity-Analysis)
 - [Physics Suspension Analysis](Dev-‐-Physics-Suspension-Analysis)
+- [Creature Physics Analysis](Dev-‐-Creature-Physics-Analysis)
 
 **About & history**
 
