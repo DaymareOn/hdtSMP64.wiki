@@ -1,14 +1,15 @@
-# Version 4.1.0
+# Version 4.2.0
 ---
 ### ✨ Features
 
 - **Physics from config files, for any race.** An actor of any race — creatures, animals, and modded playable races with native physics parts (tails, wings) — can now get physics from a config file alone: no plugin, no mesh edit. Either bake the "HDT Skinned Mesh Physics Object" tag into its model, or declare a skeleton default (`<skeleton model="…" file="…"/>` in `defaultBBPs.xml`, keyed on the race's skeleton model path). Equipped SMP items do not suppress the default. FSMP also now handles skeletons without an "NPC" node (dragons, atronachs…) and wrongly built ones (Benthic Lurker, and the CC Bone Colossus that reuses its shape) without needing a fixed skeleton file. Turn it on with **Enable creature & animal physics** on the menu's new **Experimental** page — off by default, and it only does something once physics content is authored for the race. See [Creatures and animals](https://github.com/DaymareOn/FSMP-Validator/wiki/22-%E2%80%90-Creatures-and-animals) on the FSMP-Validator wiki, with ready-made wolf-tail and horse-tail examples. PR#426
 - **`defaultBBPs/` drop-in folder.** Alongside the single `defaultBBPs.xml`, FSMP now also reads every `*.xml` in a sibling `SKSE/Plugins/hdtSkinnedMeshConfigs/defaultBBPs/` folder, treating each as more `<default-bbps>` content. Because only one `defaultBBPs.xml` survives the mod manager's virtual file system, mods that each ship one used to overwrite each other; now they can each drop their own file in the folder with no conflict — handy when several mods each add a creature race. Files are read in filename order; the single `defaultBBPs.xml` stays authoritative and the folder only adds mappings it does not already define. The empty folder changes nothing, so existing setups are unaffected. PR#426
 ---
-# Version 4.0.2
+# Version 4.1.0
 ---
+### ✨ Skyrim versions support
+- **1.7.99 version support**
 ### ✨ Config Menu Features
-
 - **Monospace output.** The config menu's **Output** box and the **Logs** viewer now render in a fixed-width font, so node-tree dumps, validation reports, profiler tables and log lines line up in neat columns instead of ragged proportional text. FSMP ships the font (Roboto Mono); it needs a reasonably recent SKSE Menu Framework and falls back to the normal font on older ones. PR#424
 - **Smaller menu text.** The A-/A+ buttons in the Output and log panels can now shrink the text much further — down to about a tenth of the base size — for scanning a lot of output at a glance. PR#424
 - **"Hide SMP hair when invisible" now starts off.** It was on by default in 4.0.0. Tick it on the menu's **Simplification** page if you want it. If you already turned it on, your setting is kept. PR#424
