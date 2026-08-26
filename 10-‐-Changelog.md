@@ -8,7 +8,7 @@
 # Version 4.1.1
 ---
 ### ✨ Skyrim versions support
-- **1.7.99 version support**
+- **1.7.99 version support** **<ins>Major thanks to Alandtse!</ins>**
 ### ✨ Config Menu Features
 - **Monospace output.** The config menu's **Output** box and the **Logs** viewer now render in a fixed-width font, so node-tree dumps, validation reports, profiler tables and log lines line up in neat columns instead of ragged proportional text. FSMP ships the font (Roboto Mono); it needs a reasonably recent SKSE Menu Framework and falls back to the normal font on older ones. PR#424
 - **Smaller menu text.** The A-/A+ buttons in the Output and log panels can now shrink the text much further — down to about a tenth of the base size — for scanning a lot of output at a glance. PR#424
