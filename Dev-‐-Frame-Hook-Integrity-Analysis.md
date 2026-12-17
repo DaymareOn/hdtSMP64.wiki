@@ -152,6 +152,6 @@ Links point at the [`dev` branch](https://github.com/DaymareOn/hdtSMP64/tree/dev
 
 ## 9. Related
 
-- [Node-Tampering Audit Analysis](Dev-‐-Node-Tampering-Audit-Analysis) — the complementary diagnostic
+- [Scenegraph Audit Analysis](Dev-‐-Scenegraph-Audit-Analysis) — the complementary diagnostic
   for *node* tampering by other DLLs (this page is about *hook* tampering).
 - Changelog entry: 3.0.6 (the original late-install mitigation, PR#330).

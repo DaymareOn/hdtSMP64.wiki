@@ -5,7 +5,7 @@ The **Files** tab of the [FSMP Nexus page](https://www.nexusmods.com/skyrimspeci
 | File on Nexus | Take it when |
 |---|---|
 | **FSMP** followed by a version number, such as *FSMP 4.1.1* | You want the stable version. This is the right file for most players. |
-| **FSMP Beta** | You want the next version now. It is the **release candidate**: the build that becomes the next stable version once it has been tried. What it changes is in the [Changelog](10-‐-Changelog). If it gives you trouble, go back to the stable file and report it (see [Solving problems](05-‐-Solving-problems)). |
+| **FSMP Beta** | You want the next version now. It is the **release candidate**: the build that becomes the next stable version once it has been tried. What it changes is in the [Changelog](10-‐-Changelog). If it gives you trouble, go back to the stable file and report it (see [Solving problems](05-‐-Solving-problems)). When several **FSMP Beta** files are listed, the one with the highest version is the current release candidate; the others are earlier release candidates, kept so you can go back to one of them. |
 | **FSMP 3.5.0** | You want the old SkyUI **MCM** instead of the in-game settings menu. It is the last version with the MCM, and it needs SkyUI, PapyrusUtil, JContainers and ConsoleUtilSSE NG. |
 | Older files in the *Miscellaneous* section | Your Skyrim is an old game version. Each file's description names the game version it is for. |
 
