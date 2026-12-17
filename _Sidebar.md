@@ -9,6 +9,7 @@
 - [The FSMP config menu](03-‐-The-FSMP-config-menu)
 - [Console commands](04-‐-Console-commands)
 - [Solving problems](05-‐-Solving-problems)
+- [Support guide](15-‐-Support-guide)
 - [Changelog](10-‐-Changelog)
 
 **Modding with FSMP** — mod authors

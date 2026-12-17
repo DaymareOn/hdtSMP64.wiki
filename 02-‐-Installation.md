@@ -1,9 +1,26 @@
+# Which file do I download?
+
+The **Files** tab of the [FSMP Nexus page](https://www.nexusmods.com/skyrimspecialedition/mods/57339?tab=files) lists several FSMP files. Install **one** of them, never two at the same time.
+
+| File on Nexus | Take it when |
+|---|---|
+| **FSMP** followed by a version number, such as *FSMP 4.1.1* | You want the stable version. This is the right file for most players. |
+| **FSMP Beta** | You want the next version now. It is the **release candidate**: the build that becomes the next stable version once it has been tried. What it changes is in the [Changelog](10-‐-Changelog). If it gives you trouble, go back to the stable file and report it (see [Solving problems](05-‐-Solving-problems)). |
+| **FSMP 3.5.0** | You want the old SkyUI **MCM** instead of the in-game settings menu. It is the last version with the MCM, and it needs SkyUI, PapyrusUtil, JContainers and ConsoleUtilSSE NG. |
+| Older files in the *Miscellaneous* section | Your Skyrim is an old game version. Each file's description names the game version it is for. |
+
+## Which version do I have?
+
+* **Mod manager:** the version column shows a stable version as `4.1.1` and a release candidate as `4.2.0beta2`.
+* **Log:** the first line of `hdtSMP64.log` (in `Documents\My Games\Skyrim Special Edition\SKSE`) names the version: `hdtsmp64 v4-1-1-0 (avx2)` for a stable version, `hdtsmp64 v4-2-0-0-beta.2 (avx2)` for a release candidate.
+* The **Home** page of the in-game settings menu shows the version number only: it does not say whether the build is a release candidate.
+
 # Requirements
 
 * [XP32 Maximum Skeleton Special Extended – XPMSSE](https://www.nexusmods.com/skyrimspecialedition/mods/1988)
 * [Crash Logger SSE AE VR \- PDB support](https://www.nexusmods.com/skyrimspecialedition/mods/59818) Absolutely install the pdb related to your Skyrim version too.
 - [Address Library for SKSE](https://www.nexusmods.com/skyrimspecialedition/mods/32444) is needed for SSE/AE
-- [VR Address Library for SKSEVR](https://www.nexusmods.com/skyrimspecialedition/mods/58101) is needed for VR
+- [VR Address Library for SKSEVR](https://www.nexusmods.com/skyrimspecialedition/mods/58101) is needed for VR. The 4.2.0 release candidate needs version **0.207.0 or later**: with an older one, FSMP does not load and shows a message naming the version to install.
 
 > The in-game settings menu is drawn by the free [SKSE Menu Framework](https://www.nexusmods.com/skyrimspecialedition/mods/120352). It's optional — FSMP runs perfectly without it, you just won't see the menu (configure it by editing `configs.json` or with `smp` console commands instead).
 
@@ -126,7 +143,7 @@ You can. See the part on compilation.
 # Installing FSMP
 
 * Install the requirements.
-* Take the latest version on the Nexus. Previous versions aren't supported.
+* Take the stable version, or the release candidate (see [Which file do I download?](#which-file-do-i-download)). Previous versions aren't supported.
 * Install it through a mod manager — the manual install isn't supported.
 * In the installer:
   * **AVX** — choose **AVX (recommended)**. If your CPU supports them you can try **AVX2** or **AVX512**; if you hit trouble, fall back to **No AVX**.

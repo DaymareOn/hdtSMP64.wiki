@@ -1,9 +1,24 @@
-# Version 4.2.0
+# Version 4.2.0 — release candidate
 ---
-### ✨ Features
+Available as the **FSMP Beta** file on Nexus (version `4.2.0beta2`). See [Which file do I download?](02-‐-Installation#which-file-do-i-download)
 
-- **Physics from config files, for any race.** An actor of any race — creatures, animals, and modded playable races with native physics parts (tails, wings) — can now get physics from a config file alone: no plugin, no mesh edit. Either bake the "HDT Skinned Mesh Physics Object" tag into its model, or declare a skeleton default (`<skeleton model="…" file="…"/>` in `defaultBBPs.xml`, keyed on the race's skeleton model path). Equipped SMP items do not suppress the default. FSMP also now handles skeletons without an "NPC" node (dragons, atronachs…) and wrongly built ones (Benthic Lurker, and the CC Bone Colossus that reuses its shape) without needing a fixed skeleton file. Turn it on with **Enable creature & animal physics** on the menu's new **Experimental** page — off by default, and it only does something once physics content is authored for the race. See [Creatures and animals](https://github.com/DaymareOn/FSMP-Validator/wiki/22-%E2%80%90-Creatures-and-animals) on the FSMP-Validator wiki, with ready-made wolf-tail and horse-tail examples. PR#426
-- **`defaultBBPs/` drop-in folder.** Alongside the single `defaultBBPs.xml`, FSMP now also reads every `*.xml` in a sibling `SKSE/Plugins/hdtSkinnedMeshConfigs/defaultBBPs/` folder, treating each as more `<default-bbps>` content. Because only one `defaultBBPs.xml` survives the mod manager's virtual file system, mods that each ship one used to overwrite each other; now they can each drop their own file in the folder with no conflict — handy when several mods each add a creature race. Files are read in filename order; the single `defaultBBPs.xml` stays authoritative and the folder only adds mappings it does not already define. The empty folder changes nothing, so existing setups are unaffected. PR#426
+### 🐛 Bug Fixes
+- **The FSMP menu always appears.** When SKSE loaded FSMP before the SKSE Menu Framework, FSMP's pages never showed in the framework's menu. FSMP now looks for the framework again once every plugin is loaded, and writes a line in `hdtSMP64.log` when the framework is not installed. PR#498
+- **DynamicHDT keeps the right physics overrides with each save.** Mods that change an actor's physics file through DynamicHDT, and ask for the change to last, store it in a small file next to the save. Overrides from one save no longer carry over to another save or to a new game; reusing a quicksave or autosave name no longer brings old overrides back; a failed write keeps the previous file; save names in double-byte alphabets work. PR#491
+- **DynamicHDT works when its script is read-only.** A mod manager that installs `DynamicHDT.pex` read-only no longer makes DynamicHDT believe its script is missing, which stopped it from saving and loading its overrides. PR#492
+- **DynamicHDT console messages show their result** instead of a literal `{}`. PR#493
+- **Hand-edited settings stay within the menu's ranges.** A minimum FPS or a wind strength typed into `userConfigs.json` is now clamped to the range the menu offers: 60 to 300 for the minimum FPS, 0 to 100 for the wind strength. PR#440
+
+### ⚠️ VR
+- **VR Address Library 0.207.0 or later is required.** FSMP now finds all its game addresses on VR through the VR Address Library. With an older version, FSMP does not load and shows a message naming the version to install. PR#385, PR#383
+
+### 🧩 For mod authors and plugin developers
+These change nothing in game until a mod uses them.
+- **Plugins can simulate meshes themselves.** Another SKSE plugin can take over the simulation of chosen armor or head-part meshes. PR#479
+- **Frame and shutdown events.** A plugin can run its own simulation in step with FSMP's frames and stop it when the game quits. PR#480
+- **First-person bodies.** A first-person body mod can tell FSMP that the camera drives the player's body: the player's hair, cloth and body then stop being thrown around when the camera turns, while gravity and animations still move them. PR#430
+- **Physics trace export.** A developer tool that records chosen bodies, their contacts and the collision meshes to a file, to compare FSMP with another physics solver. It is off by default and has no menu control. PR#483, PR#494
+- **Tracy profiling.** An optional build for profiling FSMP with Tracy. The builds on Nexus do not include it. PR#481, PR#482
 ---
 # Version 4.1.1
 ---
