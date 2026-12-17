@@ -1,5 +1,7 @@
 # Benchmarking SMP physics with `smp_replay`
 
+> **Not in any FSMP release yet.** `smp_replay` and the capture function it reads from are written but not merged (branch `benchmarksuite`): no FSMP build, release candidate included, contains them.
+
 A hands-on guide to recording the cloth/hair physics while you play and timing it offline with the
 `smp_replay` tool (which ships with the mod). For *how it works* and *what the numbers mean*, see
 [Dev ‐ Benchmark Analysis](Dev-‐-Benchmark-Analysis).

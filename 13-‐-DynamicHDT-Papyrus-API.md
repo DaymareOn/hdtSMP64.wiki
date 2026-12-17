@@ -58,6 +58,8 @@ Turns physics **on** (dynamic) or **off** (frozen/kinematic) for the named bones
 
 ### LockTranslation
 
+> **Not in any FSMP release yet.** This function is written but not merged (PR#415): no FSMP build, release candidate included, contains it.
+
 ```papyrus
 Bool[] Function LockTranslation(Actor actor, String[] boneNames, Bool lockX, Bool lockY, Bool lockZ) native global
 ```

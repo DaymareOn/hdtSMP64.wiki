@@ -69,6 +69,8 @@ If you use BHUNP, check that you configured the CBPC Physics Toggles (see Config
 
 ## Another mod is breaking FSMP’s skeletons (scenegraph audit)
 
+> **Not in any FSMP release yet.** This diagnostic is written but not merged (PR#312): no FSMP build, release candidate included, contains it, so the setting below does nothing yet.
+
 When FSMP takes over an armor or a head, it renames the node so it can find it again later (the name starts with `hdtSSEPhysics_AutoRename_`). If a *different* mod then detaches that node behind FSMP’s back — to swap a mesh, hide a part, re-parent something — FSMP loses track of it and the physics on that actor breaks: cloth or hair goes stiff, snaps to a weird place, or stops moving, often right after an equip/unequip or a racemenu change.
 
 If `smp report` comes back clean but an actor’s physics still dies in-game, this is what to check. There’s a built-in diagnostic that names the culprit DLL.
