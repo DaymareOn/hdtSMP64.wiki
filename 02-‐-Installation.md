@@ -60,12 +60,18 @@ Disable Fomod+ (MO2 menu: Tools - Settings - at the bottom of the Plugins tab), 
 Unlikely, see sticky post in the forum [here](https://www.nexusmods.com/skyrimspecialedition/mods/57339/?tab=forum&topic_id=10699018)﻿
 
 ## I get lots of popups when I start the game.
-Those popups come from the **old SkyUI FSMP MCM**, not from FSMP itself — FSMP 4.0.1+ no longer uses it (its settings menu is built in). If you kept the legacy MCM esp (recommended when you have a save that already used it), that esp still needs:
+This is about the message boxes that say **"This tag isn't set in the loading file: ..."**, one after the other. They come from an **old SkyUI FSMP MCM**: the one of FSMP versions before 3.0.4, or the separate [FSMP MCM mod](https://www.nexusmods.com/skyrimspecialedition/mods/104462).
+
+**With FSMP 4**, an old MCM is still installed. Install FSMP 4 again; if the installer offers **"Keep the legacy MCM (recommended)"**, choose it. Then uninstall the separate FSMP MCM mod if you have it. The small esp that FSMP 4 installs never shows these boxes, and needs only SkyUI.
+
+**With FSMP 3.5.0**, uninstall the separate FSMP MCM mod: FSMP 3.5.0 has its own MCM, which does not show these boxes. When JContainers or PapyrusUtil is missing, it shows one short message in the corner of the screen instead: "FSMP MCM: missing ... Menu disabled."
+
+**With an older FSMP that has the MCM**, such as 2.5.1, the boxes appear when the MCM cannot read its settings in `configs.xml`, for example because PapyrusUtil is missing. The MCM needs SkyUI and:
 * [ConsoleutilSSE NG](https://www.nexusmods.com/skyrimspecialedition/mods/76649)﻿
 * [PapyrusUtil](https://www.nexusmods.com/skyrimspecialedition/mods/13048)
 * [JContainers SE](https://www.nexusmods.com/skyrimspecialedition/mods/16495)
 
-Install those, or — on a brand-new game — drop the legacy MCM entirely at the installer's "keep its esp?" step.<br>
+Install them, then reinstall FSMP.<br>
 ﻿Note: if you have:
 * [Campfire - Complete Camping System](https://www.nexusmods.com/skyrimspecialedition/mods/667)
 * and/or [Simply Knock SE](https://www.nexusmods.com/skyrimspecialedition/mods/14098)

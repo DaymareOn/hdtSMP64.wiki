@@ -24,8 +24,8 @@ The release candidate needs VR Address Library **0.207.0 or later**. FSMP shows 
 ## "The FSMP menu does not show"
 The menu is drawn by the [SKSE Menu Framework](https://www.nexusmods.com/skyrimspecialedition/mods/120352), which the player installs separately. If the framework is installed and the FSMP pages still do not show, the cause can be that SKSE loaded FSMP before the framework: the release candidate fixes that case. See [The FSMP config menu](03-‐-The-FSMP-config-menu).
 
-## "I get popups about missing mods when the game starts"
-They come from the old SkyUI MCM: FSMP 3.5.0, or the MCM plugin kept for an existing save. See [I get lots of popups when I start the game](02-‐-Installation#i-get-lots-of-popups-when-i-start-the-game).
+## "I get lots of popups when the game starts"
+If they say "This tag isn't set in the loading file", they come from an old SkyUI MCM: the one of an FSMP before 3.0.4, or the separate FSMP MCM mod. FSMP 3.5.0 and FSMP 4 do not show them. See [I get lots of popups when I start the game](02-‐-Installation#i-get-lots-of-popups-when-i-start-the-game).
 
 ## "Physics are broken on one armor, hair or body"
 The cause is almost always that mod's physics files. The player runs `smp report` in the console: see [Validating your mods with smp report](11-‐-Validating-your-mods-with-smp-report).
